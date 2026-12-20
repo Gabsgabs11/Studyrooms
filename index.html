@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>studyroom Studio – Klon</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23181817'/><text x='8' y='12' font-size='9' text-anchor='middle' fill='%23ecece8'>s</text></svg>" />
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-app: #141413;
+      --bg-sidebar: #181817;
+      --bg-surface: #1d1d1b;
+      --bg-elev: #242421;
+      --bg-hover: #2b2b28;
+      --border: #2e2e2b;
+      --border-subtle: #252522;
+      --text: #ecece8;
+      --muted: #9a9a92;
+      --accent: #b85d79;
+      --primary-bg: #ecece8;
+      --primary-text: #141413;
+      --exam-bg: #e6e6e1;
+      --exam-border: #d4d4ce;
+      --exam-text: #141413;
+      --slot-todo-bg: rgba(0, 0, 0, 0.24);
+      --overlay-bg: rgba(0, 0, 0, 0.65);
+      --radius: 10px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg-app: #f4f4f1;
+      --bg-sidebar: #ecece8;
+      --bg-surface: #ffffff;
+      --bg-elev: #f7f7f5;
+      --bg-hover: #e7e7e2;
+      --border: #d4d4ce;
+      --border-subtle: #e4e4de;
+      --text: #171715;
+      --muted: #5d5d56;
+      --accent: #a64967;
+      --primary-bg: #171715;
+      --primary-text: #ffffff;
+      --exam-bg: #1f1f1c;
+      --exam-border: #1f1f1c;
+      --exam-text: #ffffff;
+      --slot-todo-bg: rgba(23, 23, 21, 0.08);
+      --overlay-bg: rgba(20, 20, 19, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg-app);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13px;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover:not(:disabled) { background: var(--bg-hover); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.primary {
+      background: var(--primary-bg);
+      color: var(--primary-text);
+      border-color: var(--primary-bg);
+      font-weight: 600;
+    }
+    button.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      font-weight: 600;
+    }
+    .icon-del {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0 3px;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .icon-del:hover { color: #dc2626; background: transparent; }
+
+    .app {
+      display: grid;
+      grid-template-columns: 218px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 4px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .brand-title {
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-icon-btn {
+      position: relative;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+    }
+    .user-icon-btn:hover { background: var(--bg-hover); }
+    .user-icon-dot {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--muted);
+      border: 1px solid var(--bg-sidebar);
+    }
+    .user-icon-dot.online { background: #22c55e; }
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      flex: 0 0 auto;
+    }
+    .sem-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .sem-top { display: flex; align-items: center; justify-content: space-between; }
+    .sem-label { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+    .sem-actions { display: flex; gap: 4px; }
+    .sem-actions button { padding: 1px 6px; font-size: 11px; }
+    .sem-select {
+      width: 100%; margin-top: 6px; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 6px; padding: 5px 7px; font-weight: 600; font-size: 12px; outline: none;
+    }
+    .nav { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 7px; color: var(--muted);
+      cursor: pointer; border: 1px solid transparent; background: transparent;
+      text-align: left;
+    }
+    .nav-item:hover { background: var(--bg-elev); color: var(--text); }
+    .nav-item.active {
+      background: var(--bg-elev); color: var(--text); border-color: var(--border); font-weight: 600;
+    }
+    .nav-badge { font-size: 11px; color: var(--muted); }
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Main Content */
+    .content {
+      padding: 28px 36px 56px;
+      max-width: 1160px;
+      width: 100%;
+    }
+    .page-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .page-title { display: flex; align-items: baseline; gap: 10px; }
+    .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-sub { color: var(--muted); font-size: 12px; }
+    .cal-controls { display: flex; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden;
+      background: var(--bg-surface);
+    }
+    .seg button {
+      border: none; border-radius: 0; background: transparent;
+      font-size: 11px; padding: 5px 9px; color: var(--muted);
+    }
+    .seg button.active { background: var(--bg-elev); color: var(--text); font-weight: 600; }
+
+    .notice {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--muted);
+    }
+    .notice strong { color: var(--text); font-weight: 600; }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cal-todo-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 420px; }
+    .cal-todo-form input {
+      flex: 1; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; font-size: 12px;
+    }
+    .cal-todo-list {
+      display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px;
+      padding: 6px; border: 1px dashed var(--border); border-radius: 8px;
+      background: var(--bg-elev);
+    }
+    .cal-todo-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 8px; border-radius: 7px;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 12px; cursor: grab; user-select: none;
+    }
+    .cal-todo-chip:active { cursor: grabbing; }
+    .cal-todo-chip.done span { text-decoration: line-through; opacity: 0.55; }
+    .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
+    .cal-todo-meta { font-size: 11px; color: var(--muted); }
+
+    .phase-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .timeline-stage { position: relative; padding: 22px 2px 6px; }
+    .halfday-ribbon {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+      gap: 1px; background: var(--border-subtle); border: 1px solid var(--border);
+      border-radius: 6px; overflow: visible; padding: 2px; position: relative;
+    }
+    .ribbon-day { display: flex; flex-direction: column; gap: 2px; min-width: 0; position: relative; }
+    .ribbon-half { height: 9px; border-radius: 2px; background: var(--bg-elev); }
+    .timeline-today-line {
+      position: absolute; top: -14px; bottom: -4px; width: 2px;
+      background: var(--text); z-index: 4; pointer-events: none;
+    }
+    .timeline-today-line::before {
+      content: "Heute"; position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; color: var(--text); background: var(--bg-elev);
+      border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; white-space: nowrap;
+    }
+    .timeline-exam-stroke {
+      position: absolute; top: -20px; bottom: -6px; width: 2px;
+      transform: translateX(-1px); z-index: 5; pointer-events: none;
+    }
+    .timeline-exam-stroke span {
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; font-weight: 700; white-space: nowrap;
+      color: var(--text); background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+    }
+    .timeline-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 8px; }
+    .phase-stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-top: 14px; font-size: 12px;
+    }
+
+    .week-overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+    .week-ov-card {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
+      padding: 9px 10px; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .week-ov-card:hover { border-color: var(--muted); background: var(--bg-hover); }
+    .week-ov-card.active { border-color: var(--text); }
+    .week-ov-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 12px; }
+    .week-ov-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .week-ov-bar { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; margin: 7px 0 6px; }
+    .week-ov-bar > i { display: block; height: 100%; background: var(--accent); }
+    .week-ov-meta { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+
+    .week-row {
+      display: grid; grid-template-columns: 78px 1fr; gap: 14px;
+      padding: 14px 0; border-top: 1px solid var(--border-subtle);
+    }
+    .week-row:first-child { border-top: none; padding-top: 0; }
+    .week-num { font-size: 24px; font-weight: 700; line-height: 1; }
+    .week-range { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+    .day-col { display: flex; flex-direction: column; gap: 5px; }
+    .day-label { font-size: 10px; color: var(--muted); padding-left: 2px; }
+
+    .half-slot {
+      min-height: 58px; border: 1px dashed var(--border); border-radius: 7px;
+      background: var(--bg-elev); padding: 5px 6px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .half-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
+    .half-slot.filled { border-style: solid; }
+    .slot-empty { margin: auto; color: var(--muted); font-size: 13px; line-height: 1; }
+    .slot-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .slot-subj {
+      font-size: 10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: grab;
+    }
+    .slot-subj:active { cursor: grabbing; }
+    .slot-todos { display: flex; flex-direction: column; gap: 2px; }
+    .slot-todo {
+      display: flex; align-items: center; justify-content: space-between; gap: 4px;
+      font-size: 10px; line-height: 1.25; color: var(--text); padding: 1px 4px; border-radius: 4px;
+      cursor: grab; background: var(--slot-todo-bg);
+    }
+    .slot-todo > label { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1; cursor: grab; }
+    .slot-todo.done span { text-decoration: line-through; opacity: 0.55; }
+    .slot-todo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-todo input { margin: 0; width: 10px; height: 10px; cursor: pointer; flex: 0 0 auto; }
+
+    .drag-over { outline: 2px solid var(--text) !important; outline-offset: -2px; }
+    .dragging { opacity: 0.45; }
+
+    .exam-box {
+      border: 1px solid var(--exam-border); background: var(--exam-bg); color: var(--exam-text);
+      border-radius: 7px; padding: 5px 7px; font-size: 10px; font-weight: 700; line-height: 1.25;
+    }
+
+    .hours-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .hours-hint { font-size: 11px; color: var(--muted); }
+    .hours-grid { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .hours-table { width: 100%; border-collapse: collapse; min-width: 760px; table-layout: fixed; }
+    .hours-table th, .hours-table td {
+      border-bottom: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); vertical-align: top;
+    }
+    .hours-table th:last-child, .hours-table td:last-child { border-right: none; }
+    .hours-table th { background: var(--bg-elev); padding: 8px 6px; font-size: 11px; color: var(--muted); text-align: left; }
+    .hour-label {
+      width: 62px; padding: 6px; font-size: 10px; color: var(--muted);
+      background: var(--bg-sidebar); font-variant-numeric: tabular-nums;
+    }
+    .hour-cell { min-height: 48px; padding: 4px 5px; cursor: pointer; transition: background 0.12s ease; }
+    .hour-cell:hover { background: var(--bg-hover); }
+
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .topic-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; flex: 1; }
+    .topic-bar > i { display: block; height: 100%; background: var(--accent); }
+    .topic-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11px; color: var(--muted); }
+    .exam-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 5px 8px; border: 1px solid var(--border-subtle); border-radius: 6px;
+      background: var(--bg-elev); font-size: 11px; margin-bottom: 5px;
+    }
+    .subj-meta-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--muted); margin-bottom: 8px;
+    }
+    .subj-weight-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .subj-meta-row input {
+      width: 66px; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text); text-align: right;
+    }
+    .subj-stat-box {
+      border: 1px solid var(--border-subtle); border-radius: 7px;
+      background: var(--bg-elev); padding: 8px 10px; margin-bottom: 10px;
+    }
+
+    /* Materials toolbar & cards */
+    .mat-toolbar {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .mat-search-wrap { display: flex; gap: 6px; flex: 1; min-width: 220px; max-width: 400px; align-items: center; }
+    .mat-search {
+      flex: 1; min-width: 0;
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; font-size: 12px;
+    }
+    .mat-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-elev);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .mat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .mat-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+    .mat-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .mat-badge.locked { color: #f59e0b; border-color: rgba(245, 158, 11, 0.45); }
+    .mat-rel-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border-subtle);
+      color: var(--muted);
+    }
+    .mat-rel-badge.high { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, transparent); font-weight: 600; }
+    .mat-preview-img {
+      margin-top: 8px;
+      max-height: 180px;
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+      cursor: pointer;
+    }
+    .mat-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mat-link {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .mat-link:hover { background: var(--bg-hover); }
+
+    /* Dropzone + Progress + Error */
+    .dropzone {
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--bg-surface);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .dropzone.drag-over { border-color: var(--text); background: var(--bg-hover); }
+    .progress-wrap {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 8px;
+      display: none;
+    }
+    .progress-wrap.active { display: block; }
+    .progress-bar { height: 100%; width: 0%; background: var(--accent); transition: width 0.2s ease; }
+    .err-banner {
+      display: none;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      background: rgba(220, 38, 38, 0.12);
+      color: #fca5a5;
+      font-size: 11px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .err-banner.active { display: flex; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .pill {
+      padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg-surface); font-size: 12px; cursor: pointer;
+    }
+    .pill.active { background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg); font-weight: 600; }
+    .eisenhower { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .quad {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-height: 120px;
+    }
+    .quad-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .todo-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 6px; margin-bottom: 6px; background: var(--bg-elev);
+    }
+    .todo-edit-title {
+      flex: 1; min-width: 80px; background: transparent; border: none; outline: none;
+      padding: 2px 4px; border-radius: 4px;
+    }
+    .todo-edit-title:focus { background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border); }
+    .todo-edit-hours {
+      width: 58px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right;
+    }
+
+    .focus-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 14px; }
+    .timer-num { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
+
+    .backdrop {
+      position: fixed; inset: 0; background: var(--overlay-bg);
+      display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    #confirmModal { z-index: 80; }
+    .modal {
+      width: 100%; max-width: 480px; background: var(--bg-sidebar);
+      border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90vh; overflow-y: auto;
+    }
+    .modal.wide { max-width: 880px; height: min(86dvh, 760px); display: flex; flex-direction: column; }
+    .preview-frame { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-surface); }
+    .preview-img-full { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 8px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field input, .field select {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: 0 0 auto; }
+
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .content { padding: 18px 16px 40px; }
+      .eisenhower, .focus-grid { grid-template-columns: 1fr; }
+      .mat-search-wrap { max-width: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <button type="button" class="user-icon-btn" id="profileBtn" onclick="openProfileModal()" title="Profile & Sync" aria-label="Profile & Sync">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"></path>
+          </svg>
+          <span class="user-icon-dot" id="sidebarProfileDot"></span>
+        </button>
+        <span class="brand-title">studyroom</span>
+        <button class="theme-switch" id="themeToggleBtn" type="button" title="Dark/Light Mode wechseln">
+          <span id="themeIcon">☀</span>
+          <span id="themeLabel">Light</span>
+        </button>
+      </div>
+
+      <div class="sem-box">
+        <div class="sem-top">
+          <span class="sem-label">Semester</span>
+          <div class="sem-actions">
+            <button id="editSemBtn" title="Semester bearbeiten">✎</button>
+            <button id="addSemBtn" title="Neues Semester">+</button>
+          </div>
+        </div>
+        <select class="sem-select" id="semSelect"></select>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="calendar"><span>Calendar</span></button>
+        <button class="nav-item" data-view="subjects"><span>Subjects</span><span class="nav-badge" id="subjCount">0</span></button>
+        <button class="nav-item" data-view="materials"><span>Materials</span></button>
+        <button class="nav-item" data-view="todos"><span>To-Dos</span></button>
+        <button class="nav-item" data-view="focus"><span>Focus</span></button>
+      </nav>
+
+      <div class="sidebar-footer" style="display:none;">
+        <button id="exportBtn">Export JSON</button>
+        <button id="importBtn">Import JSON</button>
+        <input id="importFile" type="file" accept="application/json" hidden />
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="notice" id="localNotice">
+        <span><strong>Local cache active.</strong> Click the user icon in the sidebar to sign in and auto-sync across devices.</span>
+        <button onclick="document.getElementById('localNotice').style.display='none'">×</button>
+      </div>
+
+      <!-- CALENDAR -->
+      <section id="view-calendar">
+        <div class="page-head">
+          <div class="page-title">
+            <h1>Calendar</h1>
+            <span class="page-sub" id="calRangeSub"></span>
+          </div>
+          <div class="cal-controls">
+            <div class="seg" id="modeSeg">
+              <button data-mode="half" class="active">HALF-DAYS</button>
+              <button data-mode="hours">HOURS</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="phaseCard"></div>
+
+        <div class="card" id="weekOverviewCard" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>Wochenübersicht</strong>
+            <span class="cal-todo-meta">Klick auf eine Woche wechselt den Stundenbereich</span>
+          </div>
+          <div class="week-overview-grid" id="weekOverviewGrid"></div>
+        </div>
+
+        <div class="card"
+          ondragover="onSlotDragOver(event)"
+          ondragleave="onSlotDragLeave(event)"
+          ondrop="onSlotDrop(event,'__POOL__')">
+          <div class="cal-todo-head">
+            <div>
+              <strong>To-Do-Liste</strong>
+              <span class="cal-todo-meta" id="calTodoSummary"></span>
+            </div>
+            <form class="cal-todo-form" id="calQuickTodoForm">
+              <input id="calQuickTodoInput" type="text" placeholder="Neues To-do hinzufügen..." />
+              <button type="submit" class="primary">+</button>
+            </form>
+          </div>
+          <div class="cal-todo-list" id="calTodoPool"></div>
+        </div>
+
+        <div class="card" id="calendarHalfView"></div>
+        <div class="card" id="calendarHoursView" style="display:none;"></div>
+      </section>
+
+      <!-- SUBJECTS -->
+      <section id="view-subjects" style="display:none;">
+        <div class="page-head">
+          <div class="page-title">
+            <h1>Subjects</h1>
+            <span class="page-sub" id="subjMeta"></span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button id="openExamModalBtn">+ Prüfung</button>
+            <button class="primary" id="openSubjModalBtn">+ New subject</button>
+          </div>
+        </div>
+        <div class="subjects-grid" id="subjectsGrid"></div>
+      </section>
+
+      <!-- MATERIALS -->
+      <section id="view-materials" style="display:none;">
+        <div class="page-head">
+          <div class="page-title">
+            <h1>Materials</h1>
+            <span class="page-sub" id="matSummarySub">Notes, PDFs & images per subject.</span>
+          </div>
+          <button class="primary" id="addMatBtn">+ New resource</button>
+        </div>
+        <div class="mat-toolbar">
+          <div class="mat-search-wrap">
+            <input id="matSearchInput" class="mat-search" type="search" placeholder="Search title or filename..." />
+            <button type="button" id="matClearFiltersBtn" style="display:none;font-size:11px;padding:5px 8px;">Clear</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <select id="matSortSelect" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:5px 8px;font-size:12px;">
+              <option value="newest">Sort: Newest</option>
+              <option value="relevance">Sort: Relevance</option>
+              <option value="size">Sort: Size</option>
+              <option value="title">Sort: Title</option>
+            </select>
+          </div>
+        </div>
+        <div class="filters" id="matSubjectFilters"></div>
+        <div id="materialsList"></div>
+      </section>
+
+      <!-- TO-DOS -->
+      <section id="view-todos" style="display:none;">
+        <div class="page-head">
+          <div class="page-title">
+            <h1>To-Dos</h1>
+            <span class="page-sub" id="todoMeta"></span>
+          </div>
+          <button class="primary" id="openTodoModalBtn">+ New to-do</button>
+        </div>
+        <div class="filters" id="todoFilters"></div>
+        <div class="eisenhower" id="eisenhowerGrid"></div>
+      </section>
+
+      <!-- FOCUS -->
+      <section id="view-focus" style="display:none;">
+        <div class="page-head">
+          <div class="page-title">
+            <h1>Focus</h1>
+            <span class="page-sub">Focus timer with work blocks and breaks.</span>
+          </div>
+        </div>
+        <div class="focus-grid">
+          <div class="card">
+            <div style="font-size:11px;color:var(--muted);">WORK BLOCK · COUNTDOWN</div>
+            <div class="field" style="max-width:240px;margin-top:10px;">
+              <select id="focusSubject"></select>
+            </div>
+            <div class="timer-num" id="timerDisplay">25:00</div>
+            <div style="display:flex;gap:8px;">
+              <button class="primary" id="timerToggleBtn">▶ Start</button>
+              <button id="timerResetBtn">Reset</button>
+            </div>
+          </div>
+          <div class="card">
+            <div style="font-weight:600;margin-bottom:8px;">TODAY</div>
+            <div style="color:var(--muted);" id="focusLog">No work block yet today.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- In-app Confirm Modal -->
+  <div class="backdrop" id="confirmModal">
+    <div class="modal" style="max-width:400px;">
+      <h3 id="confirmTitle" style="margin:0 0 8px;">Confirm</h3>
+      <p id="confirmMessage" style="margin:0 0 14px;color:var(--muted);line-height:1.45;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="danger" id="confirmOkBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Material Preview Modal -->
+  <div class="backdrop" id="matPreviewModal">
+    <div class="modal wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
+        <strong id="matPreviewTitle">Preview</strong>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="matPreviewDownloadBtn">Download</button>
+          <button type="button" onclick="closeMatPreview()">×</button>
+        </div>
+      </div>
+      <div id="matPreviewBody" style="flex:1;display:flex;min-height:0;"></div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="backdrop" id="profileModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Profile</h3>
+        <button type="button" onclick="closeProfileModal()">×</button>
+      </div>
+
+      <div class="field">
+        <label>Display name</label>
+        <input id="profileNameInput" type="text" placeholder="Your name" />
+      </div>
+
+      <div class="field">
+        <label>Email</label>
+        <input id="profileEmailInput" type="email" placeholder="you@example.com" />
+        <span class="cal-todo-meta" id="profileEmailHint">Signed-out mode saves locally; signed-in updates send a confirmation link if required.</span>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" class="primary" id="profileSaveBtn">Save profile</button>
+        <button type="button" id="profileUpdateEmailBtn">Update email</button>
+      </div>
+
+      <div class="subj-stat-box">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+          <div>
+            <strong>Cloud Sync</strong>
+            <div class="cal-todo-meta" id="profileSyncStatus">Not signed in</div>
+          </div>
+          <span class="cal-todo-meta" id="profileUpdatedAt"></span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" id="profilePullBtn">Pull cloud</button>
+          <button type="button" class="primary" id="profileSyncNowBtn">Sync now</button>
+          <button type="button" id="profileOpenHubBtn">Auth &amp; Hub</button>
+          <button type="button" id="profileSignOutBtn" style="display:none;">Sign out</button>
+        </div>
+      </div>
+
+      <div class="cal-todo-meta" id="profileMsg"></div>
+    </div>
+  </div>
+
+  <!-- Material Modal -->
+  <div class="backdrop" id="matModal">
+    <div class="modal">
+      <h3 style="margin:0 0 12px;">New resource</h3>
+      <div class="field"><label>Titel</label><input id="matTitleInput" type="text" placeholder="z. B. Skript Kapitel 2 oder Bild" /></div>
+      <div class="row-2">
+        <div class="field"><label>Fach</label><select id="matSubjSelect"></select></div>
+        <div class="field">
+          <label>Relevanz</label>
+          <select id="matRelSelect">
+            <option value="High">High</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>PDF oder Bild (optional)</label>
+        <div class="dropzone" id="matDropzone">
+          <div style="font-weight:600;font-size:12px;">Drag &amp; drop PDF or image here, or click to browse</div>
+          <div class="cal-todo-meta" id="matFileInfo">Private bucket · max. 50 MB (PDF, PNG, JPG, WEBP, GIF)</div>
+        </div>
+        <input id="matFileInput" type="file" accept="application/pdf,image/*" hidden />
+        <div class="progress-wrap" id="matProgressWrap"><div class="progress-bar" id="matProgressBar"></div></div>
+        <div class="err-banner" id="matErrorBanner">
+          <span id="matErrorText"></span>
+          <button type="button" id="matRetryBtn" style="font-size:11px;padding:3px 8px;flex:0 0 auto;">Retry</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button type="button" onclick="closeMatModal()">Cancel</button>
+        <button type="button" class="primary" id="matSaveBtn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Semester Modal -->
+  <div class="backdrop" id="semModal">
+    <div class="modal">
+      <h3 id="semModalTitle" style="margin:0 0 12px;">Semester</h3>
+      <div class="field"><label>Name</label><input id="semNameInput" type="text" placeholder="z. B. HS26 oder FS27" /></div>
+      <div class="row-2">
+        <div class="field"><label>Startdatum</label><input id="semStartInput" type="date" /></div>
+        <div class="field"><label>Enddatum</label><input id="semEndInput" type="date" /></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button id="semDeleteBtn" style="color:#dc2626;">Löschen</button>
+        <div style="display:flex;gap:8px;">
+          <button onclick="closeModalById('semModal')">Cancel</button>
+          <button class="primary" id="semSaveBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam Modal -->
+  <div class="backdrop" id="examModal">
+    <div class="modal">
+      <h3 style="margin:0 0 12px;">Prüfung hinzufügen</h3>
+      <div class="field"><label>Titel</label><input id="examTitleInput" type="text" placeholder="z. B. EXAM / Testat" /></div>
+      <div class="field"><label>Fach</label><select id="examSubjSelect"></select></div>
+      <div class="row-2">
+        <div class="field"><label>Datum</label><input id="examDateInput" type="date" /></div>
+        <div class="field"><label>Uhrzeit</label><input id="examTimeInput" type="time" value="09:15" /></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+        <button onclick="closeModalById('examModal')">Cancel</button>
+        <button class="primary" id="examSaveBtn">Hinzufügen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slot Modal -->
+  <div class="backdrop" id="slotModal">
+    <div class="modal">
+      <h3 id="slotModalTitle" style="margin:0 0 12px;">Slot</h3>
+      <div class="field">
+        <label>Subject</label>
+        <select id="slotSubjSelect"></select>
+      </div>
+      <div class="field">
+        <label>Note / Label</label>
+        <input id="slotNoteInput" type="text" placeholder="e.g. Vorlesung, Kapitel 2..." />
+      </div>
+      <div class="field">
+        <label>To-Dos</label>
+        <div id="slotTodoList"></div>
+        <div style="display:flex;gap:6px;margin-top:6px;">
+          <input id="slotNewTodo" type="text" placeholder="Neues To-do..." style="flex:1;" />
+          <button type="button" id="slotAddTodoBtn">+</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button type="button" id="slotClearBtn" style="color:#dc2626;">Clear</button>
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="closeSlotModal()">Cancel</button>
+          <button type="button" class="primary" id="slotSaveBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Modal -->
+  <div class="backdrop" id="subjModal">
+    <div class="modal">
+      <h3 id="subjModalTitle" style="margin:0 0 12px;">New subject</h3>
+      <div class="field"><label>Name</label><input id="newSubjName" type="text" placeholder="e.g. Rechtsmedizin" /></div>
+      <div class="row-2">
+        <div class="field"><label>ECTS</label><input id="newSubjEcts" type="number" value="3" /></div>
+        <div class="field"><label>Gewichtung (%)</label><input id="newSubjWeight" type="number" min="0" max="100" step="1" value="100" /></div>
+      </div>
+      <div class="field"><label>Color</label><input id="newSubjColor" type="color" value="#b85d79" style="height:36px;padding:2px;" /></div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;">
+        <button id="deleteSubjBtn" style="color:#dc2626;display:none;">Löschen</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button onclick="closeModalById('subjModal')">Cancel</button>
+          <button class="primary" id="saveSubjBtn">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- To-Do Modal -->
+  <div class="backdrop" id="todoModal">
+    <div class="modal">
+      <h3 style="margin:0 0 12px;">New to-do</h3>
+      <div class="field"><label>Title</label><input id="newTodoTitle" type="text" placeholder="Aufgabe..." /></div>
+      <div class="row-2">
+        <div class="field"><label>Subject</label><select id="newTodoSubj"></select></div>
+        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0" max="24" step="0.5" value="1" /></div>
+      </div>
+      <div class="field">
+        <label>Quadrant</label>
+        <select id="newTodoQuad">
+          <option value="do_first">Do first (Urgent & Important)</option>
+          <option value="schedule">Schedule (Not Urgent & Important)</option>
+          <option value="do_quickly">Do quickly (Urgent & Not Important)</option>
+          <option value="later">Later (Not Urgent & Not Important)</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button onclick="closeModalById('todoModal')">Cancel</button>
+        <button class="primary" id="saveTodoBtn">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Hub Modal -->
+  <div class="backdrop" id="userHubModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">User Hub</h3>
+        <button type="button" onclick="closeUserHub()">×</button>
+      </div>
+
+      <div id="hubSignedOutView">
+        <div class="field">
+          <label>Email</label>
+          <input id="hubEmail" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password (optional for password login)</label>
+          <input id="hubPassword" type="password" placeholder="••••••••" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="primary" id="hubMagicBtn">Send magic link</button>
+          <button type="button" id="hubPwSignInBtn">Sign in</button>
+          <button type="button" id="hubPwSignUpBtn">Create account</button>
+        </div>
+        <div class="cal-todo-meta" id="hubAuthMsg" style="margin-top:8px;"></div>
+      </div>
+
+      <div id="hubSignedInView" style="display:none;">
+        <div class="subj-stat-box">
+          <div><strong>Signed in:</strong> <span id="hubUserEmail"></span></div>
+          <div class="cal-todo-meta" id="hubSyncMeta" style="margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="primary" id="hubPullBtn">Pull cloud</button>
+          <button type="button" id="hubPushBtn">Push now</button>
+          <button type="button" id="hubSignOutBtn">Sign out</button>
+        </div>
+      </div>
+
+      <div class="subj-stat-box" style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>Storage Audit</strong>
+          <button type="button" id="hubAuditBtn" style="font-size:11px;padding:3px 8px;">Run audit</button>
+        </div>
+        <div class="cal-todo-meta" id="hubAuditResult" style="margin-top:6px;">No audit run yet.</div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="cal-todo-meta" id="hubStorageMeta"></span>
+        <button type="button" id="hubResetLocalBtn" style="color:#dc2626;">Reset local cache</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    window.addEventListener("error", (e) => {
+      console.error("App error:", e.message, e.filename, e.lineno);
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      console.error("Unhandled promise rejection:", e.reason);
+    });
+
+    const KEY_PREFIX = "studyroom_clone_v14_";
+    const LEGACY_KEY = "studyroom_clone_v14";
+    const THEME_KEY = "studyroom_theme_v1";
+    const STORAGE_BUCKET = "studyroom-materials";
+    const MAX_STORAGE_FILE_BYTES = 50 * 1024 * 1024;
+    const ALLOWED_MIME_TYPES = new Set(["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif"]);
+    const SIGNED_URL_TTL_SEC = 3600;
+    const SUPABASE_URL = "https://dhgrgqzqsqhthncfjvmg.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_NztCHkqLNLnqrAVFpvcQwA_qjPC5j5E";
+
+    const DEFAULT_DATA = {
+      profile: { name: "Student", email: "" },
+      activeSemesterId: "HS26",
+      semesters: {
+        HS26: { id: "HS26", name: "HS26", startDate: "2026-12-21", endDate: "2027-01-24" },
+        FS27: { id: "FS27", name: "FS27", startDate: "2027-02-22", endDate: "2027-06-20" }
+      },
+      subjects: [
+        { id: "rechtsmed", name: "Rechtsmedizin", ects: 3, weight: 100, color: "#b85d79" }
+      ],
+      exams: [
+        { id: "e1", title: "EXAM", subjectId: "rechtsmed", date: "2027-01-18", time: "09:15" }
+      ],
+      materials: [
+        { id: "m1", subjectId: "rechtsmed", title: "Skript Kapitel 1", relevance: "High", fileName: "", fileType: "", fileSize: 0, storagePath: "", createdAt: "2026-12-20T00:00:00.000Z" }
+      ],
+      todos: [
+        { id: "t1", title: "Karteikarten zusammenfassen", hours: 2, subjectId: "rechtsmed", quad: "schedule", done: true },
+        { id: "t2", title: "Altklausur 2025 durchgehen", hours: 3, subjectId: "rechtsmed", quad: "do_first", done: false }
+      ],
+      slots: {
+        "2026-12-21_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [{ id: "st1", text: "Kapitel 1 lesen", hours: 1.5, done: true }] },
+        "2026-12-22_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [] },
+        "2026-12-23_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [] },
+        "2026-12-21_H09": { subjectId: "rechtsmed", note: "Vorlesung", todos: [{ id: "sh1", text: "Folien prüfen", hours: 1, done: false }] }
+      },
+      focusMinutes: 0,
+      updatedAt: ""
+    };
+
+    const hasSupabaseConfig =
+      window.supabase &&
+      !SUPABASE_URL.includes("YOUR-PROJECT") &&
+      !SUPABASE_ANON_KEY.includes("YOUR-ANON-KEY");
+    const sb = hasSupabaseConfig ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    let currentUser = null;
+    let activeUserId = "guest";
+    let db = loadDbForUser("guest");
+    let activeView = "calendar";
+    let calMode = "half";
+    let weekOffset = 0;
+    let todoFilter = "ALL";
+    let matSubjectFilter = "ALL";
+    let matSearchQuery = "";
+    let matSortBy = "newest";
+    let selectedMatFile = null;
+    let previewState = { storagePath: "", fileName: "", fileType: "" };
+    let confirmResolver = null;
+    let materialsRenderSeq = 0;
+
+    let editingKey = null;
+    let draftSlot = null;
+    let dragPayload = null;
+    let editingSemMode = "edit";
+    let editingSubjId = null;
+
+    const signedUrlCache = new Map();
+    let syncTimer = null;
+    let cloudRetryTimer = null;
+    let pendingCloudSync = false;
+    let isApplyingRemote = false;
+    let syncMessage = "";
+    let otpCooldownSec = 0;
+    let otpCooldownTimer = null;
+
+    function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
+    window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
+
+    function openConfirmModal({ title = "Confirm", message = "", confirmLabel = "Delete" }) {
+      return new Promise((resolve) => {
+        confirmResolver = resolve;
+        document.getElementById("confirmTitle").textContent = title;
+        document.getElementById("confirmMessage").textContent = message;
+        document.getElementById("confirmOkBtn").textContent = confirmLabel;
+        document.getElementById("confirmModal").classList.add("open");
+      });
+    }
+    function settleConfirm(result) {
+      document.getElementById("confirmModal").classList.remove("open");
+      const fn = confirmResolver;
+      confirmResolver = null;
+      if (fn) fn(result);
+    }
+    document.getElementById("confirmCancelBtn").onclick = () => settleConfirm(false);
+    document.getElementById("confirmOkBtn").onclick = () => settleConfirm(true);
+
+    function applyTheme(theme) {
+      const next = theme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem(THEME_KEY, next);
+      document.getElementById("themeIcon").textContent = next === "dark" ? "☀" : "☾";
+      document.getElementById("themeLabel").textContent = next === "dark" ? "Light" : "Dark";
+    }
+    document.getElementById("themeToggleBtn").onclick = () => {
+      const cur = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(cur === "dark" ? "light" : "dark");
+    };
+
+    function clampWeight(val) {
+      const n = Math.round(Number(val));
+      if (!Number.isFinite(n)) return 0;
+      return Math.max(0, Math.min(100, n));
+    }
+
+    function rebalanceWeights(targetId = null, newTargetWeight = 0) {
+      const list = db.subjects;
+      if (!list.length) return;
+      if (list.length === 1) { list[0].weight = 100; return; }
+      const locked = targetId ? clampWeight(newTargetWeight) : null;
+      const others = targetId ? list.filter(s => s.id !== targetId) : list;
+      const remaining = locked !== null ? 100 - locked : 100;
+      if (locked !== null) {
+        const target = list.find(s => s.id === targetId);
+        if (target) target.weight = locked;
+      }
+      const otherSum = others.reduce((a, s) => a + clampWeight(s.weight), 0);
+      const raw = others.map((s, idx) => {
+        const share = otherSum > 0 ? clampWeight(s.weight) / otherSum : 1 / others.length;
+        const exact = remaining * share;
+        return { s, idx, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
+      });
+      let diff = remaining - raw.reduce((a, x) => a + x.floor, 0);
+      raw.sort((a, b) => b.rem - a.rem);
+      for (let i = 0; i < raw.length; i++) raw[i].s.weight = raw[i].floor + (i < diff ? 1 : 0);
+    }
+
+    function normalizeDb(parsed) {
+      const merged = { ...structuredClone(DEFAULT_DATA), ...(parsed || {}) };
+      merged.profile = { ...structuredClone(DEFAULT_DATA.profile), ...(parsed?.profile || {}) };
+      merged.exams = merged.exams || [];
+      merged.materials = (merged.materials || []).map(m => ({
+        id: m.id || ("m_" + Date.now()),
+        subjectId: m.subjectId || "",
+        title: m.title || "Resource",
+        relevance: m.relevance || "Medium",
+        fileName: m.fileName || "",
+        fileType: m.fileType || "",
+        fileSize: Number(m.fileSize) || 0,
+        storagePath: m.storagePath || "",
+        createdAt: m.createdAt || new Date().toISOString()
+      }));
+      merged.todos = merged.todos || [];
+      merged.slots = merged.slots || {};
+      merged.subjects = (merged.subjects || []).map(s => ({ weight: 100, ...s }));
+      return merged;
+    }
+
+    function loadDbForUser(userId) {
+      try {
+        const key = storageKeyForUser(userId);
+        let raw = localStorage.getItem(key);
+        if (!raw && userId === "guest") raw = localStorage.getItem(LEGACY_KEY);
+        if (raw) return normalizeDb(JSON.parse(raw));
+      } catch (_) {}
+      return structuredClone(DEFAULT_DATA);
+    }
+
+    function buildCloudPayload(sourceDb, user) {
+      return {
+        ...sourceDb,
+        materials: (sourceDb.materials || []).map(({ fileData, ...rest }) => rest),
+        profile: {
+          ...(sourceDb.profile || {}),
+          email: user?.email || sourceDb.profile?.email || ""
+        }
+      };
+    }
+
+    function saveDb(skipCloud = false) {
+      try {
+        db.updatedAt = new Date().toISOString();
+        localStorage.setItem(storageKeyForUser(activeUserId), JSON.stringify(buildCloudPayload(db, currentUser)));
+      } catch (_) {
+        alert("Speicherlimit des Browsers erreicht.");
+      }
+      if (isApplyingRemote) return;
+      if (!skipCloud && currentUser) {
+        pendingCloudSync = true;
+        pushProfileToCloud(false);
+      }
+    }
+
+    function sanitizeFileName(name) {
+      return String(name || "file").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 120);
+    }
+
+    async function batchGetSignedUrls(paths, download = false) {
+      if (!sb || !currentUser || !paths.length) return { urls: new Map(), error: "" };
+      const now = Date.now();
+      const result = new Map();
+      const missing = [];
+      paths.forEach(p => {
+        if (!p) return;
+        const cacheKey = `${p}::${download ? "dl" : "view"}`;
+        const cached = signedUrlCache.get(cacheKey);
+        if (cached && cached.expiresAt > now + 60000) result.set(p, cached.url);
+        else missing.push(p);
+      });
+      if (missing.length) {
+        const { data, error } = await sb.storage
+          .from(STORAGE_BUCKET)
+          .createSignedUrls(missing, SIGNED_URL_TTL_SEC, download ? { download: true } : undefined);
+        if (error) {
+          console.error("Signed URL error:", error.message);
+          return { urls: result, error: error.message };
+        }
+        if (Array.isArray(data)) {
+          data.forEach(item => {
+            if (item?.path && item?.signedUrl) {
+              const cacheKey = `${item.path}::${download ? "dl" : "view"}`;
+              signedUrlCache.set(cacheKey, { url: item.signedUrl, expiresAt: now + SIGNED_URL_TTL_SEC * 1000 });
+              result.set(item.path, item.signedUrl);
+            }
+          });
+        }
+      }
+      return { urls: result, error: "" };
+    }
+
+    window.openMaterialPreviewById = async (id) => {
+      const m = db.materials.find(x => x.id === id);
+      if (!m?.storagePath) return;
+      const { urls, error } = await batchGetSignedUrls([m.storagePath], false);
+      const url = urls.get(m.storagePath);
+      if (!url) return alert(error ? `Preview error: ${error}` : "Datei konnte nicht geladen werden.");
+      previewState = { storagePath: m.storagePath, fileName: m.fileName || m.title || "download", fileType: m.fileType || "" };
+      document.getElementById("matPreviewTitle").textContent = m.title || m.fileName || "Preview";
+      const body = document.getElementById("matPreviewBody");
+      const isImg = m.fileType && m.fileType.startsWith("image/");
+      body.innerHTML = isImg
+        ? `<img class="preview-img-full" src="${esc(url)}" alt="${esc(m.title)}" />`
+        : `<iframe class="preview-frame" src="${esc(url)}" title="${esc(m.title)}"></iframe>`;
+      document.getElementById("matPreviewModal").classList.add("open");
+    };
+    window.closeMatPreview = () => {
+      document.getElementById("matPreviewModal").classList.remove("open");
+      document.getElementById("matPreviewBody").innerHTML = "";
+    };
+    document.getElementById("matPreviewDownloadBtn").onclick = () => {
+      if (previewState.storagePath) window.downloadMaterialFile(previewState.storagePath, previewState.fileName);
+    };
+
+    const MODAL_CLOSE_ORDER = [
+      ["confirmModal", () => settleConfirm(false)],
+      ["matPreviewModal", () => closeMatPreview()],
+      ["matModal", () => closeMatModal()],
+      ["profileModal", () => closeProfileModal()],
+      ["userHubModal", () => closeUserHub()],
+      ["slotModal", () => closeSlotModal()],
+      ["semModal", () => closeModalById("semModal")],
+      ["examModal", () => closeModalById("examModal")],
+      ["subjModal", () => closeModalById("subjModal")],
+      ["todoModal", () => closeModalById("todoModal")]
+    ];
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      for (const [id, closeFn] of MODAL_CLOSE_ORDER) {
+        if (document.getElementById(id)?.classList.contains("open")) {
+          closeFn();
+          break;
+        }
+      }
+    });
+
+    window.downloadMaterialById = async (id) => {
+      const m = db.materials.find(x => x.id === id);
+      if (!m?.storagePath) return;
+      await window.downloadMaterialFile(m.storagePath, m.fileName || m.title || "material");
+    };
+
+    window.downloadMaterialFile = async (storagePath, downloadName = "") => {
+      const { urls, error } = await batchGetSignedUrls([storagePath], true);
+      const url = urls.get(storagePath);
+      if (!url) return alert(error ? `Download error: ${error}` : "Download-Link konnte nicht erstellt werden.");
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = downloadName || "material";
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.click();
+    };
+
+    function renderProfileSidebar() {
+      const name = (db.profile?.name || "").trim() || "Profile";
+      const email = currentUser?.email || db.profile?.email || "";
+      const status = currentUser ? (syncMessage || "Auto-sync active") : (email ? `${email} · Local` : "Local only");
+      const btn = document.getElementById("profileBtn");
+      if (btn) btn.title = `${name} — ${status}`;
+      document.getElementById("sidebarProfileDot").classList.toggle("online", !!currentUser);
+    }
+
+    function syncProfileModalUI() {
+      const nameInput = document.getElementById("profileNameInput");
+      const emailInput = document.getElementById("profileEmailInput");
+      if (document.activeElement !== nameInput) nameInput.value = db.profile?.name || "";
+      if (document.activeElement !== emailInput) emailInput.value = currentUser?.email || db.profile?.email || "";
+      document.getElementById("profileUpdateEmailBtn").disabled = !sb || !currentUser;
+      document.getElementById("profilePullBtn").disabled = !sb || !currentUser;
+      document.getElementById("profileSyncNowBtn").disabled = !sb || !currentUser;
+      document.getElementById("profileSignOutBtn").style.display = currentUser ? "" : "none";
+      document.getElementById("profileSyncStatus").textContent = currentUser
+        ? `${currentUser.email} · ${syncMessage || "Auto-sync active"}`
+        : "Not signed in (local cache only)";
+      document.getElementById("profileUpdatedAt").textContent = db.updatedAt
+        ? new Date(db.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+        : "";
+    }
+
+    window.openProfileModal = function () { document.getElementById("profileMsg").textContent = ""; syncProfileModalUI(); document.getElementById("profileModal").classList.add("open"); };
+    window.closeProfileModal = function () { document.getElementById("profileModal").classList.remove("open"); };
+
+    document.getElementById("profileSaveBtn").onclick = async () => {
+      const name = document.getElementById("profileNameInput").value.trim() || "Student";
+      const email = document.getElementById("profileEmailInput").value.trim();
+      db.profile = { name, email: currentUser?.email || email };
+      saveDb(); renderProfileSidebar();
+      if (sb && currentUser) {
+        const { error } = await sb.auth.updateUser({ data: { full_name: name } });
+        document.getElementById("profileMsg").textContent = error ? `Saved locally, auth metadata error: ${error.message}` : "Profile saved & queued for cloud sync.";
+      } else {
+        document.getElementById("profileMsg").textContent = "Profile saved locally.";
+      }
+      syncProfileModalUI();
+    };
+
+    document.getElementById("profileUpdateEmailBtn").onclick = async () => {
+      const msg = document.getElementById("profileMsg");
+      if (!sb || !currentUser) return (msg.textContent = "Sign in first to change your auth email.");
+      const nextEmail = document.getElementById("profileEmailInput").value.trim();
+      if (!nextEmail) return (msg.textContent = "Enter a valid email address.");
+      msg.textContent = "Sending email confirmation...";
+      const { error } = await sb.auth.updateUser({ email: nextEmail }, { emailRedirectTo: window.location.origin + window.location.pathname });
+      if (error) { msg.textContent = error.message; return; }
+      db.profile.email = nextEmail; saveDb();
+      msg.textContent = "Confirmation sent to both old and new email addresses.";
+      syncProfileModalUI();
+    };
+
+    document.getElementById("profilePullBtn").onclick = async () => { await pullProfileFromCloud(true); syncProfileModalUI(); document.getElementById("profileMsg").textContent = syncMessage || "Pulled latest cloud profile."; };
+    document.getElementById("profileSyncNowBtn").onclick = async () => { await pushProfileToCloud(true); syncProfileModalUI(); document.getElementById("profileMsg").textContent = syncMessage || "Synced."; };
+    document.getElementById("profileOpenHubBtn").onclick = () => { closeProfileModal(); openUserHub(); };
+
+    async function handleSignOut() {
+      if (!sb) return;
+      flushCloudSync();
+      await sb.auth.signOut();
+      signedUrlCache.clear();
+      currentUser = null;
+      activeUserId = "guest";
+      pendingCloudSync = false;
+      isApplyingRemote = true;
+      db = loadDbForUser("guest");
+      isApplyingRemote = false;
+      weekOffset = 0;
+      syncMessage = "Signed out";
+      render(); syncProfileModalUI(); syncUserHubUI();
+    }
+    document.getElementById("profileSignOutBtn").onclick = async () => { await handleSignOut(); document.getElementById("profileMsg").textContent = "Signed out."; };
+
+    async function pullProfileFromCloud(force = false) {
+      if (!sb || !currentUser) return;
+      const { data, error } = await sb
+        .from("user_profiles")
+        .select("data, updated_at")
+        .eq("user_id", currentUser.id)
+        .maybeSingle();
+      if (error) { syncMessage = `Cloud pull error: ${error.message}`; renderProfileSidebar(); return; }
+      if (!data?.data || !Object.keys(data.data).length) {
+        db.profile.email = currentUser.email || "";
+        await pushProfileToCloud(true);
+        return;
+      }
+      const localUpdated = Date.parse(db.updatedAt || 0) || 0;
+      const remoteUpdated = Date.parse(data.updated_at || 0) || 0;
+      if (force || remoteUpdated >= localUpdated) {
+        isApplyingRemote = true;
+        db = normalizeDb({ ...data.data, updatedAt: data.updated_at });
+        if (!db.profile.email && currentUser.email) db.profile.email = currentUser.email;
+        rebalanceWeights(null, 0);
+        localStorage.setItem(storageKeyForUser(currentUser.id), JSON.stringify(buildCloudPayload(db, currentUser)));
+        isApplyingRemote = false;
+        pendingCloudSync = false;
+        syncMessage = "Synced from cloud";
+        render();
+      } else if (pendingCloudSync) {
+        await pushProfileToCloud(true);
+      }
+    }
+
+    async function pushProfileToCloud(immediate = false) {
+      if (!sb || !currentUser) return;
+      const run = async () => {
+        if (navigator.onLine === false) { pendingCloudSync = true; syncMessage = "Offline — queued"; renderProfileSidebar(); return; }
+        syncMessage = "Syncing..."; renderProfileSidebar();
+        const nowIso = db.updatedAt || new Date().toISOString();
+        const payloadDb = buildCloudPayload(db, currentUser);
+        const { error } = await sb.from("user_profiles").upsert({
+          user_id: currentUser.id,
+          email: currentUser.email,
+          data: payloadDb,
+          updated_at: nowIso
+        });
+        if (error) {
+          pendingCloudSync = true; syncMessage = `Queued (${error.message})`; renderProfileSidebar();
+          clearTimeout(cloudRetryTimer); cloudRetryTimer = setTimeout(() => pushProfileToCloud(true), 30000);
+          return;
+        }
+        pendingCloudSync = false;
+        syncMessage = `Synced ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+        renderProfileSidebar();
+        if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
+      };
+      clearTimeout(syncTimer);
+      if (immediate) return run();
+      syncTimer = setTimeout(run, 1200);
+    }
+
+    function flushCloudSync() {
+      if (!sb || !currentUser || !pendingCloudSync) return;
+      clearTimeout(syncTimer);
+      pushProfileToCloud(true);
+    }
+
+    function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0]; }
+    function parseIsoDate(iso) { const [y, m, d] = (iso || "2026-12-21").split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
+    function toIso(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; }
+    function getSemesterWeeks() {
+      const sem = getCurrentSem(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
+      const diffDays = Math.max(0, Math.round((end - start) / 86400000));
+      const count = Math.max(1, Math.min(26, Math.ceil((diffDays + 1) / 7)));
+      return Array.from({ length: count }, (_, w) => {
+        const wStart = new Date(start); wStart.setDate(start.getDate() + w * 7);
+        const wEnd = new Date(wStart); wEnd.setDate(wStart.getDate() + 6);
+        return { index: w, wStart, wEnd };
+      });
+    }
+    function getTotalSemesterHalfDays() { return getSemesterWeeks().length * 7 * 2; }
+    function computeWeightedHalfDaysMap() {
+      const totalHalfDays = getTotalSemesterHalfDays(); const n = db.subjects.length; const map = {}; if (!n) return map;
+      const sumW = db.subjects.reduce((a, b) => a + clampWeight(b.weight), 0);
+      const raw = db.subjects.map(s => { const share = sumW > 0 ? clampWeight(s.weight) / sumW : 1 / n; const exact = totalHalfDays * share; return { id: s.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) }; });
+      let remainder = totalHalfDays - raw.reduce((a, x) => a + x.floor, 0);
+      raw.sort((a, b) => b.rem - a.rem);
+      for (let i = 0; i < raw.length; i++) map[raw[i].id] = raw[i].floor + (i < remainder ? 1 : 0);
+      return map;
+    }
+    function ensureSlot(key) { if (!db.slots[key]) db.slots[key] = { subjectId: "", note: "", todos: [] }; db.slots[key].todos = db.slots[key].todos || []; return db.slots[key]; }
+    function cleanupSlot(key) { const s = db.slots[key]; if (!s) return; if (!s.subjectId && !s.note && (!s.todos || !s.todos.length)) delete db.slots[key]; }
+
+    function renderSemSelect() { const sel = document.getElementById("semSelect"); const list = Object.values(db.semesters); sel.innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = getCurrentSem().id; }
+    document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; weekOffset = 0; saveDb(); render(); };
+    document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semModalTitle").textContent = "Neues Semester"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = "2027-09-20"; document.getElementById("semEndInput").value = "2028-01-23"; document.getElementById("semDeleteBtn").style.display = "none"; document.getElementById("semModal").classList.add("open"); };
+    document.getElementById("editSemBtn").onclick = () => { const sem = getCurrentSem(); editingSemMode = "edit"; document.getElementById("semModalTitle").textContent = "Semester bearbeiten"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = Object.keys(db.semesters).length > 1 ? "" : "none"; document.getElementById("semModal").classList.add("open"); };
+    document.getElementById("semSaveBtn").onclick = () => { const name = document.getElementById("semNameInput").value.trim(); const startDate = document.getElementById("semStartInput").value || "2026-12-21"; const endDate = document.getElementById("semEndInput").value || startDate; if (!name) return; if (editingSemMode === "create") { const id = "sem_" + Date.now(); db.semesters[id] = { id, name, startDate, endDate }; db.activeSemesterId = id; } else { const sem = getCurrentSem(); sem.name = name; sem.startDate = startDate; sem.endDate = endDate; } weekOffset = 0; saveDb(); closeModalById("semModal"); render(); };
+    document.getElementById("semDeleteBtn").onclick = () => { if (Object.keys(db.semesters).length <= 1) return; delete db.semesters[getCurrentSem().id]; db.activeSemesterId = Object.keys(db.semesters)[0]; weekOffset = 0; saveDb(); closeModalById("semModal"); render(); };
+
+    function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = "EXAM"; document.getElementById("examDateInput").value = getCurrentSem().endDate || "2027-01-18"; document.getElementById("examTimeInput").value = "09:15"; document.getElementById("examModal").classList.add("open"); }
+    document.getElementById("openExamModalBtn").onclick = () => openExamModal();
+    document.getElementById("examSaveBtn").onclick = () => { const date = document.getElementById("examDateInput").value; if (!date) return; db.exams.push({ id: "e_" + Date.now(), title: document.getElementById("examTitleInput").value.trim() || "EXAM", subjectId: document.getElementById("examSubjSelect").value, date, time: document.getElementById("examTimeInput").value || "09:00" }); saveDb(); closeModalById("examModal"); render(); };
+    window.deleteExam = (id) => { db.exams = db.exams.filter(e => e.id !== id); saveDb(); render(); };
+
+    function openSubjectModal(subjId = null) { editingSubjId = subjId; const isEdit = !!subjId; const s = isEdit ? db.subjects.find(x => x.id === subjId) : null; document.getElementById("subjModalTitle").textContent = isEdit ? "Edit subject" : "New subject"; document.getElementById("newSubjName").value = s ? s.name : ""; document.getElementById("newSubjEcts").value = s ? (Number(s.ects) || 0) : 3; document.getElementById("newSubjWeight").value = s ? clampWeight(s.weight) : Math.max(10, Math.round(100 / (db.subjects.length + 1))); document.getElementById("newSubjColor").value = s ? s.color : "#b85d79"; document.getElementById("deleteSubjBtn").style.display = isEdit && db.subjects.length > 1 ? "" : "none"; document.getElementById("subjModal").classList.add("open"); }
+    document.getElementById("openSubjModalBtn").onclick = () => openSubjectModal(null);
+    window.editSubject = (id) => openSubjectModal(id);
+    document.getElementById("saveSubjBtn").onclick = () => { const name = document.getElementById("newSubjName").value.trim(); if (!name) return; const ects = Number(document.getElementById("newSubjEcts").value) || 0; const weight = clampWeight(document.getElementById("newSubjWeight").value); const color = document.getElementById("newSubjColor").value; if (editingSubjId) { const s = db.subjects.find(x => x.id === editingSubjId); if (s) { s.name = name; s.ects = ects; s.color = color; } rebalanceWeights(editingSubjId, weight); } else { const id = "s_" + Date.now(); const newWeight = db.subjects.length ? Math.min(99, weight) : 100; db.subjects.push({ id, name, ects, weight: newWeight, color }); rebalanceWeights(id, newWeight); } saveDb(); closeModalById("subjModal"); render(); };
+    document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId || db.subjects.length <= 1) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); db.exams = db.exams.filter(e => e.subjectId !== editingSubjId); rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
+    window.setSubjectWeight = (id, val) => { const s = db.subjects.find(x => x.id === id); if (!s) return; rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
+
+    window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
+    window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = Math.max(0, Number(val) || 0); saveDb(); renderTodos(); };
+
+    window.onSlotDragStart = (e, key) => { e.stopPropagation(); dragPayload = { type: "slot", fromKey: key }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
+    window.onSlotTodoDragStart = (e, fromKey, todoIndex) => { e.stopPropagation(); dragPayload = { type: "slot_todo", fromKey, todoIndex }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
+    window.onPoolTodoDragStart = (e, todoId) => { e.stopPropagation(); dragPayload = { type: "pool_todo", todoId }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
+    window.onDragEndClear = (e) => { e.currentTarget.classList.remove("dragging"); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); };
+    window.onSlotDragOver = (e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; e.currentTarget.classList.add("drag-over"); };
+    window.onSlotDragLeave = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("drag-over"); };
+    window.onSlotDrop = (e, toKey) => {
+      e.preventDefault(); e.stopPropagation(); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+      let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
+      dragPayload = null; if (!payload) return;
+      if (payload.type === "pool_todo") { const idx = db.todos.findIndex(t => t.id === payload.todoId); if (idx === -1 || toKey === "__POOL__") return; const item = db.todos[idx]; ensureSlot(toKey).todos.push({ id: item.id, text: item.title, hours: Number(item.hours) || 0, done: !!item.done }); db.todos.splice(idx, 1); }
+      else if (payload.type === "slot_todo") { const src = db.slots[payload.fromKey]; const item = src?.todos?.[payload.todoIndex]; if (!item) return; src.todos.splice(payload.todoIndex, 1); cleanupSlot(payload.fromKey); if (toKey === "__POOL__") db.todos.unshift({ id: item.id || ("t_" + Date.now()), title: item.text, hours: Number(item.hours) || 0, subjectId: src.subjectId || db.subjects[0]?.id || "", quad: "schedule", done: !!item.done }); else if (payload.fromKey !== toKey) ensureSlot(toKey).todos.push(item); }
+      else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) { const src = db.slots[payload.fromKey]; if (!src) return; const dst = db.slots[toKey]; if (dst && (dst.subjectId || dst.note || dst.todos?.length)) { db.slots[toKey] = src; db.slots[payload.fromKey] = dst; } else { db.slots[toKey] = src; delete db.slots[payload.fromKey]; } }
+      saveDb(); render();
+    };
+
+    window.deletePoolTodo = (id) => { db.todos = db.todos.filter(t => t.id !== id); saveDb(); render(); };
+    window.deleteSlotTodo = (key, idx) => { if (!db.slots[key]?.todos) return; db.slots[key].todos.splice(idx, 1); cleanupSlot(key); saveDb(); render(); };
+    window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); render(); };
+    });
+
+    function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = mode === "hours" ? "" : "none"; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; renderCalendar(); }
+    document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
+    window.jumpToWeekHours = (wIdx) => { weekOffset = wIdx; setCalMode("hours"); };
+    document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"); const title = inp.value.trim(); if (!title) return; db.todos.unshift({ id: "t_" + Date.now(), title, hours: 0, subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false }); inp.value = ""; saveDb(); render(); };
+
+    function renderCalendarTodoStrip() {
+      const slotItems = []; Object.entries(db.slots).forEach(([key, slot]) => { (slot?.todos || []).forEach((t, idx) => slotItems.push({ key, idx, text: t.text, done: !!t.done })); });
+      const openTotal = db.todos.filter(t => !t.done).length + slotItems.filter(t => !t.done).length;
+      document.getElementById("calTodoSummary").textContent = ` · ${openTotal} offen`;
+      const pool = document.getElementById("calTodoPool");
+      if (!db.todos.length && !slotItems.length) { pool.innerHTML = `<span class="cal-todo-meta">Keine To-dos vorhanden.</span>`; return; }
+      const freeHtml = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)}</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
+      const slotHtml = slotItems.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onSlotTodoDragStart(event,'${t.key}',${t.idx})" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${t.key}',${t.idx},this.checked)" /><span>${esc(t.text)}</span><button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${t.key}',${t.idx})">×</button></div>`).join("");
+      pool.innerHTML = freeHtml + slotHtml;
+    }
+
+    function getSubj(id) { return db.subjects.find(s => s.id === id) || null; }
+    function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => (k.endsWith("_AM") || k.endsWith("_PM")) && s && s.subjectId === subjId).length; }
+    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.values(db.slots).forEach(slot => { if (slot && slot.subjectId === subjId && Array.isArray(slot.todos)) { slot.todos.forEach(t => { total++; if (t.done) done++; }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
+
+    function renderPhase() {
+      const sem = getCurrentSem(); const totalHalfDays = getTotalSemesterHalfDays(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
+      const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1); const totalMs = Math.max(86400000, end - start);
+      const today = new Date(); today.setHours(0, 0, 0, 0); const todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      document.getElementById("calRangeSub").textContent = `${sem.name} · ${start.getDate()} ${monthNames[start.getMonth()]} – ${end.getDate()} ${monthNames[end.getMonth()]} ${end.getFullYear()}`;
+      const planned = Object.entries(db.slots).filter(([k, s]) => (k.endsWith("_AM") || k.endsWith("_PM")) && s && (s.subjectId || s.note || s.todos?.length)).length;
+      const sortedExams = [...db.exams].sort((a, b) => a.date.localeCompare(b.date));
+      const strokesHtml = sortedExams.map(ex => { const dt = parseIsoDate(ex.date); const pct = Math.max(0, Math.min(100, ((dt - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)} · ${ex.date.slice(5)}</span></div>`; }).join("");
+      let ribbonHtml = ""; for (let i = 0; i < totalDays; i++) { const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt); const amSubj = getSubj(db.slots[`${iso}_AM`]?.subjectId); const pmSubj = getSubj(db.slots[`${iso}_PM`]?.subjectId); ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${amSubj ? `background:${amSubj.color};` : ""}"></div><div class="ribbon-half" style="${pmSubj ? `background:${pmSubj.color};` : ""}"></div></div>`; }
+      const weightMap = computeWeightedHalfDaysMap();
+      const subjStatsHtml = db.subjects.map(s => { const doneHalf = countPlannedHalfDaysForSubject(s.id); const targetHalf = weightMap[s.id] || 0; return `<div><div style="display:flex;justify-content:space-between;"><span><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)} (${clampWeight(s.weight)}%)</span><strong>${doneHalf} / ${targetHalf}</strong></div><div style="color:var(--muted);font-size:11px;margin-top:4px;">${Math.max(0, targetHalf - doneHalf)} half-days open</div></div>`; }).join("");
+      document.getElementById("phaseCard").innerHTML = `<div class="phase-top"><div><strong>Study phase (${esc(sem.name)})</strong> <span style="color:var(--muted);">· <strong>${planned} of ${totalHalfDays} half-days planned</strong></span></div><div style="color:var(--muted);">Total: <strong>100%</strong> · ${sortedExams.length} Prüfung(en)</div></div><div class="timeline-stage"><div style="position:relative;"><div class="timeline-today-line" style="left:${todayPct}%;"></div>${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="timeline-axis"><span>${start.getDate()} ${monthNames[start.getMonth()]} ${start.getFullYear()}</span><span>${end.getDate()} ${monthNames[end.getMonth()]} ${end.getFullYear()}</span></div><div class="phase-stats">${subjStatsHtml}<div><div style="display:flex;justify-content:space-between;"><span>□ Buffer</span><strong>0</strong></div><div style="color:var(--muted);font-size:11px;margin-top:4px;">free to use</div></div></div>`;
+    }
+
+    function renderWeekOverview() {
+      const weeks = getSemesterWeeks(); const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
+      document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
+        let halfPlanned = 0, hourPlanned = 0, openTodos = 0, examCount = 0;
+        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["AM", "PM"].forEach(h => { const s = db.slots[`${iso}_${h}`]; if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H")) { if (s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); } }); }
+        const pct = Math.round((halfPlanned / 14) * 100);
+        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${halfPlanned}/14</span></div><div class="week-ov-dates">${wStart.getDate()} ${monthNames[wStart.getMonth()]} – ${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div><div class="week-ov-bar"><i style="width:${pct}%;"></i></div><div class="week-ov-meta"><span>${openTodos} To-dos</span><span>${examCount ? examCount + " Exam" : hourPlanned ? hourPlanned + "h" : "–"}</span></div></div>`;
+      }).join("");
+    }
+
+    function renderTodoListHtml(key, todos) { if (!todos || !todos.length) return ""; return `<div class="slot-todos">` + todos.map((t, idx) => `<div class="slot-todo ${t.done ? "done" : ""}" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation()"><label><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${key}',${idx},this.checked)" /><span>${esc(t.text)}</span></label><button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${key}',${idx})">×</button></div>`).join("") + `</div>`; }
+
+    function renderCalendar() {
+      renderPhase(); renderWeekOverview(); renderCalendarTodoStrip(); const weeks = getSemesterWeeks(); const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      if (calMode === "half") {
+        let html = ""; weeks.forEach(({ index: w, wStart, wEnd }) => { html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()} ${monthNames[wStart.getMonth()]} –<br>${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div></div><div class="days-grid">`; for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); const dayExams = db.exams.filter(ex => ex.date === iso); html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`; dayExams.forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; }); ["AM", "PM"].forEach(half => { const key = `${iso}_${half}`; const slot = db.slots[key]; const subj = slot ? getSubj(slot.subjectId) : null; const filled = !!(subj || slot?.note || (slot?.todos && slot.todos.length)); const style = subj ? `border-color:${subj.color};background:${subj.color}26;` : ""; html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${half === "AM" ? "Morning (VM)" : "Afternoon (NM)"}')">`; if (!filled) html += `<div class="slot-empty">+</div>`; else { const title = (subj ? subj.name : "") || slot.note || "To-Dos"; html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span><button class="icon-del" title="Slot löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`; } html += `</div>`; }); html += `</div>`; } html += `</div></div>`; }); document.getElementById("calendarHalfView").innerHTML = html; return;
+      }
+      const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)); const { wStart } = weeks[safeOffset]; const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(wStart); dt.setDate(wStart.getDate() + i); return { dt, iso: toIso(dt), label: `${dayNames[i]} ${dt.getDate()} ${monthNames[dt.getMonth()]}` }; }); const hours = Array.from({ length: 17 }, (_, i) => i + 6);
+      let html = `<div class="hours-toolbar"><div><div style="font-weight:700;">Week ${String(safeOffset + 1).padStart(2, "0")} / ${String(weeks.length).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</div><div class="hours-hint">Drag & Drop für Uhrzeitänderungen · × zum Löschen.</div></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">← Prev</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">Next →</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">Hour</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
+      hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const key = `${d.iso}_H${hh}`; const slot = db.slots[key]; const subj = slot ? getSubj(slot.subjectId) : null; const style = subj ? `background:${subj.color}26;border-left:3px solid ${subj.color};` : ""; html += `<td class="hour-cell" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${d.iso} · ${hh}:00')">`; if (slot && (subj || slot.note)) html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc((subj ? subj.name : "") || slot.note)}</span><button class="icon-del" title="Stunde löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>`; if (slot?.todos?.length) html += renderTodoListHtml(key, slot.todos); html += `</td>`; }); html += `</tr>`; });
+      html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
+    }
+
+    window.toggleSlotTodo = (key, idx, done) => { if (!db.slots[key]?.todos?.[idx]) return; db.slots[key].todos[idx].done = done; saveDb(); render(); };
+    window.openSlotModal = (key, title) => { editingKey = key; draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] }); document.getElementById("slotModalTitle").textContent = title; const sel = document.getElementById("slotSubjSelect"); sel.innerHTML = `<option value="">– None –</option>` + db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = draftSlot.subjectId || ""; document.getElementById("slotNoteInput").value = draftSlot.note || ""; renderDraftTodos(); document.getElementById("slotModal").classList.add("open"); };
+    window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
+    function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text)}</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
+    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: String(Date.now()), text: val, hours: 0, done: false }); inp.value = ""; renderDraftTodos(); };
+    document.getElementById("slotSaveBtn").onclick = () => { draftSlot.subjectId = document.getElementById("slotSubjSelect").value; draftSlot.note = document.getElementById("slotNoteInput").value.trim(); if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) delete db.slots[editingKey]; else db.slots[editingKey] = draftSlot; saveDb(); closeSlotModal(); render(); };
+    document.getElementById("slotClearBtn").onclick = () => { delete db.slots[editingKey]; saveDb(); closeSlotModal(); render(); };
+
+    function renderSubjects() { const ects = db.subjects.reduce((a, b) => a + (Number(b.ects) || 0), 0); const sumW = db.subjects.reduce((a, b) => a + clampWeight(b.weight), 0); const weightMap = computeWeightedHalfDaysMap(); document.getElementById("subjCount").textContent = db.subjects.length; document.getElementById("subjMeta").textContent = `${db.subjects.length} subject · ${ects} ECTS · Total: ${sumW}%`; document.getElementById("subjectsGrid").innerHTML = db.subjects.map(s => { const subExams = db.exams.filter(e => e.subjectId === s.id); const doneHalf = countPlannedHalfDaysForSubject(s.id); const allocHalf = weightMap[s.id] || 0; const stats = getTodoStatsForSubject(s.id); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><div style="display:flex;gap:4px;"><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button><button style="padding:2px 7px;font-size:11px;" onclick="openExamModal('${s.id}')">+ Prüfung</button></div></div><div style="color:var(--muted);font-size:11px;margin-bottom:8px;">${s.ects || 0} ECTS · ${allocHalf} Halbtage (${doneHalf} geplant)</div><div class="subj-meta-row"><span>Gewichtung (0–100%)</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" step="1" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" /><span>%</span></span></div><div class="subj-stat-box"><div class="topic-row" style="margin-bottom:0;"><span>Aufgaben gelöst</span><div class="topic-bar"><i style="width:${stats.pct}%;background:${s.color};"></i></div><strong style="color:var(--text);">${stats.done}/${stats.total}</strong></div></div>${subExams.map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)} ${esc(ex.time || "")}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`; }).join(""); }
+
+    function formatSize(bytes) { if (!bytes) return ""; if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`; return `${(bytes / (1024 * 1024)).toFixed(1)} MB`; }
+    function relevanceRank(r) { return r === "High" ? 3 : r === "Medium" ? 2 : 1; }
+
+    function renderMaterialsFilters() {
+      const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))];
+      document.getElementById("matSubjectFilters").innerHTML = filters.map(f =>
+        `<button class="pill ${matSubjectFilter === f.id ? "active" : ""}" onclick="matSubjectFilter='${f.id}';renderMaterials()">${esc(f.label)}</button>`
+      ).join("");
+      const hasActiveFilter = !!(matSearchQuery.trim() || matSubjectFilter !== "ALL" || matSortBy !== "newest");
+      document.getElementById("matClearFiltersBtn").style.display = hasActiveFilter ? "" : "none";
+    }
+
+    async function renderMaterials() {
+      const seq = ++materialsRenderSeq;
+      renderMaterialsFilters();
+      const container = document.getElementById("materialsList");
+      const q = matSearchQuery.trim().toLowerCase();
+      const subjectsToRender = db.subjects.filter(s => matSubjectFilter === "ALL" || s.id === matSubjectFilter);
+
+      let totalShown = 0;
+      const perSubject = subjectsToRender.map(s => {
+        const totalForSubj = db.materials.filter(m => m.subjectId === s.id).length;
+        const items = db.materials
+          .filter(m => m.subjectId === s.id)
+          .filter(m => !q || (m.title || "").toLowerCase().includes(q) || (m.fileName || "").toLowerCase().includes(q))
+          .sort((a, b) => {
+            if (matSortBy === "relevance") return relevanceRank(b.relevance) - relevanceRank(a.relevance);
+            if (matSortBy === "size") return (Number(b.fileSize) || 0) - (Number(a.fileSize) || 0);
+            if (matSortBy === "title") return (a.title || "").localeCompare(b.title || "");
+            return String(b.createdAt || b.id).localeCompare(String(a.createdAt || a.id));
+          });
+        totalShown += items.length;
+        return { subject: s, totalForSubj, items };
+      });
+
+      document.getElementById("matSummarySub").textContent = `${totalShown} of ${db.materials.length} items shown · Notes, PDFs & images.`;
+
+      const allPaths = perSubject.flatMap(x => x.items.map(m => m.storagePath).filter(Boolean));
+      const { urls: signedMap } = (sb && currentUser && allPaths.length) ? await batchGetSignedUrls(allPaths, false) : { urls: new Map() };
+      if (seq !== materialsRenderSeq) return;
+
+      container.innerHTML = perSubject.map(({ subject: s, totalForSubj, items }) => {
+        const countLabel = q ? `${items.length} of ${totalForSubj} shown` : `${items.length} shown`;
+        return `<div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div>
+            <span class="cal-todo-meta">${countLabel}</span>
+          </div>
+          ${items.length ? items.map(m => {
+            const isImg = m.fileType && m.fileType.startsWith("image/");
+            const isPdf = m.fileType === "application/pdf" || (m.fileName && m.fileName.toLowerCase().endsWith(".pdf"));
+            const hasCloudFile = !!(m.storagePath && sb && currentUser);
+            const isLocked = !!(m.storagePath && !hasCloudFile);
+            const badge = isLocked ? "LOCKED" : isPdf ? "PDF" : isImg ? "IMG" : "NOTE";
+            const sizeText = m.fileSize ? ` · ${formatSize(m.fileSize)}` : "";
+            const relClass = m.relevance === "High" ? "high" : "";
+            const signedUrl = hasCloudFile ? signedMap.get(m.storagePath) : "";
+            const fileActions = hasCloudFile ? `
+              <button class="mat-link" type="button" onclick="openMaterialPreviewById('${esc(m.id)}')">Preview</button>
+              <button class="mat-link" type="button" onclick="downloadMaterialById('${esc(m.id)}')">Download</button>
+            ` : (isLocked ? `<button class="mat-link" type="button" onclick="openUserHub()">Sign in to view</button>` : "");
+            const imgSlot = isImg && signedUrl
+              ? `<img class="mat-preview-img" src="${esc(signedUrl)}" alt="${esc(m.title)}" onclick="openMaterialPreviewById('${esc(m.id)}')" />`
+              : "";
+            return `<div class="mat-item"><div class="mat-top"><div class="mat-title-wrap"><span class="mat-badge ${isLocked ? "locked" : ""}">${badge}</span><strong>${esc(m.title)}</strong><span style="color:var(--muted);font-size:11px;">${esc(m.fileName || "")}${sizeText}</span></div><div class="mat-actions">${fileActions}<span class="mat-rel-badge ${relClass}">${esc(m.relevance)}</span><button class="icon-del" title="Löschen" onclick="deleteMaterial('${esc(m.id)}')">×</button></div></div>${imgSlot}</div>`;
+          }).join("") : `<div style="color:var(--muted);">No matching resources for this subject.</div>`}
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("matSearchInput").addEventListener("input", (e) => { matSearchQuery = e.target.value; renderMaterials(); });
+    document.getElementById("matSortSelect").addEventListener("change", (e) => { matSortBy = e.target.value; renderMaterials(); });
+    document.getElementById("matClearFiltersBtn").onclick = () => {
+      matSearchQuery = "";
+      matSubjectFilter = "ALL";
+      matSortBy = "newest";
+      document.getElementById("matSearchInput").value = "";
+      document.getElementById("matSortSelect").value = "newest";
+      renderMaterials();
+    };
+
+    window.deleteMaterial = async (id) => {
+      const target = db.materials.find(m => m.id === id);
+      if (target?.storagePath) {
+        if (!sb || !currentUser) {
+          const ok = await openConfirmModal({
+            title: "Remove signed-out material?",
+            message: "You are signed out. This removes the entry from your list now, but the file in Supabase Storage cannot be deleted until you sign in.",
+            confirmLabel: "Remove entry"
+          });
+          if (!ok) return;
+        } else {
+          const { error } = await sb.storage.from(STORAGE_BUCKET).remove([target.storagePath]);
+          if (error) return alert(`Storage-Löschen fehlgeschlagen: ${error.message}`);
+          signedUrlCache.delete(`${target.storagePath}::view`);
+          signedUrlCache.delete(`${target.storagePath}::dl`);
+        }
+      }
+      db.materials = db.materials.filter(m => m.id !== id);
+      saveDb(); renderMaterials();
+    };
+
+    function setMatProgress(pct) {
+      const wrap = document.getElementById("matProgressWrap");
+      const bar = document.getElementById("matProgressBar");
+      if (pct <= 0) { wrap.classList.remove("active"); bar.style.width = "0%"; return; }
+      wrap.classList.add("active");
+      bar.style.width = `${Math.min(100, pct)}%`;
+    }
+    function setMatError(msg = "") {
+      const el = document.getElementById("matErrorBanner");
+      document.getElementById("matErrorText").textContent = msg;
+      el.classList.toggle("active", !!msg);
+    }
+    window.closeMatModal = () => {
+      selectedMatFile = null;
+      setMatProgress(0);
+      setMatError("");
+      document.getElementById("matModal").classList.remove("open");
+    };
+
+    function handlePickedMaterialFile(file) {
+      if (!file) return;
+      setMatError("");
+      if (!ALLOWED_MIME_TYPES.has(file.type)) {
+        selectedMatFile = null;
+        setMatError("Unsupported file type. Use PDF, PNG, JPG, WEBP, or GIF.");
+        return;
+      }
+      if (file.size > MAX_STORAGE_FILE_BYTES) {
+        selectedMatFile = null;
+        setMatError("File exceeds the 50 MB bucket limit.");
+        return;
+      }
+      selectedMatFile = file;
+      if (!document.getElementById("matTitleInput").value.trim()) {
+        document.getElementById("matTitleInput").value = file.name.replace(/\.[^.]+$/, "");
+      }
+      document.getElementById("matFileInfo").textContent = `${file.name} (${formatSize(file.size)}) · Ready`;
+    }
+
+    document.getElementById("addMatBtn").onclick = () => {
+      selectedMatFile = null;
+      setMatProgress(0);
+      setMatError("");
+      const sel = document.getElementById("matSubjSelect");
+      sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      document.getElementById("matTitleInput").value = "";
+      document.getElementById("matRelSelect").value = "Medium";
+      document.getElementById("matFileInput").value = "";
+      document.getElementById("matFileInfo").textContent = currentUser
+        ? "Private bucket · max. 50 MB (PDF, PNG, JPG, WEBP, GIF)"
+        : "Sign in first to upload files to the private bucket (notes still work locally).";
+      document.getElementById("matModal").classList.add("open");
+    };
+
+    const matDropzone = document.getElementById("matDropzone");
+    matDropzone.onclick = () => document.getElementById("matFileInput").click();
+    matDropzone.ondragover = (e) => { e.preventDefault(); matDropzone.classList.add("drag-over"); };
+    matDropzone.ondragleave = () => matDropzone.classList.remove("drag-over");
+    matDropzone.ondrop = (e) => { e.preventDefault(); matDropzone.classList.remove("drag-over"); handlePickedMaterialFile(e.dataTransfer.files?.[0]); };
+    document.getElementById("matFileInput").onchange = (e) => handlePickedMaterialFile(e.target.files?.[0]);
+
+    async function saveMaterialResource() {
+      const saveBtn = document.getElementById("matSaveBtn");
+      const file = selectedMatFile || document.getElementById("matFileInput").files[0] || null;
+      const title = document.getElementById("matTitleInput").value.trim() || (file ? file.name : "");
+      if (!title || !db.subjects.length) return setMatError("Enter a title first.");
+      const subjectId = document.getElementById("matSubjSelect").value;
+      const relevance = document.getElementById("matRelSelect").value;
+      const id = "m_" + Date.now();
+
+      let storagePath = "";
+      if (file) {
+        if (!sb || !currentUser) return setMatError("Sign in to upload PDFs or images to the private bucket.");
+        if (!ALLOWED_MIME_TYPES.has(file.type)) return setMatError("Unsupported file type.");
+        if (file.size > MAX_STORAGE_FILE_BYTES) return setMatError("File exceeds 50 MB.");
+        storagePath = `${currentUser.id}/${id}-${sanitizeFileName(file.name)}`;
+        saveBtn.disabled = true;
+        setMatProgress(35);
+        document.getElementById("matFileInfo").textContent = "Uploading to private bucket...";
+        const { error } = await sb.storage
+          .from(STORAGE_BUCKET)
+          .upload(storagePath, file, { contentType: file.type || "application/octet-stream", upsert: false });
+        saveBtn.disabled = false;
+        if (error) { setMatProgress(0); return setMatError(`Upload failed: ${error.message}`); }
+        setMatProgress(100);
+      }
+
+      db.materials.unshift({
+        id, subjectId, title, relevance,
+        fileName: file ? file.name : "",
+        fileType: file ? file.type : "",
+        fileSize: file ? file.size : 0,
+        storagePath,
+        createdAt: new Date().toISOString()
+      });
+      saveDb();
+      closeMatModal();
+      renderMaterials();
+    }
+    document.getElementById("matSaveBtn").onclick = saveMaterialResource;
+    document.getElementById("matRetryBtn").onclick = saveMaterialResource;
+
+    function renderTodos() { const open = db.todos.filter(t => !t.done).length; const totalHours = db.todos.reduce((a, b) => a + (Number(b.hours) || 0), 0); document.getElementById("todoMeta").textContent = `${open} open to-dos · ${totalHours}h Aufwand`; const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))]; document.getElementById("todoFilters").innerHTML = filters.map(f => `<button class="pill ${todoFilter === f.id ? "active" : ""}" onclick="todoFilter='${f.id}';renderTodos()">${esc(f.label)}</button>`).join(""); const quads = [["do_first", "Do first", "URGENT · IMPORTANT"], ["schedule", "Schedule", "NOT URGENT · IMPORTANT"], ["do_quickly", "Do quickly", "URGENT · NOT IMPORTANT"], ["later", "Later", "NOT URGENT · NOT IMPORTANT"]]; const filtered = db.todos.filter(t => todoFilter === "ALL" || t.subjectId === todoFilter); document.getElementById("eisenhowerGrid").innerHTML = quads.map(([q, title, tag]) => { const items = filtered.filter(t => t.quad === q); return `<div class="quad"><div class="quad-head"><span>${title}</span><span style="color:var(--muted);font-size:10px;">${tag}</span></div>${items.length ? items.map(t => `<div class="todo-row"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renamePoolTodo('${t.id}',this.value)" /><input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" /><span style="color:var(--muted);font-size:11px;">h</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("") : `<div style="color:var(--muted);font-size:12px;">No to-dos.</div>`}</div>`; }).join(""); }
+    window.toggleTodo = (id, done) => { const t = db.todos.find(x => x.id === id); if (t) { t.done = done; saveDb(); render(); } };
+    document.getElementById("openTodoModalBtn").onclick = () => { const sel = document.getElementById("newTodoSubj"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoHours").value = "1"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todos.push({ id: "t_" + Date.now(), title, hours: Math.max(0, Number(document.getElementById("newTodoHours").value) || 0), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); saveDb(); closeModalById("todoModal"); render(); };
+
+    let secLeft = 25 * 60, timerId = null;
+    function updateTimer() { document.getElementById("timerDisplay").textContent = `${String(Math.floor(secLeft / 60)).padStart(2, "0")}:${String(secLeft % 60).padStart(2, "0")}`; }
+    document.getElementById("timerToggleBtn").onclick = (e) => { if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "▶ Start"; } else { e.target.textContent = "❚❚ Pause"; timerId = setInterval(() => { if (secLeft > 0) { secLeft--; updateTimer(); } else { clearInterval(timerId); timerId = null; db.focusMinutes += 25; saveDb(); renderFocus(); } }, 1000); } };
+    document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerId); timerId = null; secLeft = 25 * 60; updateTimer(); document.getElementById("timerToggleBtn").textContent = "▶ Start"; };
+    function renderFocus() { document.getElementById("focusSubject").innerHTML = `<option>General</option>` + db.subjects.map(s => `<option>${esc(s.name)}</option>`).join(""); document.getElementById("focusLog").textContent = db.focusMinutes ? `${db.focusMinutes} min completed today.` : "No work block yet today."; }
+
+    document.getElementById("exportBtn").onclick = () => { const blob = new Blob([JSON.stringify(buildCloudPayload(db, currentUser), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `studyroom-${getCurrentSem().name}.json`; a.click(); };
+    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
+    document.getElementById("importFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; db = normalizeDb(JSON.parse(await f.text())); rebalanceWeights(null, 0); saveDb(); render(); };
+
+    window.openUserHub = function () { syncUserHubUI(); document.getElementById("userHubModal").classList.add("open"); };
+    window.closeUserHub = function () { document.getElementById("userHubModal").classList.remove("open"); };
+
+    function startOtpCooldown(seconds = 60) { otpCooldownSec = seconds; clearInterval(otpCooldownTimer); const tick = () => { const hubBtn = document.getElementById("hubMagicBtn"); if (otpCooldownSec > 0) { if (hubBtn) { hubBtn.disabled = true; hubBtn.textContent = `Wait ${otpCooldownSec}s`; } otpCooldownSec--; } else { if (hubBtn) { hubBtn.disabled = false; hubBtn.textContent = "Send magic link"; } clearInterval(otpCooldownTimer); } }; tick(); otpCooldownTimer = setInterval(tick, 1000); }
+    function syncUserHubUI() { const signedIn = !!currentUser; document.getElementById("hubSignedOutView").style.display = signedIn ? "none" : ""; document.getElementById("hubSignedInView").style.display = signedIn ? "" : "none"; if (signedIn) { document.getElementById("hubUserEmail").textContent = currentUser.email || ""; document.getElementById("hubSyncMeta").textContent = `Status: ${syncMessage || "Auto-sync active"} · Last updated: ${db.updatedAt || "never"}`; } const bytes = new Blob([localStorage.getItem(storageKeyForUser(activeUserId)) || ""]).size; document.getElementById("hubStorageMeta").textContent = `Local DB: ${(bytes / 1024).toFixed(1)} KB · Materials: ${db.materials.length}`; if (otpCooldownSec > 0) startOtpCooldown(otpCooldownSec); }
+
+    document.getElementById("hubAuditBtn").onclick = async () => {
+      const items = db.materials || [];
+      const cloudItems = items.filter(m => m.storagePath);
+      const notesOnly = items.length - cloudItems.length;
+      const unscoped = currentUser ? cloudItems.filter(m => !m.storagePath.startsWith(`${currentUser.id}/`)).length : 0;
+      const locked = currentUser ? 0 : cloudItems.length;
+      let bucketSummary = "";
+      if (sb && currentUser) {
+        const { data, error } = await sb.storage.from(STORAGE_BUCKET).list(currentUser.id, { limit: 200 });
+        if (error) {
+          bucketSummary = ` · Bucket check error: ${error.message}`;
+        } else {
+          const referenced = new Set(cloudItems.map(m => m.storagePath));
+          const files = (data || []).filter(f => f && f.name);
+          const orphans = files.filter(f => !referenced.has(`${currentUser.id}/${f.name}`)).length;
+          bucketSummary = ` · Bucket: ${files.length} files (${orphans} orphan${orphans === 1 ? "" : "s"})`;
+        }
+      }
+      document.getElementById("hubAuditResult").textContent =
+        `${items.length} total (${cloudItems.length} cloud-backed, ${notesOnly} note-only) · ${locked} locked · ${unscoped} unscoped${bucketSummary}.`;
+    };
+
+    document.getElementById("hubMagicBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const email = document.getElementById("hubEmail").value.trim(); if (!email) return (msg.textContent = "Enter an email first."); const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } }); if (error) { msg.textContent = error.message; if (error.status === 429 || /rate limit/i.test(error.message)) startOtpCooldown(60); return; } msg.textContent = "Magic link sent. Check inbox/spam."; startOtpCooldown(60); };
+    document.getElementById("hubPwSignInBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signInWithPassword({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Signed in."; };
+    document.getElementById("hubPwSignUpBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signUp({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Account created."; };
+    document.getElementById("hubPullBtn").onclick = async () => { await pullProfileFromCloud(true); syncUserHubUI(); };
+    document.getElementById("hubPushBtn").onclick = async () => { await pushProfileToCloud(true); syncUserHubUI(); };
+    document.getElementById("hubSignOutBtn").onclick = handleSignOut;
+    document.getElementById("hubResetLocalBtn").onclick = () => { localStorage.removeItem(storageKeyForUser(activeUserId)); if (activeUserId === "guest") localStorage.removeItem(LEGACY_KEY); db = structuredClone(DEFAULT_DATA); if (currentUser?.email) db.profile.email = currentUser.email; rebalanceWeights(null, 0); render(); syncUserHubUI(); };
+
+    function esc(str) { return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
+    function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); }
+
+    async function switchActiveUser(nextUser, forcePull = false) {
+      const nextId = nextUser?.id || "guest";
+      const changed = nextId !== activeUserId;
+      currentUser = nextUser || null;
+      if (changed) {
+        signedUrlCache.clear();
+        activeUserId = nextId;
+        isApplyingRemote = true;
+        db = loadDbForUser(nextId);
+        if (nextUser?.email && !db.profile.email) db.profile.email = nextUser.email;
+        rebalanceWeights(null, 0);
+        isApplyingRemote = false;
+        weekOffset = 0;
+        render();
+      } else if (nextUser?.email) {
+        db.profile.email = nextUser.email;
+        renderProfileSidebar();
+      }
+      if (nextUser && (changed || forcePull)) {
+        await pullProfileFromCloud(changed || forcePull);
+      }
+      if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
+      if (document.getElementById("userHubModal").classList.contains("open")) syncUserHubUI();
+    }
+
+    window.addEventListener("online", () => { if (currentUser && pendingCloudSync) pushProfileToCloud(true); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushCloudSync(); });
+    window.addEventListener("pagehide", flushCloudSync);
+
+    document.querySelectorAll(".backdrop").forEach((el) => el.classList.remove("open"));
+
+    try {
+      if (sb) {
+        sb.auth.getSession().then(({ data }) => { if (data.session?.user) switchActiveUser(data.session.user, true); });
+        sb.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT") { handleSignOut(); return; }
+          if (session?.user) switchActiveUser(session.user, event === "SIGNED_IN");
+        });
+      }
+      rebalanceWeights(null, 0);
+      applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+      updateTimer();
+      render();
+    } catch (err) {
+      console.error("Init failed:", err);
+    }
+  </script>
+</body>
+</html>
