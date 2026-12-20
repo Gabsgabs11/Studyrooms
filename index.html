@@ -966,12 +966,11 @@
           <input id="hubEmail" type="email" placeholder="you@example.com" />
         </div>
         <div class="field">
-          <label>Password (optional for password login)</label>
+          <label>Password</label>
           <input id="hubPassword" type="password" placeholder="••••••••" />
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="primary" id="hubMagicBtn">Send magic link</button>
-          <button type="button" id="hubPwSignInBtn">Sign in</button>
+          <button type="button" class="primary" id="hubPwSignInBtn">Sign in</button>
           <button type="button" id="hubPwSignUpBtn">Create account</button>
         </div>
         <div class="cal-todo-meta" id="hubAuthMsg" style="margin-top:8px;"></div>
@@ -1087,8 +1086,6 @@
     let pendingCloudSync = false;
     let isApplyingRemote = false;
     let syncMessage = "";
-    let otpCooldownSec = 0;
-    let otpCooldownTimer = null;
 
     function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
     window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
@@ -1810,8 +1807,17 @@
     window.openUserHub = function () { syncUserHubUI(); document.getElementById("userHubModal").classList.add("open"); };
     window.closeUserHub = function () { document.getElementById("userHubModal").classList.remove("open"); };
 
-    function startOtpCooldown(seconds = 60) { otpCooldownSec = seconds; clearInterval(otpCooldownTimer); const tick = () => { const hubBtn = document.getElementById("hubMagicBtn"); if (otpCooldownSec > 0) { if (hubBtn) { hubBtn.disabled = true; hubBtn.textContent = `Wait ${otpCooldownSec}s`; } otpCooldownSec--; } else { if (hubBtn) { hubBtn.disabled = false; hubBtn.textContent = "Send magic link"; } clearInterval(otpCooldownTimer); } }; tick(); otpCooldownTimer = setInterval(tick, 1000); }
-    function syncUserHubUI() { const signedIn = !!currentUser; document.getElementById("hubSignedOutView").style.display = signedIn ? "none" : ""; document.getElementById("hubSignedInView").style.display = signedIn ? "" : "none"; if (signedIn) { document.getElementById("hubUserEmail").textContent = currentUser.email || ""; document.getElementById("hubSyncMeta").textContent = `Status: ${syncMessage || "Auto-sync active"} · Last updated: ${db.updatedAt || "never"}`; } const bytes = new Blob([localStorage.getItem(storageKeyForUser(activeUserId)) || ""]).size; document.getElementById("hubStorageMeta").textContent = `Local DB: ${(bytes / 1024).toFixed(1)} KB · Materials: ${db.materials.length}`; if (otpCooldownSec > 0) startOtpCooldown(otpCooldownSec); }
+    function syncUserHubUI() {
+      const signedIn = !!currentUser;
+      document.getElementById("hubSignedOutView").style.display = signedIn ? "none" : "";
+      document.getElementById("hubSignedInView").style.display = signedIn ? "" : "none";
+      if (signedIn) {
+        document.getElementById("hubUserEmail").textContent = currentUser.email || "";
+        document.getElementById("hubSyncMeta").textContent = `Status: ${syncMessage || "Auto-sync active"} · Last updated: ${db.updatedAt || "never"}`;
+      }
+      const bytes = new Blob([localStorage.getItem(storageKeyForUser(activeUserId)) || ""]).size;
+      document.getElementById("hubStorageMeta").textContent = `Local DB: ${(bytes / 1024).toFixed(1)} KB · Materials: ${db.materials.length}`;
+    }
 
     document.getElementById("hubAuditBtn").onclick = async () => {
       const items = db.materials || [];
@@ -1835,7 +1841,6 @@
         `${items.length} total (${cloudItems.length} cloud-backed, ${notesOnly} note-only) · ${locked} locked · ${unscoped} unscoped${bucketSummary}.`;
     };
 
-    document.getElementById("hubMagicBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const email = document.getElementById("hubEmail").value.trim(); if (!email) return (msg.textContent = "Enter an email first."); const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: window.location.origin + window.location.pathname } }); if (error) { msg.textContent = error.message; if (error.status === 429 || /rate limit/i.test(error.message)) startOtpCooldown(60); return; } msg.textContent = "Magic link sent. Check inbox/spam."; startOtpCooldown(60); };
     document.getElementById("hubPwSignInBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signInWithPassword({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Signed in."; };
     document.getElementById("hubPwSignUpBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signUp({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Account created."; };
     document.getElementById("hubPullBtn").onclick = async () => { await pullProfileFromCloud(true); syncUserHubUI(); };
