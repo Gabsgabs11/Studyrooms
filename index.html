@@ -87,12 +87,13 @@
     .icon-del {
       border: none;
       background: transparent;
-      color: var(--muted);
+      color: inherit;
+      opacity: 0.72;
       padding: 0 3px;
       font-size: 13px;
       line-height: 1;
     }
-    .icon-del:hover { color: #dc2626; background: transparent; }
+    .icon-del:hover { color: #ef4444; opacity: 1; background: transparent; }
 
     .app {
       display: grid;
@@ -233,7 +234,7 @@
     .page-title { display: flex; align-items: baseline; gap: 10px; }
     .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { color: var(--muted); font-size: 12px; }
-    .cal-controls { display: flex; align-items: center; gap: 8px; }
+    .cal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .seg {
       display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden;
       background: var(--bg-surface);
@@ -256,7 +257,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 10px; flex-wrap: wrap;
     }
-    .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 480px; }
+    .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 520px; }
     .cal-todo-form input[type="text"] {
       flex: 1; background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 7px; padding: 6px 10px; font-size: 12px;
@@ -340,7 +341,7 @@
     .day-label { font-size: 10px; color: var(--muted); padding-left: 2px; }
 
     .half-slot {
-      min-height: 58px; border: 1px dashed var(--border); border-radius: 7px;
+      min-height: 62px; border: 1px dashed var(--border); border-radius: 7px;
       background: var(--bg-elev); padding: 5px 6px; cursor: pointer;
       display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
       transition: border-color 0.12s ease, background 0.12s ease;
@@ -387,24 +388,28 @@
     }
     .hour-cell { height: 48px; padding: 0; position: relative; cursor: pointer; transition: background 0.12s ease; }
     .hour-cell:hover { background: var(--bg-hover); }
+    .quarter-lines {
+      position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: repeat(4, 1fr);
+    }
+    .quarter-lines > i { border-bottom: 1px dashed rgba(154, 154, 146, 0.14); display: block; }
     .hour-blob {
       position: absolute;
-      left: 3px;
-      right: 3px;
-      top: 2px;
+      left: 2px;
+      right: 2px;
       border-radius: 6px;
       border: 1px solid var(--border);
       padding: 4px 6px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
       overflow: hidden;
-      z-index: 2;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      z-index: 3;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
     }
     .hour-blob-dur {
       font-size: 9px;
-      color: var(--muted);
+      opacity: 0.85;
       font-variant-numeric: tabular-nums;
       flex: 0 0 auto;
     }
@@ -534,39 +539,59 @@
     }
     .err-banner.active { display: flex; }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    /* Vertical collapsible To-Do groups */
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
     .pill {
       padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
       background: var(--bg-surface); font-size: 12px; cursor: pointer;
     }
     .pill.active { background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg); font-weight: 600; }
-    .eisenhower { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .quad {
-      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; min-height: 120px;
+    .todo-vertical-stack { display: flex; flex-direction: column; gap: 12px; }
+    .quad-group {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
     }
-    .quad-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+    .quad-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; background: var(--bg-elev); border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer; user-select: none;
+    }
+    .quad-group.collapsed .quad-body { display: none; }
+    .quad-group.collapsed .quad-header { border-bottom: none; }
+    .quad-body { padding: 12px 14px; }
+    .quad-quick-add { display: flex; gap: 6px; margin-bottom: 10px; }
+    .quad-quick-add input[type="text"] {
+      flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px;
+    }
+    .quad-quick-add input[type="number"] {
+      width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right;
+    }
     .todo-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 6px 8px; border: 1px solid var(--border-subtle); border-radius: 6px; margin-bottom: 6px; background: var(--bg-elev);
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: 7px; margin-bottom: 6px;
+      cursor: grab; transition: transform 0.1s ease;
     }
+    .todo-row:active { cursor: grabbing; }
     .todo-edit-title {
-      flex: 1; min-width: 80px; background: transparent; border: none; outline: none;
-      padding: 2px 4px; border-radius: 4px;
+      flex: 1; min-width: 90px; background: transparent; border: none; outline: none;
+      padding: 2px 4px; border-radius: 4px; color: inherit;
     }
-    .todo-edit-title:focus { background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border); }
+    .todo-edit-title:focus { background: rgba(0, 0, 0, 0.14); }
     .todo-edit-hours {
-      width: 58px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right;
+      width: 60px; background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right; color: inherit;
     }
     .todo-when-badge {
       font-size: 10px;
-      color: var(--muted);
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: rgba(0, 0, 0, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 5px;
       padding: 2px 6px;
       white-space: nowrap;
       flex: 0 0 auto;
+    }
+    .todo-color-pick {
+      width: 22px; height: 22px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 5px; background: transparent; cursor: pointer; flex: 0 0 auto;
     }
 
     .focus-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 14px; }
@@ -596,7 +621,7 @@
       .app { grid-template-columns: 1fr; }
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
       .content { padding: 18px 16px 40px; }
-      .eisenhower, .focus-grid { grid-template-columns: 1fr; }
+      .focus-grid { grid-template-columns: 1fr; }
       .mat-search-wrap { max-width: none; width: 100%; }
     }
   </style>
@@ -657,7 +682,7 @@
           <div class="cal-controls">
             <div class="seg" id="modeSeg">
               <button data-mode="half" class="active">HALF-DAYS</button>
-              <button data-mode="hours">HOURS (24H)</button>
+              <button data-mode="hours">HOURS (15M)</button>
             </div>
           </div>
         </div>
@@ -683,7 +708,7 @@
             </div>
             <form class="cal-todo-form" id="calQuickTodoForm">
               <input id="calQuickTodoInput" type="text" placeholder="Neues To-do hinzufügen..." />
-              <input id="calQuickTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" title="Dauer in Stunden" />
+              <input id="calQuickTodoHours" type="number" min="0.25" max="16" step="0.25" value="1" title="Dauer in Stunden (0.25h = 15m)" />
               <button type="submit" class="primary">+</button>
             </form>
           </div>
@@ -743,10 +768,13 @@
             <h1>To-Dos</h1>
             <span class="page-sub" id="todoMeta"></span>
           </div>
-          <button class="primary" id="openTodoModalBtn">+ New to-do</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" id="todoSortImportanceBtn">Sort: Wichtigkeit ↓</button>
+            <button class="primary" id="openTodoModalBtn">+ New to-do</button>
+          </div>
         </div>
         <div class="filters" id="todoFilters"></div>
-        <div class="eisenhower" id="eisenhowerGrid"></div>
+        <div class="todo-vertical-stack" id="eisenhowerGrid"></div>
       </section>
 
       <!-- FOCUS -->
@@ -776,6 +804,38 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Schedule Edit Modal (Date & 24h Time + Duration) -->
+  <div class="backdrop" id="scheduleEditModal">
+    <div class="modal" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;">Datum &amp; Zeit bearbeiten</h3>
+        <button type="button" onclick="closeModalById('scheduleEditModal')">×</button>
+      </div>
+      <div class="field">
+        <label>To-Do</label>
+        <input id="schedEditTitle" type="text" readonly />
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Datum</label>
+          <input id="schedEditDate" type="date" />
+        </div>
+        <div class="field">
+          <label>Uhrzeit (15m, 24h)</label>
+          <select id="schedEditTime"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Dauer (Stunden, 15m-Schritte)</label>
+        <input id="schedEditHours" type="number" min="0.25" max="16" step="0.25" value="1" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" onclick="closeModalById('scheduleEditModal')">Abbrechen</button>
+        <button type="button" class="primary" id="schedEditSaveBtn">Speichern</button>
+      </div>
+    </div>
   </div>
 
   <!-- In-app Confirm Modal -->
@@ -817,17 +877,14 @@
           <label>Display name</label>
           <input id="profileNameInput" type="text" placeholder="Your name" autocomplete="name" />
         </div>
-
         <div class="field">
           <label>Email</label>
           <input id="profileEmailInput" type="email" placeholder="you@example.com" autocomplete="username" />
         </div>
-
         <div class="field" id="profilePasswordField">
           <label>Password</label>
           <input id="profilePasswordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
         </div>
-
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <button type="button" class="primary" id="profileAuthBtn">Sign in</button>
           <button type="button" class="primary" id="profileSyncUpBtn" style="display:none;">Sync up</button>
@@ -941,7 +998,7 @@
         <div id="slotTodoList"></div>
         <div style="display:flex;gap:6px;margin-top:6px;">
           <input id="slotNewTodo" type="text" placeholder="Neues To-do..." style="flex:1;" autocomplete="off" />
-          <input id="slotNewTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" style="width:68px;text-align:right;" title="Stunden" />
+          <input id="slotNewTodoHours" type="number" min="0.25" max="16" step="0.25" value="1" style="width:72px;text-align:right;" title="Stunden (15m)" />
           <button type="button" id="slotAddTodoBtn">+</button>
         </div>
       </div>
@@ -982,16 +1039,22 @@
       <div class="field"><label>Title</label><input id="newTodoTitle" type="text" placeholder="Aufgabe..." autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label>Subject</label><select id="newTodoSubj"></select></div>
-        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" autocomplete="off" /></div>
+        <div class="field"><label>Aufwand (h, 15m)</label><input id="newTodoHours" type="number" min="0.25" max="16" step="0.25" value="1" autocomplete="off" /></div>
       </div>
-      <div class="field">
-        <label>Quadrant</label>
-        <select id="newTodoQuad">
-          <option value="do_first">Do first (Urgent & Important)</option>
-          <option value="schedule">Schedule (Not Urgent & Important)</option>
-          <option value="do_quickly">Do quickly (Urgent & Not Important)</option>
-          <option value="later">Later (Not Urgent & Not Important)</option>
-        </select>
+      <div class="row-2">
+        <div class="field">
+          <label>Quadrant</label>
+          <select id="newTodoQuad">
+            <option value="do_first">Do first (Urgent & Important)</option>
+            <option value="schedule">Schedule (Not Urgent & Important)</option>
+            <option value="do_quickly">Do quickly (Urgent & Not Important)</option>
+            <option value="later">Later (Not Urgent & Not Important)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Farbe</label>
+          <input id="newTodoColor" type="color" value="#b85d79" style="height:38px;padding:2px;" />
+        </div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button onclick="closeModalById('todoModal')">Cancel</button>
@@ -1020,6 +1083,14 @@
     const SUPABASE_ANON_KEY = "sb_publishable_NztCHkqLNLnqrAVFpvcQwA_qjPC5j5E";
     const HOUR_ROW_PX = 48;
 
+    const QUAD_IMPORTANCE_RANK = { do_first: 4, schedule: 3, do_quickly: 2, later: 1 };
+    const QUAD_META = [
+      ["do_first", "Do first", "URGENT · IMPORTANT"],
+      ["schedule", "Schedule", "NOT URGENT · IMPORTANT"],
+      ["do_quickly", "Do quickly", "URGENT · NOT IMPORTANT"],
+      ["later", "Later", "NOT URGENT · NOT IMPORTANT"]
+    ];
+
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
       activeSemesterId: "",
@@ -1046,6 +1117,8 @@
     let calMode = "half";
     let weekOffset = 0;
     let todoFilter = "ALL";
+    let todoSortByImportance = true;
+    let collapsedQuads = { do_first: false, schedule: false, do_quickly: false, later: false };
     let matSubjectFilter = "ALL";
     let matSearchQuery = "";
     let matSortBy = "newest";
@@ -1059,6 +1132,7 @@
     let dragPayload = null;
     let editingSemMode = "edit";
     let editingSubjId = null;
+    let schedEditTarget = null;
 
     const signedUrlCache = new Map();
     let syncTimer = null;
@@ -1102,74 +1176,113 @@
       applyTheme(cur === "dark" ? "light" : "dark");
     };
 
+    /* Color shade & contrast helpers (darker = higher importance) */
+    function hexToRgb(hex) {
+      const clean = String(hex || "#b85d79").replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
+      const n = parseInt(full, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+    function shadeHexByImportance(baseHex, quad) {
+      const { r, g, b } = hexToRgb(baseHex);
+      const rank = QUAD_IMPORTANCE_RANK[quad] || 2;
+      // rank 4 (do_first) darkest -> rank 1 (later) lightest
+      const factor = rank === 4 ? 0.34 : rank === 3 ? 0.56 : rank === 2 ? 0.82 : 1.16;
+      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+      const nr = clamp(r * factor);
+      const ng = clamp(g * factor);
+      const nb = clamp(b * factor);
+      const lum = (0.2126 * nr + 0.7152 * ng + 0.0722 * nb) / 255;
+      const fg = lum < 0.46 ? "#ffffff" : "#141413";
+      return { bg: `rgb(${nr}, ${ng}, ${nb})`, fg };
+    }
+
+    /* 24h & 15-minute helpers */
+    function roundQuarter(hours) {
+      const n = Number(hours);
+      if (!Number.isFinite(n) || n <= 0) return 0.25;
+      return Math.max(0.25, Math.min(16, Math.round(n * 4) / 4));
+    }
+    function minutesToKey(iso, totalMinutes) {
+      const clamped = Math.max(360, Math.min(22 * 60 + 45, totalMinutes));
+      const h = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      return `${iso}_H${String(h).padStart(2, "0")}_${String(m).padStart(2, "0")}`;
+    }
     function parseSlotKey(key) {
-      if (!key) return { date: "", part: "", hour: null };
-      const [date, part] = key.split("_");
-      if (part === "H1" || part === "AM") return { date, part: "H1", hour: 6 };
-      if (part === "H2" || part === "PM") return { date, part: "H2", hour: 12 };
-      if (part && part.startsWith("H")) {
-        const hour = Number(part.slice(1));
-        return { date, part, hour: Number.isFinite(hour) ? hour : null };
-      }
-      return { date, part: part || "", hour: null };
+      if (!key) return { date: "", part: "", hour: null, minute: 0 };
+      const [date, ...rest] = key.split("_");
+      const part = rest.join("_");
+      if (part === "H1" || part === "AM") return { date, part: "H1", hour: 6, minute: 0 };
+      if (part === "H2" || part === "PM") return { date, part: "H2", hour: 12, minute: 0 };
+      const mQuarter = part.match(/^H(\d{2})_(\d{2})$/);
+      if (mQuarter) return { date, part, hour: Number(mQuarter[1]), minute: Number(mQuarter[2]) };
+      const mHour = part.match(/^H(\d{2})$/);
+      if (mHour) return { date, part, hour: Number(mHour[1]), minute: 0 };
+      return { date, part, hour: null, minute: 0 };
     }
-
-    function normalizeHalfKey(key) {
-      const { date, part, hour } = parseSlotKey(key);
-      if (!date) return key;
-      if (part === "H1" || (hour !== null && hour < 12)) return `${date}_H1`;
-      return `${date}_H2`;
-    }
-
-    function hourToHalfKey(date, hour) {
-      return hour >= 12 ? `${date}_H2` : `${date}_H1`;
-    }
-
-    function formatSlotKey(key) {
-      const { date, part, hour } = parseSlotKey(key);
-      if (!date) return key;
-      if (part === "H1") return `${date} · 06:00–12:00`;
-      if (part === "H2") return `${date} · 12:00–23:00`;
-      if (hour !== null) return `${date} · ${String(hour).padStart(2, "0")}:00`;
-      return date;
-    }
-
     function isHalfSlotKey(key) {
       return key.endsWith("_H1") || key.endsWith("_H2") || key.endsWith("_AM") || key.endsWith("_PM");
     }
-
     function getHalfSlot(iso, half) {
       return db.slots[`${iso}_${half}`] || db.slots[`${iso}_${half === "H1" ? "AM" : "PM"}`] || null;
     }
+    function formatSlotKey(key) {
+      const { date, part, hour, minute } = parseSlotKey(key);
+      if (!date) return key;
+      if (part === "H1") return `${date} · 06:00–12:00`;
+      if (part === "H2") return `${date} · 12:00–23:00`;
+      if (hour !== null) return `${date} · ${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+      return date;
+    }
 
-    function syncTodoToCounterpartSlot(sourceKey, todo, action = "upsert") {
-      const { date, part, hour } = parseSlotKey(sourceKey);
-      if (!date || !todo) return;
+    function populateTimeSelect(selectEl, selectedMinutes = 540) {
+      const opts = [];
+      for (let m = 6 * 60; m <= 22 * 60 + 45; m += 15) {
+        const hh = String(Math.floor(m / 60)).padStart(2, "0");
+        const mm = String(m % 60).padStart(2, "0");
+        opts.push(`<option value="${m}">${hh}:${mm}</option>`);
+      }
+      selectEl.innerHTML = opts.join("");
+      selectEl.value = String(selectedMinutes);
+    }
+
+    /* Cleanly remove a todo from all slots matching its id, then optionally place in targetKey + counterpart half-day */
+    function purgeTodoEverywhere(todoId) {
+      if (!todoId) return;
+      Object.keys(db.slots).forEach(k => {
+        const slot = db.slots[k];
+        if (!slot?.todos?.length) return;
+        slot.todos = slot.todos.filter(t => t.id !== todoId);
+        cleanupSlot(k);
+      });
+    }
+
+    function placeTodoInCalendar(targetKey, todo) {
+      const { date, part, hour, minute } = parseSlotKey(targetKey);
+      if (!date) return;
+      const hours = roundQuarter(todo.hours || 1);
+      const cleanTodo = {
+        ...todo,
+        hours,
+        quad: todo.quad || "schedule",
+        color: todo.color || getSubj(todo.subjectId)?.color || "#b85d79"
+      };
+
+      purgeTodoEverywhere(cleanTodo.id);
+
       if (part === "H1" || part === "H2") {
-        const targetHour = part === "H1" ? "H06" : "H12";
-        const hourKey = `${date}_${targetHour}`;
-        const hSlot = ensureSlot(hourKey);
-        const idx = hSlot.todos.findIndex(t => t.id === todo.id || t.text === todo.text);
-        if (action === "delete") {
-          if (idx !== -1) hSlot.todos.splice(idx, 1);
-          cleanupSlot(hourKey);
-        } else {
-          const copy = { ...todo, hours: Math.max(0.5, Number(todo.hours) || 1), originHalfKey: sourceKey };
-          if (idx !== -1) hSlot.todos[idx] = copy;
-          else hSlot.todos.push(copy);
-        }
+        const halfKey = `${date}_${part}`;
+        ensureSlot(halfKey).todos.push(cleanTodo);
+        const startMins = part === "H1" ? 6 * 60 : 12 * 60;
+        const qKey = minutesToKey(date, startMins);
+        ensureSlot(qKey).todos.push({ ...cleanTodo, startMinutes: startMins });
       } else if (hour !== null) {
-        const halfKey = hourToHalfKey(date, hour);
-        const halfSlot = ensureSlot(halfKey);
-        const idx = halfSlot.todos.findIndex(t => t.id === todo.id || t.text === todo.text);
-        if (action === "delete") {
-          if (idx !== -1) halfSlot.todos.splice(idx, 1);
-          cleanupSlot(halfKey);
-        } else {
-          const copy = { ...todo, hours: Math.max(0.5, Number(todo.hours) || 1), originHourKey: sourceKey };
-          if (idx !== -1) halfSlot.todos[idx] = copy;
-          else halfSlot.todos.push(copy);
-        }
+        const startMins = hour * 60 + minute;
+        const qKey = minutesToKey(date, startMins);
+        ensureSlot(qKey).todos.push({ ...cleanTodo, startMinutes: startMins });
+        const halfKey = startMins >= 12 * 60 ? `${date}_H2` : `${date}_H1`;
+        ensureSlot(halfKey).todos.push(cleanTodo);
       }
     }
 
@@ -1320,6 +1433,7 @@
 
     const MODAL_CLOSE_ORDER = [
       ["confirmModal", () => settleConfirm(false)],
+      ["scheduleEditModal", () => closeModalById("scheduleEditModal")],
       ["matPreviewModal", () => closeMatPreview()],
       ["matModal", () => closeMatModal()],
       ["profileModal", () => closeProfileModal()],
@@ -1407,21 +1521,15 @@
       const signedIn = !!currentUser;
       const nameInput = document.getElementById("profileNameInput");
       const emailInput = document.getElementById("profileEmailInput");
-
       if (document.activeElement !== nameInput) nameInput.value = db.profile?.name || "";
       if (document.activeElement !== emailInput) emailInput.value = currentUser?.email || db.profile?.email || "";
-
       emailInput.disabled = signedIn;
       document.getElementById("profilePasswordField").style.display = signedIn ? "none" : "";
       document.getElementById("profileAuthBtn").style.display = signedIn ? "none" : "";
       document.getElementById("profileSyncUpBtn").style.display = signedIn ? "" : "none";
       document.getElementById("profileSignOutBtn").style.display = signedIn ? "" : "none";
       document.getElementById("profilePullBtn").style.display = "none";
-
-      if (signedIn) {
-        document.getElementById("profileCreatePortal").style.display = "none";
-      }
-
+      if (signedIn) document.getElementById("profileCreatePortal").style.display = "none";
       document.getElementById("profileSyncStatus").textContent = signedIn
         ? `${currentUser.email} · ${syncMessage || "Synced"}`
         : "Not signed in (local cache only)";
@@ -1441,41 +1549,20 @@
     document.getElementById("profileAuthBtn").onclick = async () => {
       const msg = document.getElementById("profileMsg");
       const portal = document.getElementById("profileCreatePortal");
-      msg.textContent = "";
-      portal.style.display = "none";
-
+      msg.textContent = ""; portal.style.display = "none";
       const name = document.getElementById("profileNameInput").value.trim();
       const email = document.getElementById("profileEmailInput").value.trim();
       const password = document.getElementById("profilePasswordInput").value;
-
       db.profile.name = name || db.profile.name || "";
       db.profile.email = email;
-      saveDb(true);
-      renderProfileSidebar();
-
-      if (!sb) {
-        msg.textContent = "Saved locally (Supabase not configured).";
-        return;
-      }
-      if (!email || !password) {
-        msg.textContent = "Enter both email and password.";
-        return;
-      }
-
+      saveDb(true); renderProfileSidebar();
+      if (!sb) { msg.textContent = "Saved locally (Supabase not configured)."; return; }
+      if (!email || !password) { msg.textContent = "Enter both email and password."; return; }
       msg.textContent = "Signing in...";
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
-
-      if (error) {
-        msg.textContent = error.message;
-        portal.style.display = "";
-        return;
-      }
-
-      if (name && data?.user) {
-        await sb.auth.updateUser({ data: { full_name: name } });
-      }
-      msg.textContent = "Signed in.";
-      syncProfileModalUI();
+      if (error) { msg.textContent = error.message; portal.style.display = ""; return; }
+      if (name && data?.user) await sb.auth.updateUser({ data: { full_name: name } });
+      msg.textContent = "Signed in."; syncProfileModalUI();
     };
 
     document.getElementById("profileCreateAccountBtn").onclick = async () => {
@@ -1484,156 +1571,82 @@
       const name = document.getElementById("profileNameInput").value.trim();
       const email = document.getElementById("profileEmailInput").value.trim();
       const password = document.getElementById("profilePasswordInput").value;
-
       if (!sb) return (msg.textContent = "Supabase not configured.");
       if (!email || !password) return (msg.textContent = "Enter both email and password.");
-
       msg.textContent = "Creating account...";
-      const { error } = await sb.auth.signUp({
-        email,
-        password,
-        options: { data: { full_name: name || "" } }
-      });
-
-      if (error) {
-        msg.textContent = error.message;
-        return;
-      }
-      portal.style.display = "none";
-      msg.textContent = "Account created.";
-      syncProfileModalUI();
+      const { error } = await sb.auth.signUp({ email, password, options: { data: { full_name: name || "" } } });
+      if (error) { msg.textContent = error.message; return; }
+      portal.style.display = "none"; msg.textContent = "Account created."; syncProfileModalUI();
     };
-
-    document.getElementById("profileCancelCreateBtn").onclick = () => {
-      document.getElementById("profileCreatePortal").style.display = "none";
-    };
+    document.getElementById("profileCancelCreateBtn").onclick = () => { document.getElementById("profileCreatePortal").style.display = "none"; };
 
     document.getElementById("profileSyncUpBtn").onclick = async () => {
       const msg = document.getElementById("profileMsg");
       const name = document.getElementById("profileNameInput").value.trim();
-      if (name) {
-        db.profile.name = name;
-        if (sb && currentUser) await sb.auth.updateUser({ data: { full_name: name } });
-      }
-      saveDb(true);
-      await pushProfileToCloud(true);
-      renderProfileSidebar();
-      syncProfileModalUI();
+      if (name) { db.profile.name = name; if (sb && currentUser) await sb.auth.updateUser({ data: { full_name: name } }); }
+      saveDb(true); await pushProfileToCloud(true); renderProfileSidebar(); syncProfileModalUI();
       msg.textContent = syncMessage || "Synced up.";
     };
 
     async function handleSignOut() {
       if (isSigningOut) return;
       isSigningOut = true;
-
       try {
-        flushCloudSync();
-        clearTimeout(syncTimer);
-        clearTimeout(cloudRetryTimer);
-        pendingCloudSync = false;
-
-        if (sb) {
-          await Promise.race([
-            sb.auth.signOut({ scope: "local" }),
-            new Promise((resolve) => setTimeout(resolve, 2500))
-          ]);
-        }
-      } catch (err) {
-        console.warn("Sign out fallback:", err);
-      } finally {
-        signedUrlCache.clear();
-        currentUser = null;
-        activeUserId = "guest";
-        isApplyingRemote = true;
-        db = loadDbForUser("guest");
-        isApplyingRemote = false;
-        weekOffset = 0;
-        syncMessage = "Signed out";
-
-        render();
-        syncProfileModalUI();
-        closeProfileModal();
-        isSigningOut = false;
+        flushCloudSync(); clearTimeout(syncTimer); clearTimeout(cloudRetryTimer); pendingCloudSync = false;
+        if (sb) await Promise.race([sb.auth.signOut({ scope: "local" }), new Promise(r => setTimeout(r, 2500))]);
+      } catch (err) { console.warn("Sign out fallback:", err); }
+      finally {
+        signedUrlCache.clear(); currentUser = null; activeUserId = "guest";
+        isApplyingRemote = true; db = loadDbForUser("guest"); isApplyingRemote = false;
+        weekOffset = 0; syncMessage = "Signed out";
+        render(); syncProfileModalUI(); closeProfileModal(); isSigningOut = false;
       }
     }
-    document.getElementById("profileSignOutBtn").onclick = async () => {
-      await handleSignOut();
-      document.getElementById("profileMsg").textContent = "Signed out.";
-    };
+    document.getElementById("profileSignOutBtn").onclick = async () => { await handleSignOut(); document.getElementById("profileMsg").textContent = "Signed out."; };
 
     async function pullProfileFromCloud(force = false) {
       if (!sb || !currentUser) return;
-      const { data, error } = await sb
-        .from("user_profiles")
-        .select("data, updated_at")
-        .eq("user_id", currentUser.id)
-        .maybeSingle();
+      const { data, error } = await sb.from("user_profiles").select("data, updated_at").eq("user_id", currentUser.id).maybeSingle();
       if (error) { syncMessage = `Cloud pull error: ${error.message}`; renderProfileSidebar(); return; }
-      if (!data?.data || !Object.keys(data.data).length) {
-        db.profile.email = currentUser.email || "";
-        await pushProfileToCloud(true);
-        return;
-      }
+      if (!data?.data || !Object.keys(data.data).length) { db.profile.email = currentUser.email || ""; await pushProfileToCloud(true); return; }
       const localUpdated = Date.parse(db.updatedAt || 0) || 0;
       const remoteUpdated = Date.parse(data.updated_at || 0) || 0;
       if (force || remoteUpdated > localUpdated) {
-        isApplyingRemote = true;
-        db = normalizeDb({ ...data.data, updatedAt: data.updated_at });
+        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at });
         if (!db.profile.email && currentUser.email) db.profile.email = currentUser.email;
         rebalanceWeights(null, 0);
         localStorage.setItem(storageKeyForUser(currentUser.id), JSON.stringify(buildCloudPayload(db, currentUser)));
-        isApplyingRemote = false;
-        pendingCloudSync = false;
-        syncMessage = "Synced from cloud";
-        render();
-      } else if (pendingCloudSync) {
-        await pushProfileToCloud(true);
-      }
+        isApplyingRemote = false; pendingCloudSync = false; syncMessage = "Synced from cloud"; render();
+      } else if (pendingCloudSync) { await pushProfileToCloud(true); }
     }
 
     async function pushProfileToCloud(immediate = false) {
       if (!sb || !currentUser) return;
       const run = async () => {
         if (navigator.onLine === false) { pendingCloudSync = true; syncMessage = "Offline — queued"; renderProfileSidebar(); return; }
-        isSyncing = true;
-        syncMessage = "Syncing..."; renderProfileSidebar();
+        isSyncing = true; syncMessage = "Syncing..."; renderProfileSidebar();
         const nowIso = db.updatedAt || new Date().toISOString();
-        const payloadDb = buildCloudPayload(db, currentUser);
-        const { error } = await sb.from("user_profiles").upsert({
-          user_id: currentUser.id,
-          email: currentUser.email,
-          data: payloadDb,
-          updated_at: nowIso
-        });
+        const { error } = await sb.from("user_profiles").upsert({ user_id: currentUser.id, email: currentUser.email, data: buildCloudPayload(db, currentUser), updated_at: nowIso });
         isSyncing = false;
         if (error) {
           pendingCloudSync = true; syncMessage = `Queued (${error.message})`; renderProfileSidebar();
-          clearTimeout(cloudRetryTimer); cloudRetryTimer = setTimeout(() => pushProfileToCloud(true), 30000);
-          return;
+          clearTimeout(cloudRetryTimer); cloudRetryTimer = setTimeout(() => pushProfileToCloud(true), 30000); return;
         }
-        pendingCloudSync = false;
-        syncMessage = `Synced ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
-        renderProfileSidebar();
+        pendingCloudSync = false; syncMessage = `Synced ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`; renderProfileSidebar();
         if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
       };
-      clearTimeout(syncTimer);
-      renderSidebarSyncBtn();
+      clearTimeout(syncTimer); renderSidebarSyncBtn();
       if (immediate) return run();
       syncTimer = setTimeout(run, 400);
     }
 
-    function flushCloudSync() {
-      if (!sb || !currentUser || !pendingCloudSync) return;
-      clearTimeout(syncTimer);
-      pushProfileToCloud(true);
-    }
+    function flushCloudSync() { if (!sb || !currentUser || !pendingCloudSync) return; clearTimeout(syncTimer); pushProfileToCloud(true); }
 
     function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0] || null; }
     function parseIsoDate(iso) { const [y, m, d] = (iso || "2026-12-21").split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
     function toIso(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; }
     function getSemesterWeeks() {
-      const sem = getCurrentSem();
-      if (!sem) return [];
+      const sem = getCurrentSem(); if (!sem) return [];
       const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
       const diffDays = Math.max(0, Math.round((end - start) / 86400000));
       const count = Math.max(1, Math.min(26, Math.ceil((diffDays + 1) / 7)));
@@ -1657,44 +1670,26 @@
     function cleanupSlot(key) { const s = db.slots[key]; if (!s) return; if (!s.subjectId && !s.note && (!s.todos || !s.todos.length)) delete db.slots[key]; }
 
     function renderSemSelect() {
-      const sel = document.getElementById("semSelect");
-      const list = Object.values(db.semesters);
-      if (!list.length) {
-        sel.innerHTML = `<option value="">No semester</option>`;
-        sel.value = "";
-        return;
-      }
+      const sel = document.getElementById("semSelect"); const list = Object.values(db.semesters);
+      if (!list.length) { sel.innerHTML = `<option value="">No semester</option>`; sel.value = ""; return; }
       sel.innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
       sel.value = getCurrentSem()?.id || "";
     }
     document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; weekOffset = 0; saveDb(); render(); };
     document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semModalTitle").textContent = "Neues Semester"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = toIso(new Date()); document.getElementById("semEndInput").value = toIso(new Date(Date.now() + 30 * 86400000)); document.getElementById("semDeleteBtn").style.display = "none"; document.getElementById("semModal").classList.add("open"); };
     document.getElementById("editSemBtn").onclick = () => {
-      const sem = getCurrentSem();
-      if (!sem) { document.getElementById("addSemBtn").click(); return; }
+      const sem = getCurrentSem(); if (!sem) { document.getElementById("addSemBtn").click(); return; }
       editingSemMode = "edit"; document.getElementById("semModalTitle").textContent = "Semester bearbeiten"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = Object.keys(db.semesters).length > 0 ? "" : "none"; document.getElementById("semModal").classList.add("open");
     };
     document.getElementById("semSaveBtn").onclick = () => {
-      const name = document.getElementById("semNameInput").value.trim();
-      const startDate = document.getElementById("semStartInput").value || toIso(new Date());
-      const endDate = document.getElementById("semEndInput").value || startDate;
+      const name = document.getElementById("semNameInput").value.trim(); const startDate = document.getElementById("semStartInput").value || toIso(new Date()); const endDate = document.getElementById("semEndInput").value || startDate;
       if (!name) return;
-      if (editingSemMode === "create" || !getCurrentSem()) {
-        const id = "sem_" + Date.now();
-        db.semesters[id] = { id, name, startDate, endDate };
-        db.activeSemesterId = id;
-      } else {
-        const sem = getCurrentSem();
-        sem.name = name; sem.startDate = startDate; sem.endDate = endDate;
-      }
+      if (editingSemMode === "create" || !getCurrentSem()) { const id = "sem_" + Date.now(); db.semesters[id] = { id, name, startDate, endDate }; db.activeSemesterId = id; }
+      else { const sem = getCurrentSem(); sem.name = name; sem.startDate = startDate; sem.endDate = endDate; }
       weekOffset = 0; saveDb(); closeModalById("semModal"); render();
     };
     document.getElementById("semDeleteBtn").onclick = () => {
-      const cur = getCurrentSem();
-      if (!cur) return;
-      delete db.semesters[cur.id];
-      db.activeSemesterId = Object.keys(db.semesters)[0] || "";
-      weekOffset = 0; saveDb(); closeModalById("semModal"); render();
+      const cur = getCurrentSem(); if (!cur) return; delete db.semesters[cur.id]; db.activeSemesterId = Object.keys(db.semesters)[0] || ""; weekOffset = 0; saveDb(); closeModalById("semModal"); render();
     };
 
     function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = "EXAM"; document.getElementById("examDateInput").value = getCurrentSem()?.endDate || toIso(new Date()); document.getElementById("examTimeInput").value = "09:15"; document.getElementById("examModal").classList.add("open"); }
@@ -1709,66 +1704,146 @@
     document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); db.exams = db.exams.filter(e => e.subjectId !== editingSubjId); rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
     window.setSubjectWeight = (id, val) => { const s = db.subjects.find(x => x.id === id); if (!s) return; rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
-    window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
-    window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = Math.max(0.5, Number(val) || 1); saveDb(); renderTodos(); };
+    /* Todo mutation helpers */
+    function findTodoByIdInSlots(todoId) {
+      for (const [key, slot] of Object.entries(db.slots)) {
+        const idx = (slot?.todos || []).findIndex(t => t.id === todoId);
+        if (idx !== -1) return { key, idx, todo: slot.todos[idx] };
+      }
+      return null;
+    }
+    function updateTodoInAllLocations(todoId, patchFn) {
+      const poolItem = db.todos.find(t => t.id === todoId);
+      if (poolItem) patchFn(poolItem);
+      Object.values(db.slots).forEach(slot => {
+        (slot?.todos || []).forEach(t => { if (t.id === todoId) patchFn(t); });
+      });
+    }
 
-    window.renameSlotTodo = (key, idx, val) => {
-      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
-      t.text = val.trim() || t.text;
-      syncTodoToCounterpartSlot(key, t, "upsert");
+    window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
+    window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = roundQuarter(val); saveDb(); renderTodos(); };
+
+    window.renameTodoEverywhere = (id, val) => {
+      const title = val.trim();
+      if (!title) return;
+      updateTodoInAllLocations(id, t => { t.title = title; if ("text" in t) t.text = title; });
       saveDb(); renderCalendar();
     };
-    window.setSlotTodoHours = (key, idx, val) => {
-      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
-      t.hours = Math.max(0.5, Number(val) || 1);
-      syncTodoToCounterpartSlot(key, t, "upsert");
+    window.setTodoHoursEverywhere = (id, val) => {
+      const h = roundQuarter(val);
+      updateTodoInAllLocations(id, t => { t.hours = h; });
       saveDb(); renderTodos(); renderCalendar();
     };
+    window.setTodoColorEverywhere = (id, color) => {
+      updateTodoInAllLocations(id, t => { t.color = color; });
+      saveDb(); renderTodos(); renderCalendar();
+    };
+    window.toggleTodoEverywhere = (id, done) => {
+      updateTodoInAllLocations(id, t => { t.done = done; });
+      saveDb(); render();
+    };
+    window.deleteTodoEverywhere = (id) => {
+      db.todos = db.todos.filter(t => t.id !== id);
+      purgeTodoEverywhere(id);
+      saveDb(); render();
+    };
 
+    /* Edit Date & 24h Time Modal */
+    window.openScheduleEditModal = (todoId) => {
+      const found = findTodoByIdInSlots(todoId);
+      const poolItem = db.todos.find(t => t.id === todoId);
+      const item = found?.todo || poolItem;
+      if (!item) return;
+      const parsed = found ? parseSlotKey(found.key) : { date: getCurrentSem()?.startDate || toIso(new Date()), hour: 9, minute: 0 };
+      const startMins = Number.isFinite(item.startMinutes) ? item.startMinutes : ((parsed.hour ?? 9) * 60 + (parsed.minute || 0));
+      schedEditTarget = { id: todoId, item };
+      document.getElementById("schedEditTitle").value = item.title || item.text || "";
+      document.getElementById("schedEditDate").value = parsed.date || toIso(new Date());
+      populateTimeSelect(document.getElementById("schedEditTime"), startMins);
+      document.getElementById("schedEditHours").value = String(roundQuarter(item.hours || 1));
+      document.getElementById("scheduleEditModal").classList.add("open");
+    };
+    document.getElementById("schedEditSaveBtn").onclick = () => {
+      if (!schedEditTarget) return;
+      const date = document.getElementById("schedEditDate").value;
+      const startMins = Number(document.getElementById("schedEditTime").value) || 540;
+      const hours = roundQuarter(document.getElementById("schedEditHours").value);
+      const src = schedEditTarget.item;
+      const todoObj = {
+        id: src.id,
+        title: src.title || src.text || "To-Do",
+        text: src.text || src.title || "To-Do",
+        hours,
+        startMinutes: startMins,
+        subjectId: src.subjectId || "",
+        quad: src.quad || "schedule",
+        color: src.color || getSubj(src.subjectId)?.color || "#b85d79",
+        done: !!src.done
+      };
+      db.todos = db.todos.filter(t => t.id !== src.id);
+      placeTodoInCalendar(minutesToKey(date, startMins), todoObj);
+      saveDb();
+      closeModalById("scheduleEditModal");
+      render();
+    };
+
+    /* Drag & Drop */
     window.onSlotDragStart = (e, key) => { e.stopPropagation(); dragPayload = { type: "slot", fromKey: key }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onSlotTodoDragStart = (e, fromKey, todoIndex) => { e.stopPropagation(); dragPayload = { type: "slot_todo", fromKey, todoIndex }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onPoolTodoDragStart = (e, todoId) => { e.stopPropagation(); dragPayload = { type: "pool_todo", todoId }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
+    window.onTodoQuadDragStart = (e, todoId) => { e.stopPropagation(); dragPayload = { type: "todo_quad", todoId }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onDragEndClear = (e) => { e.currentTarget.classList.remove("dragging"); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); };
     window.onSlotDragOver = (e) => { e.preventDefault(); e.dataTransfer.dropEffect = "move"; e.currentTarget.classList.add("drag-over"); };
     window.onSlotDragLeave = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.classList.remove("drag-over"); };
+
+    window.onQuadDrop = (e, targetQuad) => {
+      e.preventDefault(); e.stopPropagation();
+      document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
+      let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
+      dragPayload = null; if (!payload?.todoId) return;
+      updateTodoInAllLocations(payload.todoId, t => { t.quad = targetQuad; });
+      saveDb(); renderTodos(); renderCalendar();
+    };
+
     window.onSlotDrop = (e, toKey) => {
       e.preventDefault(); e.stopPropagation(); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
       let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
       dragPayload = null; if (!payload) return;
+
       if (payload.type === "pool_todo") {
         const idx = db.todos.findIndex(t => t.id === payload.todoId);
         if (idx === -1 || toKey === "__POOL__") return;
         const item = db.todos[idx];
         const todoObj = {
           id: item.id,
+          title: item.title,
           text: item.title,
-          hours: Math.max(0.5, Number(item.hours) || 1),
+          hours: roundQuarter(item.hours || 1),
           subjectId: item.subjectId || "",
           quad: item.quad || "schedule",
+          color: item.color || getSubj(item.subjectId)?.color || "#b85d79",
           done: !!item.done
         };
-        ensureSlot(toKey).todos.push(todoObj);
-        syncTodoToCounterpartSlot(toKey, todoObj, "upsert");
+        placeTodoInCalendar(toKey, todoObj);
         db.todos.splice(idx, 1);
       } else if (payload.type === "slot_todo") {
         const src = db.slots[payload.fromKey];
         const item = src?.todos?.[payload.todoIndex];
         if (!item) return;
-        src.todos.splice(payload.todoIndex, 1);
-        syncTodoToCounterpartSlot(payload.fromKey, item, "delete");
-        cleanupSlot(payload.fromKey);
+        const todoId = item.id || `${payload.fromKey}_${payload.todoIndex}`;
+        purgeTodoEverywhere(todoId);
         if (toKey === "__POOL__") {
           db.todos.unshift({
-            id: item.id || ("t_" + Date.now()),
-            title: item.text,
-            hours: Math.max(0.5, Number(item.hours) || 1),
+            id: todoId,
+            title: item.text || item.title,
+            hours: roundQuarter(item.hours || 1),
             subjectId: item.subjectId || src.subjectId || db.subjects[0]?.id || "",
             quad: item.quad || "schedule",
+            color: item.color || getSubj(item.subjectId)?.color || "#b85d79",
             done: !!item.done
           });
-        } else if (payload.fromKey !== toKey) {
-          ensureSlot(toKey).todos.push(item);
-          syncTodoToCounterpartSlot(toKey, item, "upsert");
+        } else {
+          placeTodoInCalendar(toKey, { ...item, id: todoId, title: item.text || item.title, text: item.text || item.title });
         }
       } else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) {
         const src = db.slots[payload.fromKey]; if (!src) return;
@@ -1779,13 +1854,12 @@
       saveDb(); render();
     };
 
-    window.deletePoolTodo = (id) => { db.todos = db.todos.filter(t => t.id !== id); saveDb(); render(); };
+    window.deletePoolTodo = (id) => deleteTodoEverywhere(id);
     window.deleteSlotTodo = (key, idx) => {
       const target = db.slots[key]?.todos?.[idx];
       if (!target) return;
-      db.slots[key].todos.splice(idx, 1);
-      syncTodoToCounterpartSlot(key, target, "delete");
-      cleanupSlot(key);
+      if (target.id) purgeTodoEverywhere(target.id);
+      else { db.slots[key].todos.splice(idx, 1); cleanupSlot(key); }
       saveDb(); render();
     };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
@@ -1803,8 +1877,9 @@
       const hInp = document.getElementById("calQuickTodoHours");
       const title = inp.value.trim();
       if (!title) return;
-      const hours = Math.max(0.5, Number(hInp.value) || 1);
-      db.todos.unshift({ id: "t_" + Date.now(), title, hours, subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false });
+      const hours = roundQuarter(hInp.value);
+      const subj = db.subjects[0];
+      db.todos.unshift({ id: "t_" + Date.now(), title, hours, subjectId: subj?.id || "", quad: "schedule", color: subj?.color || "#b85d79", done: false });
       inp.value = "";
       hInp.value = "1";
       saveDb(); render();
@@ -1818,19 +1893,31 @@
         pool.innerHTML = `<span class="cal-todo-meta">Keine ungenutzten To-dos vorhanden.</span>`;
         return;
       }
-      pool.innerHTML = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)} (${Number(t.hours) || 1}h)</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
+      pool.innerHTML = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodoEverywhere('${t.id}',this.checked)" /><span>${esc(t.title)} (${roundQuarter(t.hours || 1)}h)</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
     }
 
     function getSubj(id) { return db.subjects.find(s => s.id === id) || null; }
     function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId === subjId).length; }
-    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.entries(db.slots).forEach(([k, slot]) => { if (isHalfSlotKey(k) && slot && Array.isArray(slot.todos)) { slot.todos.forEach(t => { const sid = t.subjectId || slot.subjectId; if (sid === subjId) { total++; if (t.done) done++; } }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
+    function getTodoStatsForSubject(subjId) {
+      let total = 0, done = 0;
+      const seen = new Set();
+      db.todos.forEach(t => { if (t.subjectId === subjId && !seen.has(t.id)) { seen.add(t.id); total++; if (t.done) done++; } });
+      Object.entries(db.slots).forEach(([k, slot]) => {
+        if (!isHalfSlotKey(k) || !slot?.todos) return;
+        slot.todos.forEach(t => {
+          const sid = t.subjectId || slot.subjectId;
+          const id = t.id || `${k}_${t.text}`;
+          if (sid === subjId && !seen.has(id)) { seen.add(id); total++; if (t.done) done++; }
+        });
+      });
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
 
     function renderPhase() {
       const sem = getCurrentSem();
       if (!sem) {
         document.getElementById("calRangeSub").textContent = "";
-        document.getElementById("phaseCard").innerHTML =
-          `<div style="color:var(--muted);">No semester yet. Click <strong>+</strong> under Semester in the sidebar to get started.</div>`;
+        document.getElementById("phaseCard").innerHTML = `<div style="color:var(--muted);">No semester yet. Click <strong>+</strong> under Semester in the sidebar to get started.</div>`;
         return;
       }
       const totalHalfDays = getTotalSemesterHalfDays(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
@@ -1848,60 +1935,82 @@
     }
 
     function renderWeekOverview() {
-      const weeks = getSemesterWeeks();
-      if (!weeks.length) { document.getElementById("weekOverviewGrid").innerHTML = ""; return; }
+      const weeks = getSemesterWeeks(); if (!weeks.length) { document.getElementById("weekOverviewGrid").innerHTML = ""; return; }
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
       document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
         let halfPlanned = 0, hourPlanned = 0, openTodos = 0, examCount = 0;
-        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["H1", "H2"].forEach(h => { const s = getHalfSlot(iso, h); if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H") && !isHalfSlotKey(k)) { if (s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; } }); }
+        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["H1", "H2"].forEach(h => { const s = getHalfSlot(iso, h); if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H") && !isHalfSlotKey(k) && s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; }); }
         const pct = Math.round((halfPlanned / 14) * 100);
-        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${halfPlanned}/14</span></div><div class="week-ov-dates">${wStart.getDate()} ${monthNames[wStart.getMonth()]} – ${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div><div class="week-ov-bar"><i style="width:${pct}%;"></i></div><div class="week-ov-meta"><span>${openTodos} To-dos</span><span>${examCount ? examCount + " Exam" : hourPlanned ? hourPlanned + "h" : "–"}</span></div></div>`;
+        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${halfPlanned}/14</span></div><div class="week-ov-dates">${wStart.getDate()} ${monthNames[wStart.getMonth()]} – ${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div><div class="week-ov-bar"><i style="width:${pct}%;"></i></div><div class="week-ov-meta"><span>${openTodos} To-dos</span><span>${examCount ? examCount + " Exam" : hourPlanned ? hourPlanned + " Blöcke" : "–"}</span></div></div>`;
       }).join("");
     }
 
-    function renderTodoListHtml(key, todos) { if (!todos || !todos.length) return ""; return `<div class="slot-todos">` + todos.map((t, idx) => `<div class="slot-todo ${t.done ? "done" : ""}" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation()"><label><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${key}',${idx},this.checked)" /><span>${esc(t.text)}</span></label><button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${key}',${idx})">×</button></div>`).join("") + `</div>`; }
+    function renderTodoListHtml(key, todos) {
+      if (!todos || !todos.length) return "";
+      return `<div class="slot-todos">` + todos.map((t, idx) => {
+        const pal = shadeHexByImportance(t.color || "#b85d79", t.quad || "schedule");
+        return `<div class="slot-todo ${t.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(t.id || "")}')"><label onclick="event.stopPropagation()"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(t.id || "")}',this.checked)" /><span>${esc(t.text || t.title)} (${roundQuarter(t.hours || 1)}h)</span></label><button class="icon-del" title="Löschen" onclick="event.stopPropagation();deleteSlotTodo('${key}',${idx})">×</button></div>`;
+      }).join("") + `</div>`;
+    }
 
     function renderCalendar() {
       if (!getCurrentSem()) {
-        document.getElementById("calendarHalfView").innerHTML = "";
-        document.getElementById("calendarHoursView").innerHTML = "";
-        document.getElementById("weekOverviewGrid").innerHTML = "";
-        renderPhase();
-        renderCalendarTodoStrip();
-        return;
+        document.getElementById("calendarHalfView").innerHTML = ""; document.getElementById("calendarHoursView").innerHTML = ""; document.getElementById("weekOverviewGrid").innerHTML = "";
+        renderPhase(); renderCalendarTodoStrip(); return;
       }
-      renderPhase(); renderWeekOverview(); renderCalendarTodoStrip(); const weeks = getSemesterWeeks(); const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
+      const weeks = getSemesterWeeks(); const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
       if (calMode === "half") {
         let html = ""; weeks.forEach(({ index: w, wStart, wEnd }) => { html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()} ${monthNames[wStart.getMonth()]} –<br>${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div></div><div class="days-grid">`; for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); const dayExams = db.exams.filter(ex => ex.date === iso); html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`; dayExams.forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; }); [["H1", "06:00–12:00"], ["H2", "12:00–23:00"]].forEach(([half, label]) => { const key = `${iso}_${half}`; const slot = getHalfSlot(iso, half); const subj = slot ? getSubj(slot.subjectId) : null; const filled = !!(subj || slot?.note || (slot?.todos && slot.todos.length)); const style = subj ? `border-color:${subj.color};background:${subj.color}26;` : ""; html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${label}')">`; if (!filled) html += `<div class="slot-empty">+</div>`; else { const title = (subj ? subj.name : "") || slot.note || "To-Dos"; html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span><button class="icon-del" title="Slot löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`; } html += `</div>`; }); html += `</div>`; } html += `</div></div>`; }); document.getElementById("calendarHalfView").innerHTML = html; return;
       }
-      const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)); const { wStart } = weeks[safeOffset]; const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(wStart); dt.setDate(wStart.getDate() + i); return { dt, iso: toIso(dt), label: `${dayNames[i]} ${dt.getDate()} ${monthNames[dt.getMonth()]}` }; }); const hours = Array.from({ length: 17 }, (_, i) => i + 6);
-      let html = `<div class="hours-toolbar"><div><div style="font-weight:700;">Week ${String(safeOffset + 1).padStart(2, "0")} / ${String(weeks.length).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</div><div class="hours-hint">24h-Ansicht · Blöcke skalieren nach Stunden · Alles ab 12:00 gehört zum 2. Halbtag.</div></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">← Prev</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">Next →</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
+
+      const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)); const { wStart } = weeks[safeOffset];
+      const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(wStart); dt.setDate(wStart.getDate() + i); return { dt, iso: toIso(dt), label: `${dayNames[i]} ${dt.getDate()} ${monthNames[dt.getMonth()]}` }; });
+      const hours = Array.from({ length: 17 }, (_, i) => i + 6);
+
+      /* Collect quarter-hour blobs per day */
+      const blobsByDay = {};
+      days.forEach(d => { blobsByDay[d.iso] = []; });
+      Object.entries(db.slots).forEach(([key, slot]) => {
+        if (isHalfSlotKey(key) || !slot) return;
+        const { date, hour, minute } = parseSlotKey(key);
+        if (!blobsByDay[date] || hour === null) return;
+        const startMins = hour * 60 + minute;
+        const subj = getSubj(slot.subjectId);
+        (slot.todos || []).forEach((t, idx) => {
+          const dur = roundQuarter(t.hours || 1);
+          blobsByDay[date].push({ key, idx, todo: t, subj, startMins, dur });
+        });
+        if (!(slot.todos?.length) && (subj || slot.note)) {
+          blobsByDay[date].push({ key, idx: -1, todo: null, subj, startMins, dur: 1, note: slot.note });
+        }
+      });
+
+      let html = `<div class="hours-toolbar"><div><div style="font-weight:700;">Week ${String(safeOffset + 1).padStart(2, "0")} / ${String(weeks.length).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</div><div class="hours-hint">24h · 15-Minuten-Raster · Klick auf Blob öffnet Dauer &amp; Zeit · Ab 12:00 = 2. Halbtag.</div></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">← Prev</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">Next →</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
       hours.forEach(h => {
         const hh = String(h).padStart(2, "0");
         html += `<tr><td class="hour-label">${hh}:00</td>`;
         days.forEach(d => {
-          const key = `${d.iso}_H${hh}`;
-          const slot = db.slots[key];
-          const subj = slot ? getSubj(slot.subjectId) : null;
-          const todos = slot?.todos || [];
-          const hasBlob = !!(slot && (subj || slot.note || todos.length));
-          const maxHours = todos.reduce((acc, t) => Math.max(acc, Number(t.hours) || 1), 1);
-          const blobHeight = Math.max(HOUR_ROW_PX - 6, Math.round(maxHours * HOUR_ROW_PX) - 6);
-          const blobStyle = subj
-            ? `height:${blobHeight}px;border-color:${subj.color};background:${subj.color}2e;border-left:3px solid ${subj.color};`
-            : `height:${blobHeight}px;background:var(--bg-elev);`;
-          html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${d.iso} · ${hh}:00')">`;
-          if (hasBlob) {
-            const title = (subj ? subj.name : "") || slot.note || "Block";
-            html += `<div class="hour-blob" style="${blobStyle}" onclick="event.stopPropagation();openSlotModal('${key}','${d.iso} · ${hh}:00')">
+          const baseMins = h * 60;
+          const cellKey = minutesToKey(d.iso, baseMins);
+          const matchingBlobs = (blobsByDay[d.iso] || []).filter(b => b.startMins >= baseMins && b.startMins < baseMins + 60);
+          html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${cellKey}')" onclick="openSlotModal('${cellKey}','${d.iso} · ${hh}:00')">`;
+          html += `<div class="quarter-lines"><i></i><i></i><i></i><i></i></div>`;
+          matchingBlobs.forEach(b => {
+            const topPx = Math.round(((b.startMins - baseMins) / 60) * HOUR_ROW_PX) + 1;
+            const heightPx = Math.max(18, Math.round(b.dur * HOUR_ROW_PX) - 2);
+            const pal = b.todo ? shadeHexByImportance(b.todo.color || b.subj?.color || "#b85d79", b.todo.quad || "schedule") : { bg: (b.subj?.color || "#242421") + "44", fg: "var(--text)" };
+            const title = b.todo ? (b.todo.text || b.todo.title) : (b.subj?.name || b.note || "Block");
+            const todoId = b.todo?.id || "";
+            html += `<div class="hour-blob" style="top:${topPx}px;height:${heightPx}px;background:${pal.bg};color:${pal.fg};border-color:${pal.bg};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${b.key}',${Math.max(0, b.idx)})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();${todoId ? `openScheduleEditModal('${esc(todoId)}')` : `openSlotModal('${b.key}','${d.iso} · ${hh}:00')`}">
               <div class="slot-head">
-                <span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span>
-                <span class="hour-blob-dur">${maxHours}h</span>
-                <button class="icon-del" title="Stunde löschen" onclick="deleteSlotBlock(event,'${key}')">×</button>
+                <span class="slot-subj" style="${b.todo?.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${esc(title)}</span>
+                <span class="hour-blob-dur">${b.dur}h</span>
+                <button class="icon-del" title="Löschen" onclick="event.stopPropagation();${todoId ? `deleteTodoEverywhere('${esc(todoId)}')` : `deleteSlotBlock(event,'${b.key}')`}">×</button>
               </div>
-              ${renderTodoListHtml(key, todos)}
             </div>`;
-          }
+          });
           html += `</td>`;
         });
         html += `</tr>`;
@@ -1909,12 +2018,6 @@
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
 
-    window.toggleSlotTodo = (key, idx, done) => {
-      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
-      t.done = done;
-      syncTodoToCounterpartSlot(key, t, "upsert");
-      saveDb(); render();
-    };
     window.openSlotModal = (key, title) => {
       editingKey = key;
       draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] });
@@ -1929,256 +2032,109 @@
       document.getElementById("slotModal").classList.add("open");
     };
     window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
-    function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text)} (${Number(t.hours) || 1}h)</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
+    function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row" style="background:var(--bg-elev);"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text || t.title)} (${roundQuarter(t.hours || 1)}h)</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
     document.getElementById("slotAddTodoBtn").onclick = () => {
-      const inp = document.getElementById("slotNewTodo");
-      const hInp = document.getElementById("slotNewTodoHours");
-      const val = inp.value.trim();
-      if (!val) return;
-      const hours = Math.max(0.5, Number(hInp.value) || 1);
-      draftSlot.todos.push({ id: "t_" + Date.now(), text: val, hours, subjectId: draftSlot.subjectId || "", quad: "schedule", done: false });
-      inp.value = "";
-      hInp.value = "1";
-      renderDraftTodos();
+      const inp = document.getElementById("slotNewTodo"); const hInp = document.getElementById("slotNewTodoHours");
+      const val = inp.value.trim(); if (!val) return;
+      const hours = roundQuarter(hInp.value);
+      const subj = getSubj(document.getElementById("slotSubjSelect").value);
+      draftSlot.todos.push({ id: "t_" + Date.now(), title: val, text: val, hours, subjectId: subj?.id || "", quad: "schedule", color: subj?.color || "#b85d79", done: false });
+      inp.value = ""; hInp.value = "1"; renderDraftTodos();
     };
     document.getElementById("slotSaveBtn").onclick = () => {
       draftSlot.subjectId = document.getElementById("slotSubjSelect").value;
       draftSlot.note = document.getElementById("slotNoteInput").value.trim();
       const prevTodos = db.slots[editingKey]?.todos || [];
-      prevTodos.forEach(pt => {
-        if (!draftSlot.todos.some(nt => nt.id === pt.id)) syncTodoToCounterpartSlot(editingKey, pt, "delete");
-      });
-      if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) {
-        delete db.slots[editingKey];
-      } else {
+      prevTodos.forEach(pt => { if (pt.id && !draftSlot.todos.some(nt => nt.id === pt.id)) purgeTodoEverywhere(pt.id); });
+      if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) delete db.slots[editingKey];
+      else {
         db.slots[editingKey] = draftSlot;
-        draftSlot.todos.forEach(t => syncTodoToCounterpartSlot(editingKey, t, "upsert"));
+        draftSlot.todos.forEach(t => placeTodoInCalendar(editingKey, t));
       }
       saveDb(); closeSlotModal(); render();
     };
     document.getElementById("slotClearBtn").onclick = () => {
       const prevTodos = db.slots[editingKey]?.todos || [];
-      prevTodos.forEach(pt => syncTodoToCounterpartSlot(editingKey, pt, "delete"));
-      delete db.slots[editingKey];
-      saveDb(); closeSlotModal(); render();
+      prevTodos.forEach(pt => { if (pt.id) purgeTodoEverywhere(pt.id); });
+      delete db.slots[editingKey]; saveDb(); closeSlotModal(); render();
     };
 
     function renderSubjects() { const ects = db.subjects.reduce((a, b) => a + (Number(b.ects) || 0), 0); const sumW = db.subjects.reduce((a, b) => a + clampWeight(b.weight), 0); const weightMap = computeWeightedHalfDaysMap(); document.getElementById("subjCount").textContent = db.subjects.length; document.getElementById("subjMeta").textContent = `${db.subjects.length} subject · ${ects} ECTS · Total: ${sumW}%`; document.getElementById("subjectsGrid").innerHTML = db.subjects.map(s => { const subExams = db.exams.filter(e => e.subjectId === s.id); const doneHalf = countPlannedHalfDaysForSubject(s.id); const allocHalf = weightMap[s.id] || 0; const stats = getTodoStatsForSubject(s.id); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><div style="display:flex;gap:4px;"><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button><button style="padding:2px 7px;font-size:11px;" onclick="openExamModal('${s.id}')">+ Prüfung</button></div></div><div style="color:var(--muted);font-size:11px;margin-bottom:8px;">${s.ects || 0} ECTS · ${allocHalf} Halbtage (${doneHalf} geplant)</div><div class="subj-meta-row"><span>Gewichtung (0–100%)</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" step="1" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" /><span>%</span></span></div><div class="subj-stat-box"><div class="topic-row" style="margin-bottom:0;"><span>Aufgaben gelöst</span><div class="topic-bar"><i style="width:${stats.pct}%;background:${s.color};"></i></div><strong style="color:var(--text);">${stats.done}/${stats.total}</strong></div></div>${subExams.map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)} ${esc(ex.time || "")}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`; }).join(""); }
 
     function formatSize(bytes) { if (!bytes) return ""; if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`; return `${(bytes / (1024 * 1024)).toFixed(1)} MB`; }
     function relevanceRank(r) { return r === "High" ? 3 : r === "Medium" ? 2 : 1; }
-
     function renderMaterialsFilters() {
       const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))];
-      document.getElementById("matSubjectFilters").innerHTML = filters.map(f =>
-        `<button class="pill ${matSubjectFilter === f.id ? "active" : ""}" onclick="matSubjectFilter='${f.id}';renderMaterials()">${esc(f.label)}</button>`
-      ).join("");
-      const hasActiveFilter = !!(matSearchQuery.trim() || matSubjectFilter !== "ALL" || matSortBy !== "newest");
-      document.getElementById("matClearFiltersBtn").style.display = hasActiveFilter ? "" : "none";
+      document.getElementById("matSubjectFilters").innerHTML = filters.map(f => `<button class="pill ${matSubjectFilter === f.id ? "active" : ""}" onclick="matSubjectFilter='${f.id}';renderMaterials()">${esc(f.label)}</button>`).join("");
+      document.getElementById("matClearFiltersBtn").style.display = (matSearchQuery.trim() || matSubjectFilter !== "ALL" || matSortBy !== "newest") ? "" : "none";
     }
-
     async function renderMaterials() {
-      const seq = ++materialsRenderSeq;
-      renderMaterialsFilters();
-      const container = document.getElementById("materialsList");
-      const q = matSearchQuery.trim().toLowerCase();
+      const seq = ++materialsRenderSeq; renderMaterialsFilters();
+      const container = document.getElementById("materialsList"); const q = matSearchQuery.trim().toLowerCase();
       const subjectsToRender = db.subjects.filter(s => matSubjectFilter === "ALL" || s.id === matSubjectFilter);
-
       let totalShown = 0;
       const perSubject = subjectsToRender.map(s => {
         const totalForSubj = db.materials.filter(m => m.subjectId === s.id).length;
-        const items = db.materials
-          .filter(m => m.subjectId === s.id)
-          .filter(m => !q || (m.title || "").toLowerCase().includes(q) || (m.fileName || "").toLowerCase().includes(q))
-          .sort((a, b) => {
-            if (matSortBy === "relevance") return relevanceRank(b.relevance) - relevanceRank(a.relevance);
-            if (matSortBy === "size") return (Number(b.fileSize) || 0) - (Number(a.fileSize) || 0);
-            if (matSortBy === "title") return (a.title || "").localeCompare(b.title || "");
-            return String(b.createdAt || b.id).localeCompare(String(a.createdAt || a.id));
-          });
-        totalShown += items.length;
-        return { subject: s, totalForSubj, items };
+        const items = db.materials.filter(m => m.subjectId === s.id).filter(m => !q || (m.title || "").toLowerCase().includes(q) || (m.fileName || "").toLowerCase().includes(q))
+          .sort((a, b) => matSortBy === "relevance" ? relevanceRank(b.relevance) - relevanceRank(a.relevance) : matSortBy === "size" ? (Number(b.fileSize) || 0) - (Number(a.fileSize) || 0) : matSortBy === "title" ? (a.title || "").localeCompare(b.title || "") : String(b.createdAt || b.id).localeCompare(String(a.createdAt || a.id)));
+        totalShown += items.length; return { subject: s, totalForSubj, items };
       });
-
       document.getElementById("matSummarySub").textContent = `${totalShown} of ${db.materials.length} items shown · Notes, PDFs & images.`;
-
       const allPaths = perSubject.flatMap(x => x.items.map(m => m.storagePath).filter(Boolean));
       const { urls: signedMap } = (sb && currentUser && allPaths.length) ? await batchGetSignedUrls(allPaths, false) : { urls: new Map() };
       if (seq !== materialsRenderSeq) return;
-
       container.innerHTML = perSubject.map(({ subject: s, totalForSubj, items }) => {
         const countLabel = q ? `${items.length} of ${totalForSubj} shown` : `${items.length} shown`;
-        return `<div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div>
-            <span class="cal-todo-meta">${countLabel}</span>
-          </div>
-          ${items.length ? items.map(m => {
-            const isImg = m.fileType && m.fileType.startsWith("image/");
-            const isPdf = m.fileType === "application/pdf" || (m.fileName && m.fileName.toLowerCase().endsWith(".pdf"));
-            const hasCloudFile = !!(m.storagePath && sb && currentUser);
-            const isLocked = !!(m.storagePath && !hasCloudFile);
-            const badge = isLocked ? "LOCKED" : isPdf ? "PDF" : isImg ? "IMG" : "NOTE";
-            const sizeText = m.fileSize ? ` · ${formatSize(m.fileSize)}` : "";
-            const relClass = m.relevance === "High" ? "high" : "";
-            const signedUrl = hasCloudFile ? signedMap.get(m.storagePath) : "";
-            const fileActions = hasCloudFile ? `
-              <button class="mat-link" type="button" onclick="openMaterialPreviewById('${esc(m.id)}')">Preview</button>
-              <button class="mat-link" type="button" onclick="downloadMaterialById('${esc(m.id)}')">Download</button>
-            ` : (isLocked ? `<button class="mat-link" type="button" onclick="openProfileModal()">Sign in to view</button>` : "");
-            const imgSlot = isImg && signedUrl
-              ? `<img class="mat-preview-img" src="${esc(signedUrl)}" alt="${esc(m.title)}" onclick="openMaterialPreviewById('${esc(m.id)}')" />`
-              : "";
-            return `<div class="mat-item"><div class="mat-top"><div class="mat-title-wrap"><span class="mat-badge ${isLocked ? "locked" : ""}">${badge}</span><strong>${esc(m.title)}</strong><span style="color:var(--muted);font-size:11px;">${esc(m.fileName || "")}${sizeText}</span></div><div class="mat-actions">${fileActions}<span class="mat-rel-badge ${relClass}">${esc(m.relevance)}</span><button class="icon-del" title="Löschen" onclick="deleteMaterial('${esc(m.id)}')">×</button></div></div>${imgSlot}</div>`;
-          }).join("") : `<div style="color:var(--muted);">No matching resources for this subject.</div>`}
-        </div>`;
+        return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><span class="cal-todo-meta">${countLabel}</span></div>${items.length ? items.map(m => {
+          const isImg = m.fileType && m.fileType.startsWith("image/"); const isPdf = m.fileType === "application/pdf" || (m.fileName && m.fileName.toLowerCase().endsWith(".pdf"));
+          const hasCloudFile = !!(m.storagePath && sb && currentUser); const isLocked = !!(m.storagePath && !hasCloudFile);
+          const badge = isLocked ? "LOCKED" : isPdf ? "PDF" : isImg ? "IMG" : "NOTE"; const sizeText = m.fileSize ? ` · ${formatSize(m.fileSize)}` : "";
+          const relClass = m.relevance === "High" ? "high" : ""; const signedUrl = hasCloudFile ? signedMap.get(m.storagePath) : "";
+          const fileActions = hasCloudFile ? `<button class="mat-link" type="button" onclick="openMaterialPreviewById('${esc(m.id)}')">Preview</button><button class="mat-link" type="button" onclick="downloadMaterialById('${esc(m.id)}')">Download</button>` : (isLocked ? `<button class="mat-link" type="button" onclick="openProfileModal()">Sign in to view</button>` : "");
+          const imgSlot = isImg && signedUrl ? `<img class="mat-preview-img" src="${esc(signedUrl)}" alt="${esc(m.title)}" onclick="openMaterialPreviewById('${esc(m.id)}')" />` : "";
+          return `<div class="mat-item"><div class="mat-top"><div class="mat-title-wrap"><span class="mat-badge ${isLocked ? "locked" : ""}">${badge}</span><strong>${esc(m.title)}</strong><span style="color:var(--muted);font-size:11px;">${esc(m.fileName || "")}${sizeText}</span></div><div class="mat-actions">${fileActions}<span class="mat-rel-badge ${relClass}">${esc(m.relevance)}</span><button class="icon-del" title="Löschen" onclick="deleteMaterial('${esc(m.id)}')">×</button></div></div>${imgSlot}</div>`;
+        }).join("") : `<div style="color:var(--muted);">No matching resources for this subject.</div>`}</div>`;
       }).join("");
     }
-
     document.getElementById("matSearchInput").addEventListener("input", (e) => { matSearchQuery = e.target.value; renderMaterials(); });
     document.getElementById("matSortSelect").addEventListener("change", (e) => { matSortBy = e.target.value; renderMaterials(); });
-    document.getElementById("matClearFiltersBtn").onclick = () => {
-      matSearchQuery = "";
-      matSubjectFilter = "ALL";
-      matSortBy = "newest";
-      document.getElementById("matSearchInput").value = "";
-      document.getElementById("matSortSelect").value = "newest";
-      renderMaterials();
-    };
-
+    document.getElementById("matClearFiltersBtn").onclick = () => { matSearchQuery = ""; matSubjectFilter = "ALL"; matSortBy = "newest"; document.getElementById("matSearchInput").value = ""; document.getElementById("matSortSelect").value = "newest"; renderMaterials(); };
     window.deleteMaterial = async (id) => {
       const target = db.materials.find(m => m.id === id);
       if (target?.storagePath) {
-        if (!sb || !currentUser) {
-          const ok = await openConfirmModal({
-            title: "Remove signed-out material?",
-            message: "You are signed out. This removes the entry from your list now, but the file in Supabase Storage cannot be deleted until you sign in.",
-            confirmLabel: "Remove entry"
-          });
-          if (!ok) return;
-        } else {
-          const { error } = await sb.storage.from(STORAGE_BUCKET).remove([target.storagePath]);
-          if (error) return alert(`Storage-Löschen fehlgeschlagen: ${error.message}`);
-          signedUrlCache.delete(`${target.storagePath}::view`);
-          signedUrlCache.delete(`${target.storagePath}::dl`);
-        }
+        if (!sb || !currentUser) { const ok = await openConfirmModal({ title: "Remove signed-out material?", message: "You are signed out. This removes the entry from your list now, but the file in Supabase Storage cannot be deleted until you sign in.", confirmLabel: "Remove entry" }); if (!ok) return; }
+        else { const { error } = await sb.storage.from(STORAGE_BUCKET).remove([target.storagePath]); if (error) return alert(`Storage-Löschen fehlgeschlagen: ${error.message}`); signedUrlCache.delete(`${target.storagePath}::view`); signedUrlCache.delete(`${target.storagePath}::dl`); }
       }
-      db.materials = db.materials.filter(m => m.id !== id);
-      saveDb(); renderMaterials();
+      db.materials = db.materials.filter(m => m.id !== id); saveDb(); renderMaterials();
     };
-
-    function setMatProgress(pct) {
-      const wrap = document.getElementById("matProgressWrap");
-      const bar = document.getElementById("matProgressBar");
-      if (pct <= 0) { wrap.classList.remove("active"); bar.style.width = "0%"; return; }
-      wrap.classList.add("active");
-      bar.style.width = `${Math.min(100, pct)}%`;
-    }
-    function setMatError(msg = "") {
-      const el = document.getElementById("matErrorBanner");
-      document.getElementById("matErrorText").textContent = msg;
-      el.classList.toggle("active", !!msg);
-    }
-    window.closeMatModal = () => {
-      selectedMatFile = null;
-      setMatProgress(0);
-      setMatError("");
-      document.getElementById("matModal").classList.remove("open");
-    };
-
-    function handlePickedMaterialFile(file) {
-      if (!file) return;
-      setMatError("");
-      if (!ALLOWED_MIME_TYPES.has(file.type)) {
-        selectedMatFile = null;
-        setMatError("Unsupported file type. Use PDF, PNG, JPG, WEBP, or GIF.");
-        return;
-      }
-      if (file.size > MAX_STORAGE_FILE_BYTES) {
-        selectedMatFile = null;
-        setMatError("File exceeds the 50 MB bucket limit.");
-        return;
-      }
-      selectedMatFile = file;
-      if (!document.getElementById("matTitleInput").value.trim()) {
-        document.getElementById("matTitleInput").value = file.name.replace(/\.[^.]+$/, "");
-      }
-      document.getElementById("matFileInfo").textContent = `${file.name} (${formatSize(file.size)}) · Ready`;
-    }
-
-    document.getElementById("addMatBtn").onclick = () => {
-      selectedMatFile = null;
-      setMatProgress(0);
-      setMatError("");
-      const sel = document.getElementById("matSubjSelect");
-      sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
-      document.getElementById("matTitleInput").value = "";
-      document.getElementById("matRelSelect").value = "Medium";
-      document.getElementById("matFileInput").value = "";
-      document.getElementById("matFileInfo").textContent = currentUser
-        ? "Private bucket · max. 50 MB (PDF, PNG, JPG, WEBP, GIF)"
-        : "Sign in first to upload files to the private bucket (notes still work locally).";
-      document.getElementById("matModal").classList.add("open");
-    };
-
-    const matDropzone = document.getElementById("matDropzone");
-    matDropzone.onclick = () => document.getElementById("matFileInput").click();
-    matDropzone.ondragover = (e) => { e.preventDefault(); matDropzone.classList.add("drag-over"); };
-    matDropzone.ondragleave = () => matDropzone.classList.remove("drag-over");
-    matDropzone.ondrop = (e) => { e.preventDefault(); matDropzone.classList.remove("drag-over"); handlePickedMaterialFile(e.dataTransfer.files?.[0]); };
-    document.getElementById("matFileInput").onchange = (e) => handlePickedMaterialFile(e.target.files?.[0]);
-
+    function setMatProgress(pct) { const wrap = document.getElementById("matProgressWrap"); const bar = document.getElementById("matProgressBar"); if (pct <= 0) { wrap.classList.remove("active"); bar.style.width = "0%"; return; } wrap.classList.add("active"); bar.style.width = `${Math.min(100, pct)}%`; }
+    function setMatError(msg = "") { const el = document.getElementById("matErrorBanner"); document.getElementById("matErrorText").textContent = msg; el.classList.toggle("active", !!msg); }
+    window.closeMatModal = () => { selectedMatFile = null; setMatProgress(0); setMatError(""); document.getElementById("matModal").classList.remove("open"); };
+    function handlePickedMaterialFile(file) { if (!file) return; setMatError(""); if (!ALLOWED_MIME_TYPES.has(file.type)) { selectedMatFile = null; setMatError("Unsupported file type. Use PDF, PNG, JPG, WEBP, or GIF."); return; } if (file.size > MAX_STORAGE_FILE_BYTES) { selectedMatFile = null; setMatError("File exceeds the 50 MB bucket limit."); return; } selectedMatFile = file; if (!document.getElementById("matTitleInput").value.trim()) document.getElementById("matTitleInput").value = file.name.replace(/\.[^.]+$/, ""); document.getElementById("matFileInfo").textContent = `${file.name} (${formatSize(file.size)}) · Ready`; }
+    document.getElementById("addMatBtn").onclick = () => { selectedMatFile = null; setMatProgress(0); setMatError(""); const sel = document.getElementById("matSubjSelect"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("matTitleInput").value = ""; document.getElementById("matRelSelect").value = "Medium"; document.getElementById("matFileInput").value = ""; document.getElementById("matFileInfo").textContent = currentUser ? "Private bucket · max. 50 MB (PDF, PNG, JPG, WEBP, GIF)" : "Sign in first to upload files to the private bucket (notes still work locally)."; document.getElementById("matModal").classList.add("open"); };
+    const matDropzone = document.getElementById("matDropzone"); matDropzone.onclick = () => document.getElementById("matFileInput").click(); matDropzone.ondragover = (e) => { e.preventDefault(); matDropzone.classList.add("drag-over"); }; matDropzone.ondragleave = () => matDropzone.classList.remove("drag-over"); matDropzone.ondrop = (e) => { e.preventDefault(); matDropzone.classList.remove("drag-over"); handlePickedMaterialFile(e.dataTransfer.files?.[0]); }; document.getElementById("matFileInput").onchange = (e) => handlePickedMaterialFile(e.target.files?.[0]);
     async function saveMaterialResource() {
-      const saveBtn = document.getElementById("matSaveBtn");
-      const file = selectedMatFile || document.getElementById("matFileInput").files[0] || null;
-      const title = document.getElementById("matTitleInput").value.trim() || (file ? file.name : "");
+      const saveBtn = document.getElementById("matSaveBtn"); const file = selectedMatFile || document.getElementById("matFileInput").files[0] || null; const title = document.getElementById("matTitleInput").value.trim() || (file ? file.name : "");
       if (!title || !db.subjects.length) return setMatError("Enter a title first.");
-      const subjectId = document.getElementById("matSubjSelect").value;
-      const relevance = document.getElementById("matRelSelect").value;
-      const id = "m_" + Date.now();
-
-      let storagePath = "";
+      const subjectId = document.getElementById("matSubjSelect").value; const relevance = document.getElementById("matRelSelect").value; const id = "m_" + Date.now(); let storagePath = "";
       if (file) {
         if (!sb || !currentUser) return setMatError("Sign in to upload PDFs or images to the private bucket.");
-        if (!ALLOWED_MIME_TYPES.has(file.type)) return setMatError("Unsupported file type.");
-        if (file.size > MAX_STORAGE_FILE_BYTES) return setMatError("File exceeds 50 MB.");
-        storagePath = `${currentUser.id}/${id}-${sanitizeFileName(file.name)}`;
-        saveBtn.disabled = true;
-        setMatProgress(35);
-        document.getElementById("matFileInfo").textContent = "Uploading to private bucket...";
-        const { error } = await sb.storage
-          .from(STORAGE_BUCKET)
-          .upload(storagePath, file, { contentType: file.type || "application/octet-stream", upsert: false });
-        saveBtn.disabled = false;
-        if (error) { setMatProgress(0); return setMatError(`Upload failed: ${error.message}`); }
-        setMatProgress(100);
+        if (!ALLOWED_MIME_TYPES.has(file.type)) return setMatError("Unsupported file type."); if (file.size > MAX_STORAGE_FILE_BYTES) return setMatError("File exceeds 50 MB.");
+        storagePath = `${currentUser.id}/${id}-${sanitizeFileName(file.name)}`; saveBtn.disabled = true; setMatProgress(35); document.getElementById("matFileInfo").textContent = "Uploading to private bucket...";
+        const { error } = await sb.storage.from(STORAGE_BUCKET).upload(storagePath, file, { contentType: file.type || "application/octet-stream", upsert: false });
+        saveBtn.disabled = false; if (error) { setMatProgress(0); return setMatError(`Upload failed: ${error.message}`); } setMatProgress(100);
       }
-
-      db.materials.unshift({
-        id, subjectId, title, relevance,
-        fileName: file ? file.name : "",
-        fileType: file ? file.type : "",
-        fileSize: file ? file.size : 0,
-        storagePath,
-        createdAt: new Date().toISOString()
-      });
-      saveDb();
-      closeMatModal();
-      renderMaterials();
+      db.materials.unshift({ id, subjectId, title, relevance, fileName: file ? file.name : "", fileType: file ? file.type : "", fileSize: file ? file.size : 0, storagePath, createdAt: new Date().toISOString() });
+      saveDb(); closeMatModal(); renderMaterials();
     }
-    document.getElementById("matSaveBtn").onclick = saveMaterialResource;
-    document.getElementById("matRetryBtn").onclick = saveMaterialResource;
+    document.getElementById("matSaveBtn").onclick = saveMaterialResource; document.getElementById("matRetryBtn").onclick = saveMaterialResource;
 
+    /* To-Dos vertical groups + importance sorting + contrast color */
     function getAllTodosCombined() {
       const list = db.todos.map(t => ({
-        kind: "pool",
-        id: t.id,
-        title: t.title,
-        hours: Math.max(0.5, Number(t.hours) || 1),
-        subjectId: t.subjectId || "",
-        quad: t.quad || "schedule",
-        done: !!t.done,
-        slotKey: ""
+        kind: "pool", id: t.id, title: t.title, hours: roundQuarter(t.hours || 1),
+        subjectId: t.subjectId || "", quad: t.quad || "schedule",
+        color: t.color || getSubj(t.subjectId)?.color || "#b85d79", done: !!t.done, slotKey: ""
       }));
       const seenIds = new Set();
       Object.entries(db.slots).forEach(([key, slot]) => {
@@ -2188,20 +2144,39 @@
           if (seenIds.has(dedupKey)) return;
           seenIds.add(dedupKey);
           list.push({
-            kind: "slot",
-            slotKey: key,
-            slotIdx: idx,
-            id: dedupKey,
-            title: t.text,
-            hours: Math.max(0.5, Number(t.hours) || 1),
-            subjectId: t.subjectId || slot.subjectId || "",
-            quad: t.quad || "schedule",
-            done: !!t.done
+            kind: "slot", slotKey: key, slotIdx: idx, id: dedupKey,
+            title: t.text || t.title, hours: roundQuarter(t.hours || 1),
+            subjectId: t.subjectId || slot.subjectId || "", quad: t.quad || "schedule",
+            color: t.color || getSubj(t.subjectId || slot.subjectId)?.color || "#b85d79", done: !!t.done
           });
         });
       });
       return list;
     }
+
+    window.toggleQuadCollapse = (quad) => {
+      collapsedQuads[quad] = !collapsedQuads[quad];
+      renderTodos();
+    };
+    window.quickAddTodoInQuad = (e, quad) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const titleInp = form.querySelector("input[type='text']");
+      const hoursInp = form.querySelector("input[type='number']");
+      const title = titleInp.value.trim();
+      if (!title) return;
+      const hours = roundQuarter(hoursInp.value);
+      const subj = db.subjects[0];
+      db.todos.unshift({ id: "t_" + Date.now(), title, hours, subjectId: subj?.id || "", quad, color: subj?.color || "#b85d79", done: false });
+      titleInp.value = ""; hoursInp.value = "1";
+      saveDb(); renderTodos(); renderCalendarTodoStrip();
+    };
+
+    document.getElementById("todoSortImportanceBtn").onclick = (e) => {
+      todoSortByImportance = !todoSortByImportance;
+      e.target.textContent = todoSortByImportance ? "Sort: Wichtigkeit ↓" : "Sort: Manuell";
+      renderTodos();
+    };
 
     function renderTodos() {
       const allTodos = getAllTodosCombined();
@@ -2212,41 +2187,70 @@
       const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))];
       document.getElementById("todoFilters").innerHTML = filters.map(f => `<button class="pill ${todoFilter === f.id ? "active" : ""}" onclick="todoFilter='${f.id}';renderTodos()">${esc(f.label)}</button>`).join("");
 
-      const quads = [
-        ["do_first", "Do first", "URGENT · IMPORTANT"],
-        ["schedule", "Schedule", "NOT URGENT · IMPORTANT"],
-        ["do_quickly", "Do quickly", "URGENT · NOT IMPORTANT"],
-        ["later", "Later", "NOT URGENT · NOT IMPORTANT"]
-      ];
+      const orderedQuads = todoSortByImportance
+        ? QUAD_META
+        : [...QUAD_META].reverse();
+
       const filtered = allTodos.filter(t => todoFilter === "ALL" || t.subjectId === todoFilter);
 
-      document.getElementById("eisenhowerGrid").innerHTML = quads.map(([q, title, tag]) => {
+      document.getElementById("eisenhowerGrid").innerHTML = orderedQuads.map(([q, title, tag]) => {
         const items = filtered.filter(t => t.quad === q);
-        return `<div class="quad"><div class="quad-head"><span>${title}</span><span style="color:var(--muted);font-size:10px;">${tag}</span></div>${items.length ? items.map(t => {
-          if (t.kind === "slot") {
-            const whenLabel = formatSlotKey(t.slotKey);
-            return `<div class="todo-row">
-              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${t.slotKey}',${t.slotIdx},this.checked)" />
-              <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renameSlotTodo('${t.slotKey}',${t.slotIdx},this.value)" />
-              <span class="todo-when-badge" title="Scheduled in calendar">${esc(whenLabel)}</span>
-              <input class="todo-edit-hours" type="number" min="0.5" max="16" step="0.5" value="${Number(t.hours) || 1}" onchange="setSlotTodoHours('${t.slotKey}',${t.slotIdx},this.value)" title="Stunden" />
-              <span style="color:var(--muted);font-size:11px;">h</span>
-              <button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${t.slotKey}',${t.slotIdx})">×</button>
-            </div>`;
-          }
-          return `<div class="todo-row">
-            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" />
-            <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renamePoolTodo('${t.id}',this.value)" />
-            <input class="todo-edit-hours" type="number" min="0.5" max="16" step="0.5" value="${Number(t.hours) || 1}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" />
-            <span style="color:var(--muted);font-size:11px;">h</span>
-            <button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button>
-          </div>`;
-        }).join("") : `<div style="color:var(--muted);font-size:12px;">No to-dos.</div>`}</div>`;
+        const isCollapsed = !!collapsedQuads[q];
+        return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')">
+          <div class="quad-header" onclick="toggleQuadCollapse('${q}')">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span>${isCollapsed ? "▸" : "▾"}</span>
+              <strong>${title}</strong>
+              <span style="color:var(--muted);font-size:10px;">${tag}</span>
+            </div>
+            <span class="cal-todo-meta">${items.length}</span>
+          </div>
+          <div class="quad-body">
+            <form class="quad-quick-add" onsubmit="quickAddTodoInQuad(event,'${q}')">
+              <input type="text" placeholder="Direkt in ${title} erstellen..." />
+              <input type="number" min="0.25" max="16" step="0.25" value="1" title="Stunden (15m)" />
+              <button type="submit" class="primary">+</button>
+            </form>
+            ${items.length ? items.map(t => {
+              const pal = shadeHexByImportance(t.color, q);
+              const whenBadge = t.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(t.slotKey))}</span>` : "";
+              return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.bg};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(t.id)}')" ondragend="onDragEndClear(event)">
+                <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(t.id)}',this.checked)" />
+                <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(t.title)}" onchange="renameTodoEverywhere('${esc(t.id)}',this.value)" />
+                <input class="todo-color-pick" type="color" value="${esc(t.color)}" title="Farbe wählen" onchange="setTodoColorEverywhere('${esc(t.id)}',this.value)" />
+                ${whenBadge}
+                <button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.2);color:${pal.fg};border-color:rgba(255,255,255,0.22);" onclick="openScheduleEditModal('${esc(t.id)}')">Edit</button>
+                <input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(t.hours)}" onchange="setTodoHoursEverywhere('${esc(t.id)}',this.value)" title="Stunden (15m)" />
+                <span style="font-size:11px;opacity:0.85;">h</span>
+                <button class="icon-del" title="Löschen" onclick="deleteTodoEverywhere('${esc(t.id)}')">×</button>
+              </div>`;
+            }).join("") : `<div style="color:var(--muted);font-size:12px;">No to-dos.</div>`}
+          </div>
+        </div>`;
       }).join("");
     }
-    window.toggleTodo = (id, done) => { const t = db.todos.find(x => x.id === id); if (t) { t.done = done; saveDb(); render(); } };
-    document.getElementById("openTodoModalBtn").onclick = () => { const sel = document.getElementById("newTodoSubj"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoTitle").value = ""; document.getElementById("newTodoHours").value = "1"; document.getElementById("todoModal").classList.add("open"); };
-    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todos.push({ id: "t_" + Date.now(), title, hours: Math.max(0.5, Number(document.getElementById("newTodoHours").value) || 1), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); document.getElementById("newTodoTitle").value = ""; document.getElementById("newTodoHours").value = "1"; saveDb(); closeModalById("todoModal"); render(); };
+
+    document.getElementById("openTodoModalBtn").onclick = () => {
+      const sel = document.getElementById("newTodoSubj");
+      sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      document.getElementById("newTodoTitle").value = "";
+      document.getElementById("newTodoHours").value = "1";
+      document.getElementById("newTodoColor").value = db.subjects[0]?.color || "#b85d79";
+      document.getElementById("todoModal").classList.add("open");
+    };
+    document.getElementById("saveTodoBtn").onclick = () => {
+      const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return;
+      db.todos.push({
+        id: "t_" + Date.now(), title,
+        hours: roundQuarter(document.getElementById("newTodoHours").value),
+        subjectId: document.getElementById("newTodoSubj").value,
+        quad: document.getElementById("newTodoQuad").value,
+        color: document.getElementById("newTodoColor").value || "#b85d79",
+        done: false
+      });
+      document.getElementById("newTodoTitle").value = ""; document.getElementById("newTodoHours").value = "1";
+      saveDb(); closeModalById("todoModal"); render();
+    };
 
     let secLeft = 25 * 60, timerId = null;
     function updateTimer() { document.getElementById("timerDisplay").textContent = `${String(Math.floor(secLeft / 60)).padStart(2, "0")}:${String(secLeft % 60).padStart(2, "0")}`; }
@@ -2258,43 +2262,26 @@
     function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); }
 
     async function switchActiveUser(nextUser, forcePull = false) {
-      const nextId = nextUser?.id || "guest";
-      const changed = nextId !== activeUserId;
-      currentUser = nextUser || null;
+      const nextId = nextUser?.id || "guest"; const changed = nextId !== activeUserId; currentUser = nextUser || null;
       if (changed) {
-        signedUrlCache.clear();
-        activeUserId = nextId;
-        isApplyingRemote = true;
-        db = loadDbForUser(nextId);
+        signedUrlCache.clear(); activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId);
         if (nextUser?.email && !db.profile.email) db.profile.email = nextUser.email;
-        rebalanceWeights(null, 0);
-        isApplyingRemote = false;
-        weekOffset = 0;
-        render();
-      } else if (nextUser?.email) {
-        db.profile.email = nextUser.email;
-        renderProfileSidebar();
-      }
-      if (nextUser && (changed || forcePull)) {
-        await pullProfileFromCloud(changed || forcePull);
-      }
+        rebalanceWeights(null, 0); isApplyingRemote = false; weekOffset = 0; render();
+      } else if (nextUser?.email) { db.profile.email = nextUser.email; renderProfileSidebar(); }
+      if (nextUser && (changed || forcePull)) await pullProfileFromCloud(changed || forcePull);
       if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
     }
 
     window.addEventListener("online", () => { if (currentUser && pendingCloudSync) pushProfileToCloud(true); });
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushCloudSync(); });
     window.addEventListener("pagehide", flushCloudSync);
-
     document.querySelectorAll(".backdrop").forEach((el) => el.classList.remove("open"));
 
     try {
       if (sb) {
         sb.auth.getSession().then(({ data }) => { if (data.session?.user) switchActiveUser(data.session.user, true); });
         sb.auth.onAuthStateChange((event, session) => {
-          if (event === "SIGNED_OUT") {
-            if (!isSigningOut) handleSignOut();
-            return;
-          }
+          if (event === "SIGNED_OUT") { if (!isSigningOut) handleSignOut(); return; }
           if (session?.user) switchActiveUser(session.user, event === "SIGNED_IN");
         });
       }
