@@ -771,12 +771,12 @@
 
       <div class="field">
         <label>Display name</label>
-        <input id="profileNameInput" type="text" placeholder="Your name" />
+        <input id="profileNameInput" type="text" placeholder="Your name" autocomplete="off" />
       </div>
 
       <div class="field">
         <label>Email</label>
-        <input id="profileEmailInput" type="email" placeholder="you@example.com" />
+        <input id="profileEmailInput" type="email" placeholder="you@example.com" autocomplete="off" />
         <span class="cal-todo-meta" id="profileEmailHint">Signed-out mode saves locally; signed-in updates send a confirmation link if required.</span>
       </div>
 
@@ -796,7 +796,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" id="profilePullBtn">Pull cloud</button>
           <button type="button" class="primary" id="profileSyncNowBtn">Sync now</button>
-          <button type="button" id="profileOpenHubBtn">Auth &amp; Hub</button>
+          <button type="button" class="primary" id="profileOpenHubBtn">Sign in</button>
           <button type="button" id="profileSignOutBtn" style="display:none;">Sign out</button>
         </div>
       </div>
@@ -809,7 +809,7 @@
   <div class="backdrop" id="matModal">
     <div class="modal">
       <h3 style="margin:0 0 12px;">New resource</h3>
-      <div class="field"><label>Titel</label><input id="matTitleInput" type="text" placeholder="z. B. Skript Kapitel 2 oder Bild" /></div>
+      <div class="field"><label>Titel</label><input id="matTitleInput" type="text" placeholder="z. B. Skript Kapitel 2 oder Bild" autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label>Fach</label><select id="matSubjSelect"></select></div>
         <div class="field">
@@ -845,7 +845,7 @@
   <div class="backdrop" id="semModal">
     <div class="modal">
       <h3 id="semModalTitle" style="margin:0 0 12px;">Semester</h3>
-      <div class="field"><label>Name</label><input id="semNameInput" type="text" placeholder="z. B. HS26 oder FS27" /></div>
+      <div class="field"><label>Name</label><input id="semNameInput" type="text" placeholder="z. B. HS26 oder FS27" autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label>Startdatum</label><input id="semStartInput" type="date" /></div>
         <div class="field"><label>Enddatum</label><input id="semEndInput" type="date" /></div>
@@ -864,7 +864,7 @@
   <div class="backdrop" id="examModal">
     <div class="modal">
       <h3 style="margin:0 0 12px;">Prüfung hinzufügen</h3>
-      <div class="field"><label>Titel</label><input id="examTitleInput" type="text" placeholder="z. B. EXAM / Testat" /></div>
+      <div class="field"><label>Titel</label><input id="examTitleInput" type="text" placeholder="z. B. EXAM / Testat" autocomplete="off" /></div>
       <div class="field"><label>Fach</label><select id="examSubjSelect"></select></div>
       <div class="row-2">
         <div class="field"><label>Datum</label><input id="examDateInput" type="date" /></div>
@@ -887,13 +887,13 @@
       </div>
       <div class="field">
         <label>Note / Label</label>
-        <input id="slotNoteInput" type="text" placeholder="e.g. Vorlesung, Kapitel 2..." />
+        <input id="slotNoteInput" type="text" placeholder="e.g. Vorlesung, Kapitel 2..." autocomplete="off" />
       </div>
       <div class="field">
         <label>To-Dos</label>
         <div id="slotTodoList"></div>
         <div style="display:flex;gap:6px;margin-top:6px;">
-          <input id="slotNewTodo" type="text" placeholder="Neues To-do..." style="flex:1;" />
+          <input id="slotNewTodo" type="text" placeholder="Neues To-do..." style="flex:1;" autocomplete="off" />
           <button type="button" id="slotAddTodoBtn">+</button>
         </div>
       </div>
@@ -911,10 +911,10 @@
   <div class="backdrop" id="subjModal">
     <div class="modal">
       <h3 id="subjModalTitle" style="margin:0 0 12px;">New subject</h3>
-      <div class="field"><label>Name</label><input id="newSubjName" type="text" placeholder="e.g. Rechtsmedizin" /></div>
+      <div class="field"><label>Name</label><input id="newSubjName" type="text" placeholder="e.g. Rechtsmedizin" autocomplete="off" data-lpignore="true" data-1p-ignore /></div>
       <div class="row-2">
-        <div class="field"><label>ECTS</label><input id="newSubjEcts" type="number" value="3" /></div>
-        <div class="field"><label>Gewichtung (%)</label><input id="newSubjWeight" type="number" min="0" max="100" step="1" value="100" /></div>
+        <div class="field"><label>ECTS</label><input id="newSubjEcts" type="number" value="3" autocomplete="off" /></div>
+        <div class="field"><label>Gewichtung (%)</label><input id="newSubjWeight" type="number" min="0" max="100" step="1" value="100" autocomplete="off" /></div>
       </div>
       <div class="field"><label>Color</label><input id="newSubjColor" type="color" value="#b85d79" style="height:36px;padding:2px;" /></div>
       <div style="display:flex;justify-content:space-between;margin-top:8px;">
@@ -931,10 +931,10 @@
   <div class="backdrop" id="todoModal">
     <div class="modal">
       <h3 style="margin:0 0 12px;">New to-do</h3>
-      <div class="field"><label>Title</label><input id="newTodoTitle" type="text" placeholder="Aufgabe..." /></div>
+      <div class="field"><label>Title</label><input id="newTodoTitle" type="text" placeholder="Aufgabe..." autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label>Subject</label><select id="newTodoSubj"></select></div>
-        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0" max="24" step="0.5" value="1" /></div>
+        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0" max="24" step="0.5" value="1" autocomplete="off" /></div>
       </div>
       <div class="field">
         <label>Quadrant</label>
@@ -956,23 +956,25 @@
   <div class="backdrop" id="userHubModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;">User Hub</h3>
+        <h3 style="margin:0;">Sign in</h3>
         <button type="button" onclick="closeUserHub()">×</button>
       </div>
 
       <div id="hubSignedOutView">
-        <div class="field">
-          <label>Email</label>
-          <input id="hubEmail" type="email" placeholder="you@example.com" />
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input id="hubPassword" type="password" placeholder="••••••••" />
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="primary" id="hubPwSignInBtn">Sign in</button>
-          <button type="button" id="hubPwSignUpBtn">Create account</button>
-        </div>
+        <form onsubmit="return false;" autocomplete="on">
+          <div class="field">
+            <label>Email</label>
+            <input id="hubEmail" type="email" placeholder="you@example.com" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label>Password</label>
+            <input id="hubPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="primary" id="hubPwSignInBtn">Sign in</button>
+            <button type="button" id="hubPwSignUpBtn">Create account</button>
+          </div>
+        </form>
         <div class="cal-todo-meta" id="hubAuthMsg" style="margin-top:8px;"></div>
       </div>
 
@@ -1024,31 +1026,14 @@
     const SUPABASE_ANON_KEY = "sb_publishable_NztCHkqLNLnqrAVFpvcQwA_qjPC5j5E";
 
     const DEFAULT_DATA = {
-      profile: { name: "Student", email: "" },
-      activeSemesterId: "HS26",
-      semesters: {
-        HS26: { id: "HS26", name: "HS26", startDate: "2026-12-21", endDate: "2027-01-24" },
-        FS27: { id: "FS27", name: "FS27", startDate: "2027-02-22", endDate: "2027-06-20" }
-      },
-      subjects: [
-        { id: "rechtsmed", name: "Rechtsmedizin", ects: 3, weight: 100, color: "#b85d79" }
-      ],
-      exams: [
-        { id: "e1", title: "EXAM", subjectId: "rechtsmed", date: "2027-01-18", time: "09:15" }
-      ],
-      materials: [
-        { id: "m1", subjectId: "rechtsmed", title: "Skript Kapitel 1", relevance: "High", fileName: "", fileType: "", fileSize: 0, storagePath: "", createdAt: "2026-12-20T00:00:00.000Z" }
-      ],
-      todos: [
-        { id: "t1", title: "Karteikarten zusammenfassen", hours: 2, subjectId: "rechtsmed", quad: "schedule", done: true },
-        { id: "t2", title: "Altklausur 2025 durchgehen", hours: 3, subjectId: "rechtsmed", quad: "do_first", done: false }
-      ],
-      slots: {
-        "2026-12-21_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [{ id: "st1", text: "Kapitel 1 lesen", hours: 1.5, done: true }] },
-        "2026-12-22_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [] },
-        "2026-12-23_AM": { subjectId: "rechtsmed", note: "Rechtsmedizin", todos: [] },
-        "2026-12-21_H09": { subjectId: "rechtsmed", note: "Vorlesung", todos: [{ id: "sh1", text: "Folien prüfen", hours: 1, done: false }] }
-      },
+      profile: { name: "", email: "" },
+      activeSemesterId: "",
+      semesters: {},
+      subjects: [],
+      exams: [],
+      materials: [],
+      todos: [],
+      slots: {},
       focusMinutes: 0,
       updatedAt: ""
     };
@@ -1085,6 +1070,7 @@
     let cloudRetryTimer = null;
     let pendingCloudSync = false;
     let isApplyingRemote = false;
+    let isSigningOut = false;
     let syncMessage = "";
 
     function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
@@ -1151,6 +1137,7 @@
     function normalizeDb(parsed) {
       const merged = { ...structuredClone(DEFAULT_DATA), ...(parsed || {}) };
       merged.profile = { ...structuredClone(DEFAULT_DATA.profile), ...(parsed?.profile || {}) };
+      merged.semesters = parsed?.semesters || {};
       merged.exams = merged.exams || [];
       merged.materials = (merged.materials || []).map(m => ({
         id: m.id || ("m_" + Date.now()),
@@ -1321,6 +1308,7 @@
       document.getElementById("profileUpdateEmailBtn").disabled = !sb || !currentUser;
       document.getElementById("profilePullBtn").disabled = !sb || !currentUser;
       document.getElementById("profileSyncNowBtn").disabled = !sb || !currentUser;
+      document.getElementById("profileOpenHubBtn").style.display = currentUser ? "none" : "";
       document.getElementById("profileSignOutBtn").style.display = currentUser ? "" : "none";
       document.getElementById("profileSyncStatus").textContent = currentUser
         ? `${currentUser.email} · ${syncMessage || "Auto-sync active"}`
@@ -1365,21 +1353,42 @@
     document.getElementById("profileOpenHubBtn").onclick = () => { closeProfileModal(); openUserHub(); };
 
     async function handleSignOut() {
-      if (!sb) return;
-      flushCloudSync();
-      await sb.auth.signOut();
-      signedUrlCache.clear();
-      currentUser = null;
-      activeUserId = "guest";
-      pendingCloudSync = false;
-      isApplyingRemote = true;
-      db = loadDbForUser("guest");
-      isApplyingRemote = false;
-      weekOffset = 0;
-      syncMessage = "Signed out";
-      render(); syncProfileModalUI(); syncUserHubUI();
+      if (isSigningOut) return;
+      isSigningOut = true;
+
+      try {
+        flushCloudSync();
+        clearTimeout(syncTimer);
+        clearTimeout(cloudRetryTimer);
+        pendingCloudSync = false;
+
+        if (sb) {
+          await Promise.race([
+            sb.auth.signOut({ scope: "local" }),
+            new Promise((resolve) => setTimeout(resolve, 2500))
+          ]);
+        }
+      } catch (err) {
+        console.warn("Sign out fallback:", err);
+      } finally {
+        signedUrlCache.clear();
+        currentUser = null;
+        activeUserId = "guest";
+        isApplyingRemote = true;
+        db = loadDbForUser("guest");
+        isApplyingRemote = false;
+        weekOffset = 0;
+        syncMessage = "Signed out";
+
+        render();
+        syncProfileModalUI();
+        syncUserHubUI();
+        closeProfileModal();
+        closeUserHub();
+        isSigningOut = false;
+      }
     }
-    document.getElementById("profileSignOutBtn").onclick = async () => { await handleSignOut(); document.getElementById("profileMsg").textContent = "Signed out."; };
+    document.getElementById("profileSignOutBtn").onclick = handleSignOut;
 
     async function pullProfileFromCloud(force = false) {
       if (!sb || !currentUser) return;
@@ -1396,7 +1405,7 @@
       }
       const localUpdated = Date.parse(db.updatedAt || 0) || 0;
       const remoteUpdated = Date.parse(data.updated_at || 0) || 0;
-      if (force || remoteUpdated >= localUpdated) {
+      if (force || remoteUpdated > localUpdated) {
         isApplyingRemote = true;
         db = normalizeDb({ ...data.data, updatedAt: data.updated_at });
         if (!db.profile.email && currentUser.email) db.profile.email = currentUser.email;
@@ -1445,11 +1454,13 @@
       pushProfileToCloud(true);
     }
 
-    function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0]; }
+    function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0] || null; }
     function parseIsoDate(iso) { const [y, m, d] = (iso || "2026-12-21").split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
     function toIso(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; }
     function getSemesterWeeks() {
-      const sem = getCurrentSem(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
+      const sem = getCurrentSem();
+      if (!sem) return [];
+      const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
       const diffDays = Math.max(0, Math.round((end - start) / 86400000));
       const count = Math.max(1, Math.min(26, Math.ceil((diffDays + 1) / 7)));
       return Array.from({ length: count }, (_, w) => {
@@ -1471,23 +1482,57 @@
     function ensureSlot(key) { if (!db.slots[key]) db.slots[key] = { subjectId: "", note: "", todos: [] }; db.slots[key].todos = db.slots[key].todos || []; return db.slots[key]; }
     function cleanupSlot(key) { const s = db.slots[key]; if (!s) return; if (!s.subjectId && !s.note && (!s.todos || !s.todos.length)) delete db.slots[key]; }
 
-    function renderSemSelect() { const sel = document.getElementById("semSelect"); const list = Object.values(db.semesters); sel.innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = getCurrentSem().id; }
+    function renderSemSelect() {
+      const sel = document.getElementById("semSelect");
+      const list = Object.values(db.semesters);
+      if (!list.length) {
+        sel.innerHTML = `<option value="">No semester</option>`;
+        sel.value = "";
+        return;
+      }
+      sel.innerHTML = list.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      sel.value = getCurrentSem()?.id || "";
+    }
     document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; weekOffset = 0; saveDb(); render(); };
-    document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semModalTitle").textContent = "Neues Semester"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = "2027-09-20"; document.getElementById("semEndInput").value = "2028-01-23"; document.getElementById("semDeleteBtn").style.display = "none"; document.getElementById("semModal").classList.add("open"); };
-    document.getElementById("editSemBtn").onclick = () => { const sem = getCurrentSem(); editingSemMode = "edit"; document.getElementById("semModalTitle").textContent = "Semester bearbeiten"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = Object.keys(db.semesters).length > 1 ? "" : "none"; document.getElementById("semModal").classList.add("open"); };
-    document.getElementById("semSaveBtn").onclick = () => { const name = document.getElementById("semNameInput").value.trim(); const startDate = document.getElementById("semStartInput").value || "2026-12-21"; const endDate = document.getElementById("semEndInput").value || startDate; if (!name) return; if (editingSemMode === "create") { const id = "sem_" + Date.now(); db.semesters[id] = { id, name, startDate, endDate }; db.activeSemesterId = id; } else { const sem = getCurrentSem(); sem.name = name; sem.startDate = startDate; sem.endDate = endDate; } weekOffset = 0; saveDb(); closeModalById("semModal"); render(); };
-    document.getElementById("semDeleteBtn").onclick = () => { if (Object.keys(db.semesters).length <= 1) return; delete db.semesters[getCurrentSem().id]; db.activeSemesterId = Object.keys(db.semesters)[0]; weekOffset = 0; saveDb(); closeModalById("semModal"); render(); };
+    document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semModalTitle").textContent = "Neues Semester"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = toIso(new Date()); document.getElementById("semEndInput").value = toIso(new Date(Date.now() + 30 * 86400000)); document.getElementById("semDeleteBtn").style.display = "none"; document.getElementById("semModal").classList.add("open"); };
+    document.getElementById("editSemBtn").onclick = () => {
+      const sem = getCurrentSem();
+      if (!sem) { document.getElementById("addSemBtn").click(); return; }
+      editingSemMode = "edit"; document.getElementById("semModalTitle").textContent = "Semester bearbeiten"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = Object.keys(db.semesters).length > 0 ? "" : "none"; document.getElementById("semModal").classList.add("open");
+    };
+    document.getElementById("semSaveBtn").onclick = () => {
+      const name = document.getElementById("semNameInput").value.trim();
+      const startDate = document.getElementById("semStartInput").value || toIso(new Date());
+      const endDate = document.getElementById("semEndInput").value || startDate;
+      if (!name) return;
+      if (editingSemMode === "create" || !getCurrentSem()) {
+        const id = "sem_" + Date.now();
+        db.semesters[id] = { id, name, startDate, endDate };
+        db.activeSemesterId = id;
+      } else {
+        const sem = getCurrentSem();
+        sem.name = name; sem.startDate = startDate; sem.endDate = endDate;
+      }
+      weekOffset = 0; saveDb(); closeModalById("semModal"); render();
+    };
+    document.getElementById("semDeleteBtn").onclick = () => {
+      const cur = getCurrentSem();
+      if (!cur) return;
+      delete db.semesters[cur.id];
+      db.activeSemesterId = Object.keys(db.semesters)[0] || "";
+      weekOffset = 0; saveDb(); closeModalById("semModal"); render();
+    };
 
-    function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = "EXAM"; document.getElementById("examDateInput").value = getCurrentSem().endDate || "2027-01-18"; document.getElementById("examTimeInput").value = "09:15"; document.getElementById("examModal").classList.add("open"); }
+    function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = "EXAM"; document.getElementById("examDateInput").value = getCurrentSem()?.endDate || toIso(new Date()); document.getElementById("examTimeInput").value = "09:15"; document.getElementById("examModal").classList.add("open"); }
     document.getElementById("openExamModalBtn").onclick = () => openExamModal();
     document.getElementById("examSaveBtn").onclick = () => { const date = document.getElementById("examDateInput").value; if (!date) return; db.exams.push({ id: "e_" + Date.now(), title: document.getElementById("examTitleInput").value.trim() || "EXAM", subjectId: document.getElementById("examSubjSelect").value, date, time: document.getElementById("examTimeInput").value || "09:00" }); saveDb(); closeModalById("examModal"); render(); };
     window.deleteExam = (id) => { db.exams = db.exams.filter(e => e.id !== id); saveDb(); render(); };
 
-    function openSubjectModal(subjId = null) { editingSubjId = subjId; const isEdit = !!subjId; const s = isEdit ? db.subjects.find(x => x.id === subjId) : null; document.getElementById("subjModalTitle").textContent = isEdit ? "Edit subject" : "New subject"; document.getElementById("newSubjName").value = s ? s.name : ""; document.getElementById("newSubjEcts").value = s ? (Number(s.ects) || 0) : 3; document.getElementById("newSubjWeight").value = s ? clampWeight(s.weight) : Math.max(10, Math.round(100 / (db.subjects.length + 1))); document.getElementById("newSubjColor").value = s ? s.color : "#b85d79"; document.getElementById("deleteSubjBtn").style.display = isEdit && db.subjects.length > 1 ? "" : "none"; document.getElementById("subjModal").classList.add("open"); }
+    function openSubjectModal(subjId = null) { editingSubjId = subjId; const isEdit = !!subjId; const s = isEdit ? db.subjects.find(x => x.id === subjId) : null; document.getElementById("subjModalTitle").textContent = isEdit ? "Edit subject" : "New subject"; document.getElementById("newSubjName").value = s ? s.name : ""; document.getElementById("newSubjEcts").value = s ? (Number(s.ects) || 0) : 3; document.getElementById("newSubjWeight").value = s ? clampWeight(s.weight) : Math.max(10, Math.round(100 / (db.subjects.length + 1))); document.getElementById("newSubjColor").value = s ? s.color : "#b85d79"; document.getElementById("deleteSubjBtn").style.display = isEdit && db.subjects.length > 0 ? "" : "none"; document.getElementById("subjModal").classList.add("open"); }
     document.getElementById("openSubjModalBtn").onclick = () => openSubjectModal(null);
     window.editSubject = (id) => openSubjectModal(id);
     document.getElementById("saveSubjBtn").onclick = () => { const name = document.getElementById("newSubjName").value.trim(); if (!name) return; const ects = Number(document.getElementById("newSubjEcts").value) || 0; const weight = clampWeight(document.getElementById("newSubjWeight").value); const color = document.getElementById("newSubjColor").value; if (editingSubjId) { const s = db.subjects.find(x => x.id === editingSubjId); if (s) { s.name = name; s.ects = ects; s.color = color; } rebalanceWeights(editingSubjId, weight); } else { const id = "s_" + Date.now(); const newWeight = db.subjects.length ? Math.min(99, weight) : 100; db.subjects.push({ id, name, ects, weight: newWeight, color }); rebalanceWeights(id, newWeight); } saveDb(); closeModalById("subjModal"); render(); };
-    document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId || db.subjects.length <= 1) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); db.exams = db.exams.filter(e => e.subjectId !== editingSubjId); rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
+    document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); db.exams = db.exams.filter(e => e.subjectId !== editingSubjId); rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
     window.setSubjectWeight = (id, val) => { const s = db.subjects.find(x => x.id === id); if (!s) return; rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
     window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
@@ -1538,7 +1583,14 @@
     function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.values(db.slots).forEach(slot => { if (slot && slot.subjectId === subjId && Array.isArray(slot.todos)) { slot.todos.forEach(t => { total++; if (t.done) done++; }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
 
     function renderPhase() {
-      const sem = getCurrentSem(); const totalHalfDays = getTotalSemesterHalfDays(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
+      const sem = getCurrentSem();
+      if (!sem) {
+        document.getElementById("calRangeSub").textContent = "";
+        document.getElementById("phaseCard").innerHTML =
+          `<div style="color:var(--muted);">No semester yet. Click <strong>+</strong> under Semester in the sidebar to get started.</div>`;
+        return;
+      }
+      const totalHalfDays = getTotalSemesterHalfDays(); const start = parseIsoDate(sem.startDate); const end = parseIsoDate(sem.endDate || sem.startDate);
       const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1); const totalMs = Math.max(86400000, end - start);
       const today = new Date(); today.setHours(0, 0, 0, 0); const todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1553,7 +1605,9 @@
     }
 
     function renderWeekOverview() {
-      const weeks = getSemesterWeeks(); const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
+      const weeks = getSemesterWeeks();
+      if (!weeks.length) { document.getElementById("weekOverviewGrid").innerHTML = ""; return; }
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
       document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
         let halfPlanned = 0, hourPlanned = 0, openTodos = 0, examCount = 0;
         for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["AM", "PM"].forEach(h => { const s = db.slots[`${iso}_${h}`]; if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H")) { if (s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); } }); }
@@ -1565,6 +1619,14 @@
     function renderTodoListHtml(key, todos) { if (!todos || !todos.length) return ""; return `<div class="slot-todos">` + todos.map((t, idx) => `<div class="slot-todo ${t.done ? "done" : ""}" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation()"><label><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${key}',${idx},this.checked)" /><span>${esc(t.text)}</span></label><button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${key}',${idx})">×</button></div>`).join("") + `</div>`; }
 
     function renderCalendar() {
+      if (!getCurrentSem()) {
+        document.getElementById("calendarHalfView").innerHTML = "";
+        document.getElementById("calendarHoursView").innerHTML = "";
+        document.getElementById("weekOverviewGrid").innerHTML = "";
+        renderPhase();
+        renderCalendarTodoStrip();
+        return;
+      }
       renderPhase(); renderWeekOverview(); renderCalendarTodoStrip(); const weeks = getSemesterWeeks(); const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       if (calMode === "half") {
         let html = ""; weeks.forEach(({ index: w, wStart, wEnd }) => { html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()} ${monthNames[wStart.getMonth()]} –<br>${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div></div><div class="days-grid">`; for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); const dayExams = db.exams.filter(ex => ex.date === iso); html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`; dayExams.forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; }); ["AM", "PM"].forEach(half => { const key = `${iso}_${half}`; const slot = db.slots[key]; const subj = slot ? getSubj(slot.subjectId) : null; const filled = !!(subj || slot?.note || (slot?.todos && slot.todos.length)); const style = subj ? `border-color:${subj.color};background:${subj.color}26;` : ""; html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${half === "AM" ? "Morning (VM)" : "Afternoon (NM)"}')">`; if (!filled) html += `<div class="slot-empty">+</div>`; else { const title = (subj ? subj.name : "") || slot.note || "To-Dos"; html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span><button class="icon-del" title="Slot löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`; } html += `</div>`; }); html += `</div>`; } html += `</div></div>`; }); document.getElementById("calendarHalfView").innerHTML = html; return;
@@ -1800,7 +1862,7 @@
     document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerId); timerId = null; secLeft = 25 * 60; updateTimer(); document.getElementById("timerToggleBtn").textContent = "▶ Start"; };
     function renderFocus() { document.getElementById("focusSubject").innerHTML = `<option>General</option>` + db.subjects.map(s => `<option>${esc(s.name)}</option>`).join(""); document.getElementById("focusLog").textContent = db.focusMinutes ? `${db.focusMinutes} min completed today.` : "No work block yet today."; }
 
-    document.getElementById("exportBtn").onclick = () => { const blob = new Blob([JSON.stringify(buildCloudPayload(db, currentUser), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `studyroom-${getCurrentSem().name}.json`; a.click(); };
+    document.getElementById("exportBtn").onclick = () => { const blob = new Blob([JSON.stringify(buildCloudPayload(db, currentUser), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `studyroom-${getCurrentSem()?.name || "export"}.json`; a.click(); };
     document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
     document.getElementById("importFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; db = normalizeDb(JSON.parse(await f.text())); rebalanceWeights(null, 0); saveDb(); render(); };
 
@@ -1886,7 +1948,10 @@
       if (sb) {
         sb.auth.getSession().then(({ data }) => { if (data.session?.user) switchActiveUser(data.session.user, true); });
         sb.auth.onAuthStateChange((event, session) => {
-          if (event === "SIGNED_OUT") { handleSignOut(); return; }
+          if (event === "SIGNED_OUT") {
+            if (!isSigningOut) handleSignOut();
+            return;
+          }
           if (session?.user) switchActiveUser(session.user, event === "SIGNED_IN");
         });
       }
