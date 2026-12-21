@@ -533,6 +533,16 @@
       width: 58px; background: var(--bg-surface); border: 1px solid var(--border-subtle);
       border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right;
     }
+    .todo-when-badge {
+      font-size: 10px;
+      color: var(--muted);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 5px;
+      padding: 2px 6px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
 
     .focus-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 14px; }
     .timer-num { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
@@ -1063,6 +1073,15 @@
       const cur = document.documentElement.getAttribute("data-theme") || "dark";
       applyTheme(cur === "dark" ? "light" : "dark");
     };
+
+    function formatSlotKey(key) {
+      if (!key) return "";
+      const [date, part] = key.split("_");
+      if (part === "AM") return `${date} · AM (VM)`;
+      if (part === "PM") return `${date} · PM (NM)`;
+      if (part && part.startsWith("H")) return `${date} · ${part.slice(1)}:00`;
+      return date || key;
+    }
 
     function clampWeight(val) {
       const n = Math.round(Number(val));
@@ -1603,6 +1622,9 @@
     window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
     window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = Math.max(0, Number(val) || 0); saveDb(); renderTodos(); };
 
+    window.renameSlotTodo = (key, idx, val) => { const t = db.slots[key]?.todos?.[idx]; if (!t) return; t.text = val.trim() || t.text; saveDb(); renderCalendar(); };
+    window.setSlotTodoHours = (key, idx, val) => { const t = db.slots[key]?.todos?.[idx]; if (!t) return; t.hours = Math.max(0, Number(val) || 0); saveDb(); renderTodos(); };
+
     window.onSlotDragStart = (e, key) => { e.stopPropagation(); dragPayload = { type: "slot", fromKey: key }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onSlotTodoDragStart = (e, fromKey, todoIndex) => { e.stopPropagation(); dragPayload = { type: "slot_todo", fromKey, todoIndex }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onPoolTodoDragStart = (e, todoId) => { e.stopPropagation(); dragPayload = { type: "pool_todo", todoId }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
@@ -1613,9 +1635,43 @@
       e.preventDefault(); e.stopPropagation(); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
       let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
       dragPayload = null; if (!payload) return;
-      if (payload.type === "pool_todo") { const idx = db.todos.findIndex(t => t.id === payload.todoId); if (idx === -1 || toKey === "__POOL__") return; const item = db.todos[idx]; ensureSlot(toKey).todos.push({ id: item.id, text: item.title, hours: Number(item.hours) || 0, done: !!item.done }); db.todos.splice(idx, 1); }
-      else if (payload.type === "slot_todo") { const src = db.slots[payload.fromKey]; const item = src?.todos?.[payload.todoIndex]; if (!item) return; src.todos.splice(payload.todoIndex, 1); cleanupSlot(payload.fromKey); if (toKey === "__POOL__") db.todos.unshift({ id: item.id || ("t_" + Date.now()), title: item.text, hours: Number(item.hours) || 0, subjectId: src.subjectId || db.subjects[0]?.id || "", quad: "schedule", done: !!item.done }); else if (payload.fromKey !== toKey) ensureSlot(toKey).todos.push(item); }
-      else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) { const src = db.slots[payload.fromKey]; if (!src) return; const dst = db.slots[toKey]; if (dst && (dst.subjectId || dst.note || dst.todos?.length)) { db.slots[toKey] = src; db.slots[payload.fromKey] = dst; } else { db.slots[toKey] = src; delete db.slots[payload.fromKey]; } }
+      if (payload.type === "pool_todo") {
+        const idx = db.todos.findIndex(t => t.id === payload.todoId);
+        if (idx === -1 || toKey === "__POOL__") return;
+        const item = db.todos[idx];
+        ensureSlot(toKey).todos.push({
+          id: item.id,
+          text: item.title,
+          hours: Number(item.hours) || 0,
+          subjectId: item.subjectId || "",
+          quad: item.quad || "schedule",
+          done: !!item.done
+        });
+        db.todos.splice(idx, 1);
+      } else if (payload.type === "slot_todo") {
+        const src = db.slots[payload.fromKey];
+        const item = src?.todos?.[payload.todoIndex];
+        if (!item) return;
+        src.todos.splice(payload.todoIndex, 1);
+        cleanupSlot(payload.fromKey);
+        if (toKey === "__POOL__") {
+          db.todos.unshift({
+            id: item.id || ("t_" + Date.now()),
+            title: item.text,
+            hours: Number(item.hours) || 0,
+            subjectId: item.subjectId || src.subjectId || db.subjects[0]?.id || "",
+            quad: item.quad || "schedule",
+            done: !!item.done
+          });
+        } else if (payload.fromKey !== toKey) {
+          ensureSlot(toKey).todos.push(item);
+        }
+      } else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) {
+        const src = db.slots[payload.fromKey]; if (!src) return;
+        const dst = db.slots[toKey];
+        if (dst && (dst.subjectId || dst.note || dst.todos?.length)) { db.slots[toKey] = src; db.slots[payload.fromKey] = dst; }
+        else { db.slots[toKey] = src; delete db.slots[payload.fromKey]; }
+      }
       saveDb(); render();
     };
 
@@ -1633,19 +1689,19 @@
     document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"); const title = inp.value.trim(); if (!title) return; db.todos.unshift({ id: "t_" + Date.now(), title, hours: 0, subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false }); inp.value = ""; saveDb(); render(); };
 
     function renderCalendarTodoStrip() {
-      const slotItems = []; Object.entries(db.slots).forEach(([key, slot]) => { (slot?.todos || []).forEach((t, idx) => slotItems.push({ key, idx, text: t.text, done: !!t.done })); });
-      const openTotal = db.todos.filter(t => !t.done).length + slotItems.filter(t => !t.done).length;
-      document.getElementById("calTodoSummary").textContent = ` · ${openTotal} offen`;
+      const openUnscheduled = db.todos.filter(t => !t.done).length;
+      document.getElementById("calTodoSummary").textContent = ` · ${openUnscheduled} offen`;
       const pool = document.getElementById("calTodoPool");
-      if (!db.todos.length && !slotItems.length) { pool.innerHTML = `<span class="cal-todo-meta">Keine To-dos vorhanden.</span>`; return; }
-      const freeHtml = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)}</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
-      const slotHtml = slotItems.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onSlotTodoDragStart(event,'${t.key}',${t.idx})" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${t.key}',${t.idx},this.checked)" /><span>${esc(t.text)}</span><button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${t.key}',${t.idx})">×</button></div>`).join("");
-      pool.innerHTML = freeHtml + slotHtml;
+      if (!db.todos.length) {
+        pool.innerHTML = `<span class="cal-todo-meta">Keine ungenutzten To-dos vorhanden.</span>`;
+        return;
+      }
+      pool.innerHTML = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)}</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
     }
 
     function getSubj(id) { return db.subjects.find(s => s.id === id) || null; }
     function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => (k.endsWith("_AM") || k.endsWith("_PM")) && s && s.subjectId === subjId).length; }
-    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.values(db.slots).forEach(slot => { if (slot && slot.subjectId === subjId && Array.isArray(slot.todos)) { slot.todos.forEach(t => { total++; if (t.done) done++; }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
+    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.values(db.slots).forEach(slot => { if (slot && Array.isArray(slot.todos)) { slot.todos.forEach(t => { const sid = t.subjectId || slot.subjectId; if (sid === subjId) { total++; if (t.done) done++; } }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
 
     function renderPhase() {
       const sem = getCurrentSem();
@@ -1706,7 +1762,7 @@
     window.openSlotModal = (key, title) => { editingKey = key; draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] }); document.getElementById("slotModalTitle").textContent = title; const sel = document.getElementById("slotSubjSelect"); sel.innerHTML = `<option value="">– None –</option>` + db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = draftSlot.subjectId || ""; document.getElementById("slotNoteInput").value = draftSlot.note || ""; renderDraftTodos(); document.getElementById("slotModal").classList.add("open"); };
     window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
     function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text)}</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
-    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: String(Date.now()), text: val, hours: 0, done: false }); inp.value = ""; renderDraftTodos(); };
+    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: String(Date.now()), text: val, hours: 0, subjectId: draftSlot.subjectId || "", quad: "schedule", done: false }); inp.value = ""; renderDraftTodos(); };
     document.getElementById("slotSaveBtn").onclick = () => { draftSlot.subjectId = document.getElementById("slotSubjSelect").value; draftSlot.note = document.getElementById("slotNoteInput").value.trim(); if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) delete db.slots[editingKey]; else db.slots[editingKey] = draftSlot; saveDb(); closeSlotModal(); render(); };
     document.getElementById("slotClearBtn").onclick = () => { delete db.slots[editingKey]; saveDb(); closeSlotModal(); render(); };
 
@@ -1916,7 +1972,76 @@
     document.getElementById("matSaveBtn").onclick = saveMaterialResource;
     document.getElementById("matRetryBtn").onclick = saveMaterialResource;
 
-    function renderTodos() { const open = db.todos.filter(t => !t.done).length; const totalHours = db.todos.reduce((a, b) => a + (Number(b.hours) || 0), 0); document.getElementById("todoMeta").textContent = `${open} open to-dos · ${totalHours}h Aufwand`; const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))]; document.getElementById("todoFilters").innerHTML = filters.map(f => `<button class="pill ${todoFilter === f.id ? "active" : ""}" onclick="todoFilter='${f.id}';renderTodos()">${esc(f.label)}</button>`).join(""); const quads = [["do_first", "Do first", "URGENT · IMPORTANT"], ["schedule", "Schedule", "NOT URGENT · IMPORTANT"], ["do_quickly", "Do quickly", "URGENT · NOT IMPORTANT"], ["later", "Later", "NOT URGENT · NOT IMPORTANT"]]; const filtered = db.todos.filter(t => todoFilter === "ALL" || t.subjectId === todoFilter); document.getElementById("eisenhowerGrid").innerHTML = quads.map(([q, title, tag]) => { const items = filtered.filter(t => t.quad === q); return `<div class="quad"><div class="quad-head"><span>${title}</span><span style="color:var(--muted);font-size:10px;">${tag}</span></div>${items.length ? items.map(t => `<div class="todo-row"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renamePoolTodo('${t.id}',this.value)" /><input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" /><span style="color:var(--muted);font-size:11px;">h</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("") : `<div style="color:var(--muted);font-size:12px;">No to-dos.</div>`}</div>`; }).join(""); }
+    function getAllTodosCombined() {
+      const list = db.todos.map(t => ({
+        kind: "pool",
+        id: t.id,
+        title: t.title,
+        hours: Number(t.hours) || 0,
+        subjectId: t.subjectId || "",
+        quad: t.quad || "schedule",
+        done: !!t.done,
+        slotKey: ""
+      }));
+      Object.entries(db.slots).forEach(([key, slot]) => {
+        (slot?.todos || []).forEach((t, idx) => {
+          list.push({
+            kind: "slot",
+            slotKey: key,
+            slotIdx: idx,
+            id: t.id || `${key}_${idx}`,
+            title: t.text,
+            hours: Number(t.hours) || 0,
+            subjectId: t.subjectId || slot.subjectId || "",
+            quad: t.quad || "schedule",
+            done: !!t.done
+          });
+        });
+      });
+      return list;
+    }
+
+    function renderTodos() {
+      const allTodos = getAllTodosCombined();
+      const open = allTodos.filter(t => !t.done).length;
+      const totalHours = allTodos.reduce((a, b) => a + (Number(b.hours) || 0), 0);
+      document.getElementById("todoMeta").textContent = `${open} open to-dos · ${totalHours}h Aufwand`;
+
+      const filters = [{ id: "ALL", label: "All subjects" }, ...db.subjects.map(s => ({ id: s.id, label: s.name }))];
+      document.getElementById("todoFilters").innerHTML = filters.map(f => `<button class="pill ${todoFilter === f.id ? "active" : ""}" onclick="todoFilter='${f.id}';renderTodos()">${esc(f.label)}</button>`).join("");
+
+      const quads = [
+        ["do_first", "Do first", "URGENT · IMPORTANT"],
+        ["schedule", "Schedule", "NOT URGENT · IMPORTANT"],
+        ["do_quickly", "Do quickly", "URGENT · NOT IMPORTANT"],
+        ["later", "Later", "NOT URGENT · NOT IMPORTANT"]
+      ];
+      const filtered = allTodos.filter(t => todoFilter === "ALL" || t.subjectId === todoFilter);
+
+      document.getElementById("eisenhowerGrid").innerHTML = quads.map(([q, title, tag]) => {
+        const items = filtered.filter(t => t.quad === q);
+        return `<div class="quad"><div class="quad-head"><span>${title}</span><span style="color:var(--muted);font-size:10px;">${tag}</span></div>${items.length ? items.map(t => {
+          if (t.kind === "slot") {
+            const whenLabel = formatSlotKey(t.slotKey);
+            return `<div class="todo-row">
+              <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${t.slotKey}',${t.slotIdx},this.checked)" />
+              <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renameSlotTodo('${t.slotKey}',${t.slotIdx},this.value)" />
+              <span class="todo-when-badge" title="Scheduled in calendar">${esc(whenLabel)}</span>
+              <input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setSlotTodoHours('${t.slotKey}',${t.slotIdx},this.value)" title="Stunden" />
+              <span style="color:var(--muted);font-size:11px;">h</span>
+              <button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${t.slotKey}',${t.slotIdx})">×</button>
+            </div>`;
+          }
+          return `<div class="todo-row">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" />
+            <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renamePoolTodo('${t.id}',this.value)" />
+            <input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" />
+            <span style="color:var(--muted);font-size:11px;">h</span>
+            <button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button>
+          </div>`;
+        }).join("") : `<div style="color:var(--muted);font-size:12px;">No to-dos.</div>`}</div>`;
+      }).join("");
+    }
     window.toggleTodo = (id, done) => { const t = db.todos.find(x => x.id === id); if (t) { t.done = done; saveDb(); render(); } };
     document.getElementById("openTodoModalBtn").onclick = () => { const sel = document.getElementById("newTodoSubj"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoHours").value = "1"; document.getElementById("todoModal").classList.add("open"); };
     document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todos.push({ id: "t_" + Date.now(), title, hours: Math.max(0, Number(document.getElementById("newTodoHours").value) || 0), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); saveDb(); closeModalById("todoModal"); render(); };
