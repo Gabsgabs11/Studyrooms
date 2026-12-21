@@ -13,17 +13,21 @@
       --bg-sidebar: #181817;
       --bg-surface: #1d1d1b;
       --bg-elev: #242421;
-      --bg-hover: #2b2b28;
-      --border: #2e2e2b;
-      --border-subtle: #252522;
+      --bg-hover: #2f2f2b;
+      --border: #4a4a44;
+      --border-subtle: #383833;
       --text: #ecece8;
-      --muted: #9a9a92;
+      --muted: #a6a69d;
       --accent: #b85d79;
       --primary-bg: #ecece8;
       --primary-text: #141413;
       --exam-bg: #e6e6e1;
       --exam-border: #d4d4ce;
       --exam-text: #141413;
+      --buffer-bg: rgba(217, 155, 62, 0.16);
+      --buffer-border: #d99b3e;
+      --free-bg: rgba(94, 179, 134, 0.16);
+      --free-border: #5eb386;
       --slot-todo-bg: rgba(0, 0, 0, 0.24);
       --overlay-bg: rgba(0, 0, 0, 0.65);
       --radius: 10px;
@@ -47,6 +51,10 @@
       --exam-bg: #1f1f1c;
       --exam-border: #1f1f1c;
       --exam-text: #ffffff;
+      --buffer-bg: rgba(217, 155, 62, 0.14);
+      --buffer-border: #c58628;
+      --free-bg: rgba(74, 163, 116, 0.14);
+      --free-border: #4aa374;
       --slot-todo-bg: rgba(23, 23, 21, 0.08);
       --overlay-bg: rgba(20, 20, 19, 0.45);
     }
@@ -335,8 +343,8 @@
     .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
     .cal-todo-meta { font-size: 11px; color: var(--muted); }
 
-    .phase-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
-    .timeline-stage { position: relative; padding: 22px 2px 6px; }
+    /* Compact combined phase bar */
+    .timeline-stage { position: relative; padding: 20px 2px 6px; }
     .halfday-ribbon {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
       gap: 1px; background: var(--border-subtle); border: 1px solid var(--border);
@@ -363,10 +371,27 @@
       color: var(--text); background: var(--bg-surface);
       border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
     }
-    .phase-stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px; margin-top: 14px; font-size: 12px;
+    .phase-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
     }
+    .phase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .phase-chip-pct { color: var(--muted); }
 
     .week-overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .week-ov-card {
@@ -399,6 +424,16 @@
     }
     .half-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
     .half-slot.filled { border-style: solid; }
+    .half-slot.buffer {
+      border-style: dashed;
+      border-color: var(--buffer-border);
+      background: var(--buffer-bg);
+    }
+    .half-slot.free {
+      border-style: dashed;
+      border-color: var(--free-border);
+      background: var(--free-bg);
+    }
     .slot-empty { margin: auto; color: var(--muted); font-size: 13px; line-height: 1; }
     .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 3px; min-width: 0; }
     .slot-subj {
@@ -443,7 +478,7 @@
     .quarter-lines {
       position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: repeat(4, 1fr);
     }
-    .quarter-lines > i { border-bottom: 1px dashed rgba(154, 154, 146, 0.14); display: block; }
+    .quarter-lines > i { border-bottom: 1px dashed rgba(166, 166, 157, 0.24); display: block; }
     .hour-blob {
       position: absolute;
       border-radius: 6px;
@@ -631,7 +666,6 @@
       border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90vh; overflow-y: auto;
     }
     .modal.wide { max-width: 880px; height: min(86dvh, 760px); display: flex; flex-direction: column; }
-    .modal.xl { max-width: 1040px; width: 100%; }
     .preview-frame { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-surface); }
     .preview-img-full { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 8px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -640,23 +674,6 @@
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: 0 0 auto; }
-
-    .excel-drop {
-      border: 1px dashed var(--border); border-radius: 8px; padding: 14px;
-      background: var(--bg-surface); text-align: center; cursor: pointer; margin-bottom: 12px;
-    }
-    .excel-table-wrap {
-      max-height: 360px; overflow: auto; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--bg-surface);
-    }
-    .excel-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-    .excel-table th, .excel-table td {
-      border-bottom: 1px solid var(--border-subtle); padding: 6px; text-align: left; vertical-align: middle;
-    }
-    .excel-table th { position: sticky; top: 0; background: var(--bg-elev); z-index: 2; }
-    .excel-table input, .excel-table select {
-      width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 5px; padding: 3px 5px; font-size: 11px;
-    }
 
     @media (max-width: 820px) {
       .app { grid-template-columns: 1fr; }
@@ -715,7 +732,6 @@
       </nav>
 
       <div class="sidebar-footer">
-        <button type="button" id="openExcelImportBtn" data-i18n="excelImportBtn">Excel-Import (Roh)</button>
         <button type="button" class="sync-btn" id="sidebarSyncBtn">
           <span class="sync-dot" id="sidebarSyncDot"></span>
           <span id="sidebarSyncLabel">Sync</span>
@@ -861,61 +877,6 @@
         </div>
       </section>
     </main>
-  </div>
-
-  <!-- Raw Excel Import Modal -->
-  <div class="backdrop" id="excelImportModal">
-    <div class="modal xl">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-        <div>
-          <h3 style="margin:0;" id="excelModalTitle">Excel-Studienplan roh importieren</h3>
-          <div class="cal-todo-meta" id="excelImportSummary">Keine Datei gewählt (.xlsx, .xls, .csv)</div>
-        </div>
-        <button type="button" onclick="closeModalById('excelImportModal')">×</button>
-      </div>
-
-      <div class="excel-drop" id="excelDropZone">
-        <strong id="excelDropTitle">Datei hier ablegen oder klicken</strong>
-        <div class="cal-todo-meta" id="excelDropHint">Erkennt Kopfzeilen-Tabellen & Wochenraster automatisch – ohne Excel zu ändern.</div>
-        <input id="excelFileInput" type="file" accept=".xlsx,.xls,.csv" hidden />
-      </div>
-
-      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="excelMergeCheckbox" checked />
-          <span id="excelMergeLabel">Mit bestehendem Stand zusammenführen (keine Daten löschen)</span>
-        </label>
-        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="excelSelectAllCheckbox" checked />
-          <span id="excelSelectAllLabel">Alle Zeilen übernehmen</span>
-        </label>
-      </div>
-
-      <div class="excel-table-wrap">
-        <table class="excel-table">
-          <thead>
-            <tr>
-              <th style="width:36px;">OK</th>
-              <th style="width:92px;" id="excelThSheet">Blatt</th>
-              <th id="excelThTitle">Titel / Inhalt</th>
-              <th style="width:150px;" id="excelThSubject">Fach</th>
-              <th style="width:124px;" id="excelThDate">Datum</th>
-              <th style="width:84px;" id="excelThTime">Zeit</th>
-              <th style="width:70px;" id="excelThHours">Std.</th>
-              <th style="width:110px;" id="excelThTarget">Ziel</th>
-            </tr>
-          </thead>
-          <tbody id="excelPreviewBody">
-            <tr><td colspan="8" style="color:var(--muted);padding:14px;" id="excelEmptyMsg">Bitte eine Excel-Datei auswählen, um die erkannten Einträge zu prüfen.</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
-        <button type="button" onclick="closeModalById('excelImportModal')" data-i18n="cancel">Abbrechen</button>
-        <button type="button" class="primary" id="excelApplyBtn" disabled data-i18n="apply">Übernehmen</button>
-      </div>
-    </div>
   </div>
 
   <!-- Schedule & Subject Edit Modal -->
@@ -1141,7 +1102,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script>
     const KEY_PREFIX = "studyroom_clone_v15_";
     const LEGACY_KEY = "studyroom_clone_v14";
@@ -1152,6 +1112,8 @@
     const SUPABASE_URL = "https://dhgrgqzqsqhthncfjvmg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_NztCHkqLNLnqrAVFpvcQwA_qjPC5j5E";
     const HOUR_ROW_PX = 48;
+    const SPECIAL_SLOT_BUFFER = "__BUFFER__";
+    const SPECIAL_SLOT_FREE = "__FREE__";
 
     const I18N = {
       de: {
@@ -1175,27 +1137,16 @@
         createAccount: "Konto erstellen", accountNotFound: "Konto nicht gefunden", accountCreated: "Konto erstellt.",
         notSignedIn: "Nicht angemeldet", localOnly: "Lokal gespeichert", syncLabel: "Sync",
         syncing: "Synchronisiere...", pending: "Ausstehend", synced: "Synchronisiert",
-        excelImportBtn: "Excel-Import (Roh)", excelModalTitle: "Excel-Studienplan roh importieren",
-        excelDropTitle: "Datei hier ablegen oder klicken",
-        excelDropHint: "Erkennt Kopfzeilen-Tabellen & Wochenraster automatisch – ohne Excel zu ändern.",
-        excelMergeLabel: "Mit bestehendem Stand zusammenführen (keine Daten löschen)",
-        excelSelectAllLabel: "Alle Zeilen übernehmen",
-        excelNoFile: "Keine Datei gewählt (.xlsx, .xls, .csv)",
-        excelEmptyMsg: "Bitte eine Excel-Datei auswählen, um die erkannten Einträge zu prüfen.",
-        excelNoneDetected: "Keine Einträge erkannt.",
-        excelDetectedSummary: "{total} Zeilen erkannt · {selected} ausgewählt",
-        excelThSheet: "Blatt", excelThTitle: "Titel / Inhalt", excelThSubject: "Fach",
-        excelThDate: "Datum", excelThTime: "Zeit", excelThHours: "Std.", excelThTarget: "Ziel",
-        targetPool: "Pool", targetSlot: "Kalender-Slot", targetExam: "Prüfung",
         semName: "Name", semStart: "Start", semEnd: "Ende",
         semCombineLabel: "Mit Semester kombinieren (Inhalte übernehmen & Zeitraum erweitern)",
         semCombineNone: "– Kein Semester kombinieren –",
         examTitle: "Prüfung", examDefaultTitle: "PRÜFUNG", examTime: "Uhrzeit (24h)",
         slotNote: "Notiz", subjTitle: "Fach", subjName: "Name", subjWeight: "Gewichtung (%)", subjColor: "Farbe",
         todoModalTitle: "Neues To-Do", todoHours: "Stunden (15m)", todoColor: "Farbe",
-        matModalTitle: "Neue Ressource", matRelevance: "Relevanz", defaultImportSubject: "Import",
+        matModalTitle: "Neue Ressource", matRelevance: "Relevanz",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
-        quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später"
+        quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später",
+        bufferDay: "Puffer", freeDay: "Frei", halfDaysAvailable: "Halbtage"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", focus: "Focus",
@@ -1218,27 +1169,16 @@
         createAccount: "Create account", accountNotFound: "Account not found", accountCreated: "Account created.",
         notSignedIn: "Not signed in", localOnly: "Local only", syncLabel: "Sync",
         syncing: "Syncing...", pending: "Pending", synced: "Synced",
-        excelImportBtn: "Excel Import (Raw)", excelModalTitle: "Import Excel study plan (raw)",
-        excelDropTitle: "Drop file here or click to browse",
-        excelDropHint: "Auto-detects header tables & weekly grids – without modifying Excel.",
-        excelMergeLabel: "Merge with existing data (no data loss)",
-        excelSelectAllLabel: "Select all rows",
-        excelNoFile: "No file selected (.xlsx, .xls, .csv)",
-        excelEmptyMsg: "Select an Excel file to review detected entries.",
-        excelNoneDetected: "No entries detected.",
-        excelDetectedSummary: "{total} rows detected · {selected} selected",
-        excelThSheet: "Sheet", excelThTitle: "Title / Content", excelThSubject: "Subject",
-        excelThDate: "Date", excelThTime: "Time", excelThHours: "Hrs.", excelThTarget: "Target",
-        targetPool: "Pool", targetSlot: "Calendar slot", targetExam: "Exam",
         semName: "Name", semStart: "Start", semEnd: "End",
         semCombineLabel: "Combine with semester (merge items & extend range)",
         semCombineNone: "– Do not combine –",
         examTitle: "Exam", examDefaultTitle: "EXAM", examTime: "Time (24h)",
         slotNote: "Note", subjTitle: "Subject", subjName: "Name", subjWeight: "Weight (%)", subjColor: "Color",
         todoModalTitle: "New to-do", todoHours: "Hours (15m)", todoColor: "Color",
-        matModalTitle: "New resource", matRelevance: "Relevance", defaultImportSubject: "Import",
+        matModalTitle: "New resource", matRelevance: "Relevance",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
-        quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later"
+        quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later",
+        bufferDay: "Buffer", freeDay: "Free", halfDaysAvailable: "Half-days"
       }
     };
 
@@ -1292,7 +1232,6 @@
     let editingSubjId = null;
     let schedEditTarget = null;
     let faviconResetTimer = null;
-    let excelDraftRows = [];
     let timerRunning = false;
     const signedUrlCache = new Map();
     let syncTimer = null, pendingCloudSync = false, isSyncing = false, isApplyingRemote = false, isSigningOut = false, syncMessage = "";
@@ -1300,6 +1239,16 @@
     const t = (k) => I18N[currentLang]?.[k] || I18N.en[k] || k;
     function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
     window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
+
+    function getSlotTypeMeta(subjectId) {
+      if (subjectId === SPECIAL_SLOT_BUFFER) {
+        return { kind: "buffer", label: t("bufferDay"), color: "#d99b3e" };
+      }
+      if (subjectId === SPECIAL_SLOT_FREE) {
+        return { kind: "free", label: t("freeDay"), color: "#5eb386" };
+      }
+      return null;
+    }
 
     function applyWeekOverviewCollapsed() {
       const card = document.getElementById("weekOverviewCard");
@@ -1420,20 +1369,6 @@
       document.getElementById("todoModalTitle").textContent = t("todoModalTitle");
       document.getElementById("todoHoursLabel").textContent = t("todoHours");
       document.getElementById("todoColorLabel").textContent = t("todoColor");
-
-      document.getElementById("excelModalTitle").textContent = t("excelModalTitle");
-      document.getElementById("excelDropTitle").textContent = t("excelDropTitle");
-      document.getElementById("excelDropHint").textContent = t("excelDropHint");
-      document.getElementById("excelMergeLabel").textContent = t("excelMergeLabel");
-      document.getElementById("excelSelectAllLabel").textContent = t("excelSelectAllLabel");
-      document.getElementById("excelThSheet").textContent = t("excelThSheet");
-      document.getElementById("excelThTitle").textContent = t("excelThTitle");
-      document.getElementById("excelThSubject").textContent = t("excelThSubject");
-      document.getElementById("excelThDate").textContent = t("excelThDate");
-      document.getElementById("excelThTime").textContent = t("excelThTime");
-      document.getElementById("excelThHours").textContent = t("excelThHours");
-      document.getElementById("excelThTarget").textContent = t("excelThTarget");
-      document.getElementById("excelEmptyMsg").textContent = t("excelEmptyMsg");
 
       applyWeekOverviewCollapsed();
       render();
@@ -1620,252 +1555,6 @@
       if (!isApplyingRemote && !skipCloud && currentUser) { pendingCloudSync = true; pushProfileToCloud(false); }
     }
 
-    /* Raw Excel Import Engine */
-    const EXCEL_HEADER_ALIASES = {
-      subject: ["fach", "modul", "kurs", "subject", "course", "vorlesung"],
-      date: ["datum", "date", "tag", "day", "termin"],
-      time: ["zeit", "uhrzeit", "time", "start", "von"],
-      hours: ["stunden", "dauer", "hours", "h", "aufwand", "ects"],
-      title: ["titel", "title", "aufgabe", "todo", "thema", "topic", "inhalt", "beschreibung", "notiz"],
-      type: ["typ", "type", "art", "kategorie", "prüfung", "exam"]
-    };
-
-    function formatExcelSummary(total, selected) {
-      return t("excelDetectedSummary").replace("{total}", String(total)).replace("{selected}", String(selected));
-    }
-
-    function parseExcelDate(val) {
-      if (!val && val !== 0) return "";
-      if (val instanceof Date && !Number.isNaN(val)) return toIso(val);
-      if (typeof val === "number" && val > 25000 && val < 80000) {
-        const dt = new Date((val - 25569) * 86400 * 1000);
-        if (!Number.isNaN(dt)) return toIso(dt);
-      }
-      const s = String(val).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const mDe = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})$/);
-      if (mDe) {
-        const y = mDe[3].length === 2 ? `20${mDe[3]}` : mDe[3];
-        return `${y}-${mDe[2].padStart(2, "0")}-${mDe[1].padStart(2, "0")}`;
-      }
-      return "";
-    }
-
-    function parseExcelTime(val) {
-      if (!val) return "09:00";
-      if (val instanceof Date && !Number.isNaN(val)) {
-        return `${String(val.getHours()).padStart(2, "0")}:${String(val.getMinutes()).padStart(2, "0")}`;
-      }
-      const m = String(val).trim().match(/(\d{1,2})[:.](\d{2})/);
-      if (m) return `${String(Math.min(22, Math.max(6, Number(m[1])))).padStart(2, "0")}:${m[2]}`;
-      return "09:00";
-    }
-
-    function parseExcelHours(val) {
-      if (typeof val === "number" && val > 0 && val <= 24) return roundQuarter(val);
-      const m = String(val || "").replace(",", ".").match(/(\d+(?:\.\d+)?)/);
-      return m ? roundQuarter(Number(m[1])) : 1;
-    }
-
-    function detectSheetMapping(rows) {
-      const nonEmpty = rows.filter(r => Array.isArray(r) && r.some(c => String(c ?? "").trim() !== ""));
-      if (!nonEmpty.length) return { colMap: {}, dataRows: [] };
-      let bestIdx = 0, bestScore = -1, bestMap = {};
-      nonEmpty.slice(0, 12).forEach((row, idx) => {
-        const map = {};
-        let score = 0;
-        row.forEach((cell, cIdx) => {
-          const v = String(cell ?? "").trim().toLowerCase();
-          if (!v) return;
-          for (const [field, aliases] of Object.entries(EXCEL_HEADER_ALIASES)) {
-            if (map[field] === undefined && aliases.some(a => v === a || v.includes(a))) {
-              map[field] = cIdx;
-              score++;
-              break;
-            }
-          }
-        });
-        if (score > bestScore) { bestScore = score; bestIdx = idx; bestMap = map; }
-      });
-      return { colMap: bestMap, dataRows: bestScore > 0 ? nonEmpty.slice(bestIdx + 1) : nonEmpty };
-    }
-
-    function extractRowsFromWorkbook(wb) {
-      const draft = [];
-      const fallbackStart = getCurrentSem()?.startDate || toIso(new Date());
-
-      (wb.SheetNames || []).forEach(sheetName => {
-        const sheet = wb.Sheets[sheetName];
-        if (!sheet) return;
-        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: true, cellDates: true });
-        const { colMap, dataRows } = detectSheetMapping(rows);
-
-        dataRows.forEach((row, rIdx) => {
-          const getCol = (f) => (colMap[f] !== undefined ? row[colMap[f]] : "");
-          let title = String(getCol("title") ?? "").trim();
-          let subjectName = String(getCol("subject") ?? "").trim();
-          let date = parseExcelDate(getCol("date"));
-          let time = parseExcelTime(getCol("time"));
-          let hours = parseExcelHours(getCol("hours"));
-          const rawType = String(getCol("type") ?? "").toLowerCase();
-
-          if (!title) {
-            const cells = row.map(c => String(c ?? "").trim()).filter(Boolean);
-            if (!cells.length) return;
-            if (!date) {
-              for (const c of cells) {
-                const parsed = parseExcelDate(c);
-                if (parsed) { date = parsed; break; }
-              }
-            }
-            if (!subjectName && cells.length >= 2 && cells[0].length <= 32) subjectName = cells[0];
-            title = cells.filter(c => c !== subjectName && parseExcelDate(c) !== date).join(" · ") || cells[0];
-          }
-
-          if (!title || title.length > 220) return;
-          const isExam = rawType.includes("prüf") || rawType.includes("exam") || rawType.includes("klausur") || /klausur|prüfung|exam/i.test(title);
-          const target = isExam ? "exam" : (date ? "slot" : "pool");
-
-          draft.push({
-            id: `xl_${sheetName}_${rIdx}_${Math.random().toString(36).slice(2, 6)}`,
-            checked: true,
-            sheet: sheetName,
-            title,
-            subjectName: subjectName || sheetName,
-            date: date || (target === "slot" ? fallbackStart : ""),
-            time,
-            hours,
-            target
-          });
-        });
-      });
-
-      return draft;
-    }
-
-    function renderExcelPreview() {
-      const tbody = document.getElementById("excelPreviewBody");
-      const applyBtn = document.getElementById("excelApplyBtn");
-      if (!excelDraftRows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="color:var(--muted);padding:14px;">${esc(t("excelNoneDetected"))}</td></tr>`;
-        applyBtn.disabled = true;
-        return;
-      }
-      applyBtn.disabled = false;
-      const checkedCount = excelDraftRows.filter(r => r.checked).length;
-      document.getElementById("excelImportSummary").textContent = formatExcelSummary(excelDraftRows.length, checkedCount);
-
-      tbody.innerHTML = excelDraftRows.map((r, i) => `
-        <tr>
-          <td><input type="checkbox" ${r.checked ? "checked" : ""} onchange="excelDraftRows[${i}].checked=this.checked;updateExcelCount()" /></td>
-          <td style="color:var(--muted);">${esc(r.sheet)}</td>
-          <td><input value="${esc(r.title)}" onchange="excelDraftRows[${i}].title=this.value" /></td>
-          <td><input value="${esc(r.subjectName)}" onchange="excelDraftRows[${i}].subjectName=this.value" /></td>
-          <td><input type="date" value="${esc(r.date)}" onchange="excelDraftRows[${i}].date=this.value" /></td>
-          <td><input type="time" value="${esc(r.time)}" onchange="excelDraftRows[${i}].time=this.value" /></td>
-          <td><input type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(r.hours)}" onchange="excelDraftRows[${i}].hours=roundQuarter(this.value)" /></td>
-          <td>
-            <select onchange="excelDraftRows[${i}].target=this.value">
-              <option value="pool" ${r.target === "pool" ? "selected" : ""}>${esc(t("targetPool"))}</option>
-              <option value="slot" ${r.target === "slot" ? "selected" : ""}>${esc(t("targetSlot"))}</option>
-              <option value="exam" ${r.target === "exam" ? "selected" : ""}>${esc(t("targetExam"))}</option>
-            </select>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    window.updateExcelCount = () => {
-      const checkedCount = excelDraftRows.filter(r => r.checked).length;
-      document.getElementById("excelImportSummary").textContent = formatExcelSummary(excelDraftRows.length, checkedCount);
-    };
-
-    async function handleExcelFile(file) {
-      if (!file || !window.XLSX) return;
-      const buf = await file.arrayBuffer();
-      const wb = XLSX.read(buf, { type: "array", cellDates: true });
-      excelDraftRows = extractRowsFromWorkbook(wb);
-      renderExcelPreview();
-    }
-
-    document.getElementById("openExcelImportBtn").onclick = () => {
-      excelDraftRows = [];
-      document.getElementById("excelImportSummary").textContent = t("excelNoFile");
-      renderExcelPreview();
-      document.getElementById("excelImportModal").classList.add("open");
-    };
-    const excelDropZone = document.getElementById("excelDropZone");
-    const excelFileInput = document.getElementById("excelFileInput");
-    excelDropZone.onclick = () => excelFileInput.click();
-    excelDropZone.ondragover = (e) => { e.preventDefault(); excelDropZone.classList.add("drag-over"); };
-    excelDropZone.ondragleave = () => excelDropZone.classList.remove("drag-over");
-    excelDropZone.ondrop = (e) => { e.preventDefault(); excelDropZone.classList.remove("drag-over"); if (e.dataTransfer.files?.[0]) handleExcelFile(e.dataTransfer.files[0]); };
-    excelFileInput.onchange = (e) => { if (e.target.files?.[0]) handleExcelFile(e.target.files[0]); };
-    document.getElementById("excelSelectAllCheckbox").onchange = (e) => {
-      excelDraftRows.forEach(r => { r.checked = e.target.checked; });
-      renderExcelPreview();
-    };
-
-    document.getElementById("excelApplyBtn").onclick = () => {
-      const merge = document.getElementById("excelMergeCheckbox").checked;
-      if (!merge) { db.subjects = []; db.exams = []; db.todos = []; db.slots = {}; }
-
-      const subjByName = new Map(db.subjects.map(s => [s.name.toLowerCase(), s]));
-      const palette = ["#b85d79", "#5d8bb8", "#6da37a", "#c48b45", "#8b6db8", "#4ca3a3"];
-      let colorIdx = db.subjects.length;
-
-      const selectedRows = excelDraftRows.filter(r => r.checked && (r.title || "").trim());
-      selectedRows.forEach(r => {
-        const sName = (r.subjectName || t("defaultImportSubject")).trim();
-        let subj = subjByName.get(sName.toLowerCase());
-        if (!subj) {
-          subj = { id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), name: sName, ects: 3, weight: 50, color: palette[colorIdx++ % palette.length] };
-          db.subjects.push(subj);
-          subjByName.set(sName.toLowerCase(), subj);
-        }
-
-        if (r.target === "exam") {
-          const date = r.date || getCurrentSem()?.endDate || toIso(new Date());
-          const exists = db.exams.some(e => e.title === r.title && e.date === date && e.subjectId === subj.id);
-          if (!exists) db.exams.push({ id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), title: r.title, subjectId: subj.id, date, time: r.time || "09:00" });
-          return;
-        }
-
-        const todoObj = {
-          id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
-          title: r.title,
-          text: r.title,
-          subjectId: subj.id,
-          quad: "schedule",
-          hours: roundQuarter(r.hours || 1),
-          done: false
-        };
-
-        if (r.target === "slot" && r.date) {
-          const [hh, mm] = (r.time || "09:00").split(":").map(Number);
-          const mins = (Number.isFinite(hh) ? hh : 9) * 60 + (Number.isFinite(mm) ? mm : 0);
-          placeTodoInCalendar(minutesToKey(r.date, mins), todoObj);
-          const halfKey = `${r.date}_${mins >= 12 * 60 ? "H2" : "H1"}`;
-          const hSlot = ensureSlot(halfKey);
-          if (!hSlot.subjectId) hSlot.subjectId = subj.id;
-        } else {
-          db.todos.push(todoObj);
-        }
-      });
-
-      const dates = selectedRows.map(r => r.date).filter(Boolean).sort();
-      const sem = getCurrentSem();
-      if (sem && dates.length) {
-        if (dates[0] < sem.startDate) sem.startDate = dates[0];
-        if (dates[dates.length - 1] > (sem.endDate || sem.startDate)) sem.endDate = dates[dates.length - 1];
-      }
-
-      rebalanceWeights(null, 0);
-      saveDb();
-      closeModalById("excelImportModal");
-      render();
-    };
-
     /* Confirm & Preview modals */
     function openConfirmModal({ title = t("confirmTitle"), message = "", confirmLabel = t("delete") }) {
       return new Promise((resolve) => { confirmResolver = resolve; document.getElementById("confirmTitle").textContent = title; document.getElementById("confirmMessage").textContent = message; document.getElementById("confirmOkBtn").textContent = confirmLabel; document.getElementById("confirmModal").classList.add("open"); });
@@ -2012,8 +1701,8 @@
       return Array.from({ length: count }, (_, w) => { const wStart = new Date(start); wStart.setDate(start.getDate() + w * 7); const wEnd = new Date(wStart); wEnd.setDate(wStart.getDate() + 6); return { index: w, wStart, wEnd }; });
     }
     function getTotalSemesterHalfDays() { return getSemesterWeeks().length * 7 * 2; }
-    function computeWeightedHalfDaysMap() {
-      const total = getTotalSemesterHalfDays(), n = db.subjects.length, map = {}; if (!n) return map;
+    function computeWeightedHalfDaysMap(availableOverride = null) {
+      const total = availableOverride !== null ? Math.max(0, availableOverride) : getTotalSemesterHalfDays(), n = db.subjects.length, map = {}; if (!n) return map;
       const sumW = db.subjects.reduce((a, b) => a + clampWeight(b.weight), 0);
       const raw = db.subjects.map(s => { const exact = total * (sumW > 0 ? clampWeight(s.weight) / sumW : 1 / n); return { id: s.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) }; });
       let diff = total - raw.reduce((a, x) => a + x.floor, 0); raw.sort((a, b) => b.rem - a.rem);
@@ -2024,6 +1713,7 @@
     function cleanupSlot(key) { const s = db.slots[key]; if (s && !s.subjectId && !s.note && (!s.todos || !s.todos.length)) delete db.slots[key]; }
     function getSubj(id) { return db.subjects.find(s => s.id === id) || null; }
     function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s?.subjectId === subjId).length; }
+    function countSpecialHalfDays(specialId) { return Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s?.subjectId === specialId).length; }
     function getTodoStatsForSubject(subjId) {
       let total = 0, done = 0; const seen = new Set();
       db.todos.forEach(t => { if (t.subjectId === subjId && !seen.has(t.id)) { seen.add(t.id); total++; if (t.done) done++; } });
@@ -2166,17 +1856,38 @@
       const sem = getCurrentSem(); if (!sem) { document.getElementById("calRangeSub").textContent = ""; document.getElementById("phaseCard").innerHTML = ""; return; }
       const { group } = getCombinedDateBounds(sem);
       const groupLabel = group.length > 1 ? group.map(s => s.name).join(" + ") : sem.name;
-      const totalHalfDays = getTotalSemesterHalfDays(), { start, end } = getPhaseTimelineRange(sem);
+      const totalHalfDays = getTotalSemesterHalfDays();
+      const bufferCount = countSpecialHalfDays(SPECIAL_SLOT_BUFFER);
+      const freeCount = countSpecialHalfDays(SPECIAL_SLOT_FREE);
+      const availableHalfDays = Math.max(0, totalHalfDays - bufferCount - freeCount);
+      const { start, end } = getPhaseTimelineRange(sem);
       const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
       const today = new Date(); today.setHours(0, 0, 0, 0); const showToday = today >= start && today <= end, todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
       document.getElementById("calRangeSub").textContent = groupLabel;
-      const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && (s.subjectId || s.note || s.todos?.length)).length;
+      const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId !== SPECIAL_SLOT_BUFFER && s.subjectId !== SPECIAL_SLOT_FREE && (s.subjectId || s.note || s.todos?.length)).length;
       const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => { const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)}</span></div>`; }).join("");
       let ribbonHtml = "";
-      for (let i = 0; i < totalDays; i++) { const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt); const h1 = getSubj(getHalfSlot(iso, "H1")?.subjectId), h2 = getSubj(getHalfSlot(iso, "H2")?.subjectId); ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${h1 ? `background:${h1.color};` : ""}"></div><div class="ribbon-half" style="${h2 ? `background:${h2.color};` : ""}"></div></div>`; }
-      const weightMap = computeWeightedHalfDaysMap();
-      const subjStatsHtml = getOrderedSubjects().map(s => `<div><div style="display:flex;justify-content:space-between;"><span><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)} (${clampWeight(s.weight)}%)</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong></div></div>`).join("");
-      document.getElementById("phaseCard").innerHTML = `<div class="phase-top"><div><strong>${planned}/${totalHalfDays}</strong></div></div><div class="timeline-stage"><div style="position:relative;">${showToday ? `<div class="timeline-today-line" data-today-label="${t("today")}" style="left:${todayPct}%;"></div>` : ""}${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-stats">${subjStatsHtml}</div>`;
+      for (let i = 0; i < totalDays; i++) {
+        const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt);
+        const s1 = getHalfSlot(iso, "H1"), s2 = getHalfSlot(iso, "H2");
+        const c1 = getSlotTypeMeta(s1?.subjectId)?.color || getSubj(s1?.subjectId)?.color || "";
+        const c2 = getSlotTypeMeta(s2?.subjectId)?.color || getSubj(s2?.subjectId)?.color || "";
+        ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${c1 ? `background:${c1};` : ""}"></div><div class="ribbon-half" style="${c2 ? `background:${c2};` : ""}"></div></div>`;
+      }
+      const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
+      const chips = [
+        `<div class="phase-chip"><span>${esc(t("halfDaysAvailable"))}</span><strong>${planned}/${availableHalfDays}</strong></div>`
+      ];
+      if (bufferCount > 0) {
+        chips.push(`<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div>`);
+      }
+      if (freeCount > 0) {
+        chips.push(`<div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`);
+      }
+      getOrderedSubjects().forEach(s => {
+        chips.push(`<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><span class="phase-chip-pct">${clampWeight(s.weight)}%</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong></div>`);
+      });
+      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${showToday ? `<div class="timeline-today-line" data-today-label="${t("today")}" style="left:${todayPct}%;"></div>` : ""}${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip">${chips.join("")}</div>`;
     }
 
     function renderWeekOverview() {
@@ -2206,10 +1917,16 @@
             html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`;
             db.exams.filter(ex => ex.date === iso).forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; });
             [["H1", "06:00–12:00"], ["H2", "12:00–23:00"]].forEach(([half, label]) => {
-              const key = `${iso}_${half}`, slot = getHalfSlot(iso, half), subj = slot ? getSubj(slot.subjectId) : null, filled = !!(subj || slot?.note || slot?.todos?.length), style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
-              html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${label}')">`;
+              const key = `${iso}_${half}`, slot = getHalfSlot(iso, half);
+              const special = getSlotTypeMeta(slot?.subjectId);
+              const subj = slot && !special ? getSubj(slot.subjectId) : null;
+              const filled = !!(special || subj || slot?.note || slot?.todos?.length);
+              const extraClass = special ? `filled ${special.kind}` : (filled ? "filled" : "");
+              const style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
+              const headLabel = special ? special.label : (subj?.name || slot?.note || t("todos"));
+              html += `<div class="half-slot ${extraClass}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${label}')">`;
               if (!filled) html += `<div class="slot-empty">+</div>`;
-              else html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(subj?.name || slot.note || t("todos"))}</span><button class="icon-del" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`;
+              else html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(headLabel)}</span><button class="icon-del" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`;
               html += `</div>`;
             });
             html += `</div>`;
@@ -2230,7 +1947,20 @@
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
 
-    window.openSlotModal = (key, title) => { editingKey = key; draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] }); document.getElementById("slotModalTitle").textContent = title; const sel = document.getElementById("slotSubjSelect"); sel.innerHTML = `<option value="">–</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = draftSlot.subjectId || ""; document.getElementById("slotNoteInput").value = draftSlot.note || ""; renderDraftTodos(); document.getElementById("slotModal").classList.add("open"); };
+    window.openSlotModal = (key, title) => {
+      editingKey = key;
+      draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] });
+      document.getElementById("slotModalTitle").textContent = title;
+      const sel = document.getElementById("slotSubjSelect");
+      sel.innerHTML = `<option value="">–</option>` +
+        `<option value="${SPECIAL_SLOT_BUFFER}">${esc(t("bufferDay"))}</option>` +
+        `<option value="${SPECIAL_SLOT_FREE}">${esc(t("freeDay"))}</option>` +
+        getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      sel.value = draftSlot.subjectId || "";
+      document.getElementById("slotNoteInput").value = draftSlot.note || "";
+      renderDraftTodos();
+      document.getElementById("slotModal").classList.add("open");
+    };
     window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
     function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((tItem, i) => `<div class="todo-row" style="background:var(--bg-elev);"><label style="display:flex;align-items:center;gap:6px;flex:1;"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span>${esc(tItem.text || tItem.title)}</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
     document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"), hInp = document.getElementById("slotNewTodoHours"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: "t_" + Date.now(), title: val, text: val, hours: roundQuarter(hInp.value), subjectId: document.getElementById("slotSubjSelect").value, quad: "schedule", done: false }); inp.value = ""; hInp.value = "1"; renderDraftTodos(); };
@@ -2238,7 +1968,9 @@
     document.getElementById("slotClearBtn").onclick = () => { (db.slots[editingKey]?.todos || []).forEach(pt => { if (pt.id) purgeTodoEverywhere(pt.id); }); delete db.slots[editingKey]; saveDb(); closeSlotModal(); render(); };
 
     function renderSubjects() {
-      const ordered = getOrderedSubjects(), ects = ordered.reduce((a, b) => a + (Number(b.ects) || 0), 0), sumW = ordered.reduce((a, b) => a + clampWeight(b.weight), 0), weightMap = computeWeightedHalfDaysMap();
+      const ordered = getOrderedSubjects(), ects = ordered.reduce((a, b) => a + (Number(b.ects) || 0), 0), sumW = ordered.reduce((a, b) => a + clampWeight(b.weight), 0);
+      const availableHalfDays = Math.max(0, getTotalSemesterHalfDays() - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
+      const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
       document.getElementById("subjCount").textContent = ordered.length; document.getElementById("subjMeta").textContent = `${ordered.length} · ${ects} ECTS · ${sumW}%`;
       document.getElementById("subjectsGrid").innerHTML = ordered.map(s => { const stats = getTodoStatsForSubject(s.id); return `<div class="card ${db.subjectSortMode === "manual" ? "subj-card-draggable" : ""}" draggable="${db.subjectSortMode === "manual"}" ondragstart="onSubjectCardDragStart(event,'${s.id}')" ondragend="onDragEndClear(event)" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSubjectCardDrop(event,'${s.id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button></div><div class="subj-meta-row"><span>${s.ects || 0} ECTS · ${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" />%</span></div><div class="subj-stat-box"><div class="topic-row" style="margin-bottom:0;"><div class="topic-bar"><i style="width:${stats.pct}%;background:${s.color};"></i></div><strong>${stats.done}/${stats.total}</strong></div></div>${db.exams.filter(e => e.subjectId === s.id).map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`; }).join("");
     }
@@ -2286,7 +2018,7 @@
     function renderFocus() { document.getElementById("focusSubject").innerHTML = `<option>${esc(t("defaultFocusGeneral"))}</option>` + getOrderedSubjects().map(s => `<option>${esc(s.name)}</option>`).join(""); document.getElementById("focusLog").textContent = db.focusMinutes ? `${db.focusMinutes} min` : t("noBlock"); }
 
     function esc(str) { return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
-    function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); if (excelDraftRows.length) renderExcelPreview(); }
+    function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); }
 
     async function switchActiveUser(nextUser, forcePull = false) {
       const nextId = nextUser?.id || "guest", changed = nextId !== activeUserId; currentUser = nextUser || null;
