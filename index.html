@@ -197,6 +197,24 @@
       padding-top: 10px;
       border-top: 1px solid var(--border-subtle);
     }
+    .sync-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--muted);
+      flex: 0 0 auto;
+    }
+    .sync-dot.online { background: #22c55e; }
+    .sync-dot.syncing { background: #f59e0b; }
 
     /* Main Content */
     .content {
@@ -225,13 +243,6 @@
       font-size: 11px; padding: 5px 9px; color: var(--muted);
     }
     .seg button.active { background: var(--bg-elev); color: var(--text); font-weight: 600; }
-
-    .notice {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--muted);
-    }
-    .notice strong { color: var(--text); font-weight: 600; }
 
     .card {
       background: var(--bg-surface);
@@ -592,19 +603,15 @@
         <button class="nav-item" data-view="focus"><span>Focus</span></button>
       </nav>
 
-      <div class="sidebar-footer" style="display:none;">
-        <button id="exportBtn">Export JSON</button>
-        <button id="importBtn">Import JSON</button>
-        <input id="importFile" type="file" accept="application/json" hidden />
+      <div class="sidebar-footer">
+        <button type="button" class="sync-btn" id="sidebarSyncBtn" title="Sync now">
+          <span class="sync-dot" id="sidebarSyncDot"></span>
+          <span id="sidebarSyncLabel">Sync</span>
+        </button>
       </div>
     </aside>
 
     <main class="content">
-      <div class="notice" id="localNotice">
-        <span><strong>Local cache active.</strong> Click the user icon in the sidebar to sign in and auto-sync across devices.</span>
-        <button onclick="document.getElementById('localNotice').style.display='none'">×</button>
-      </div>
-
       <!-- CALENDAR -->
       <section id="view-calendar">
         <div class="page-head">
@@ -1019,6 +1026,7 @@
     let syncTimer = null;
     let cloudRetryTimer = null;
     let pendingCloudSync = false;
+    let isSyncing = false;
     let isApplyingRemote = false;
     let isSigningOut = false;
     let syncMessage = "";
@@ -1240,6 +1248,34 @@
       a.click();
     };
 
+    function renderSidebarSyncBtn() {
+      const btn = document.getElementById("sidebarSyncBtn");
+      const dot = document.getElementById("sidebarSyncDot");
+      const label = document.getElementById("sidebarSyncLabel");
+      if (!btn || !dot || !label) return;
+      dot.classList.remove("online", "syncing");
+      if (!currentUser) {
+        label.textContent = "Sign in to sync";
+        btn.title = "Sign in to sync across devices";
+        return;
+      }
+      if (isSyncing) {
+        dot.classList.add("syncing");
+        label.textContent = "Syncing...";
+        btn.title = "Syncing changes to cloud...";
+        return;
+      }
+      if (pendingCloudSync) {
+        dot.classList.add("syncing");
+        label.textContent = "Sync pending";
+        btn.title = syncMessage || "Click to sync now";
+        return;
+      }
+      dot.classList.add("online");
+      label.textContent = "Synced";
+      btn.title = syncMessage ? `${syncMessage} — Click to sync now` : "Click to sync now";
+    }
+
     function renderProfileSidebar() {
       const name = (db.profile?.name || "").trim() || "Profile";
       const email = currentUser?.email || db.profile?.email || "";
@@ -1247,7 +1283,16 @@
       const btn = document.getElementById("profileBtn");
       if (btn) btn.title = `${name} — ${status}`;
       document.getElementById("sidebarProfileDot").classList.toggle("online", !!currentUser);
+      renderSidebarSyncBtn();
     }
+
+    document.getElementById("sidebarSyncBtn").onclick = async () => {
+      if (!currentUser) {
+        openProfileModal();
+        return;
+      }
+      await pushProfileToCloud(true);
+    };
 
     function syncProfileModalUI() {
       const signedIn = !!currentUser;
@@ -1441,6 +1486,7 @@
       if (!sb || !currentUser) return;
       const run = async () => {
         if (navigator.onLine === false) { pendingCloudSync = true; syncMessage = "Offline — queued"; renderProfileSidebar(); return; }
+        isSyncing = true;
         syncMessage = "Syncing..."; renderProfileSidebar();
         const nowIso = db.updatedAt || new Date().toISOString();
         const payloadDb = buildCloudPayload(db, currentUser);
@@ -1450,6 +1496,7 @@
           data: payloadDb,
           updated_at: nowIso
         });
+        isSyncing = false;
         if (error) {
           pendingCloudSync = true; syncMessage = `Queued (${error.message})`; renderProfileSidebar();
           clearTimeout(cloudRetryTimer); cloudRetryTimer = setTimeout(() => pushProfileToCloud(true), 30000);
@@ -1461,8 +1508,9 @@
         if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
       };
       clearTimeout(syncTimer);
+      renderSidebarSyncBtn();
       if (immediate) return run();
-      syncTimer = setTimeout(run, 1200);
+      syncTimer = setTimeout(run, 400);
     }
 
     function flushCloudSync() {
@@ -1878,10 +1926,6 @@
     document.getElementById("timerToggleBtn").onclick = (e) => { if (timerId) { clearInterval(timerId); timerId = null; e.target.textContent = "▶ Start"; } else { e.target.textContent = "❚❚ Pause"; timerId = setInterval(() => { if (secLeft > 0) { secLeft--; updateTimer(); } else { clearInterval(timerId); timerId = null; db.focusMinutes += 25; saveDb(); renderFocus(); } }, 1000); } };
     document.getElementById("timerResetBtn").onclick = () => { clearInterval(timerId); timerId = null; secLeft = 25 * 60; updateTimer(); document.getElementById("timerToggleBtn").textContent = "▶ Start"; };
     function renderFocus() { document.getElementById("focusSubject").innerHTML = `<option>General</option>` + db.subjects.map(s => `<option>${esc(s.name)}</option>`).join(""); document.getElementById("focusLog").textContent = db.focusMinutes ? `${db.focusMinutes} min completed today.` : "No work block yet today."; }
-
-    document.getElementById("exportBtn").onclick = () => { const blob = new Blob([JSON.stringify(buildCloudPayload(db, currentUser), null, 2)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `studyroom-${getCurrentSem()?.name || "export"}.json`; a.click(); };
-    document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
-    document.getElementById("importFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; db = normalizeDb(JSON.parse(await f.text())); rebalanceWeights(null, 0); saveDb(); render(); };
 
     function esc(str) { return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
     function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); }
