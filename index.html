@@ -84,6 +84,12 @@
       border-color: #dc2626;
       font-weight: 600;
     }
+    button.mini-action {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
     .icon-del {
       border: none;
       background: transparent;
@@ -715,7 +721,6 @@
       </nav>
 
       <div class="sidebar-footer">
-        <button type="button" id="openExcelImportBtn" data-i18n="excelImportBtn">Excel-Import (Roh)</button>
         <button type="button" class="sync-btn" id="sidebarSyncBtn">
           <span class="sync-dot" id="sidebarSyncDot"></span>
           <span id="sidebarSyncLabel">Sync</span>
@@ -986,12 +991,15 @@
     </div>
   </div>
 
-  <!-- Profile Modal -->
+  <!-- Profile / User Hub Modal -->
   <div class="backdrop" id="profileModal">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;">
         <h3 style="margin:0;" id="profileModalTitle">Profil</h3>
-        <button type="button" onclick="closeProfileModal()">×</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="mini-action" id="profileExcelImportBtn" title="Excel-Import (Roh)">Excel</button>
+          <button type="button" onclick="closeProfileModal()">×</button>
+        </div>
       </div>
       <form onsubmit="return false;" autocomplete="on">
         <div class="field"><label id="profileNameLabel">Anzeigename</label><input id="profileNameInput" type="text" autocomplete="name" /></div>
@@ -1175,7 +1183,7 @@
         createAccount: "Konto erstellen", accountNotFound: "Konto nicht gefunden", accountCreated: "Konto erstellt.",
         notSignedIn: "Nicht angemeldet", localOnly: "Lokal gespeichert", syncLabel: "Sync",
         syncing: "Synchronisiere...", pending: "Ausstehend", synced: "Synchronisiert",
-        excelImportBtn: "Excel-Import (Roh)", excelModalTitle: "Excel-Studienplan roh importieren",
+        excelImportShort: "Excel", excelImportBtn: "Excel-Import (Roh)", excelModalTitle: "Excel-Studienplan roh importieren",
         excelDropTitle: "Datei hier ablegen oder klicken",
         excelDropHint: "Erkennt Kopfzeilen-Tabellen & Wochenraster automatisch – ohne Excel zu ändern.",
         excelMergeLabel: "Mit bestehendem Stand zusammenführen (keine Daten löschen)",
@@ -1218,7 +1226,7 @@
         createAccount: "Create account", accountNotFound: "Account not found", accountCreated: "Account created.",
         notSignedIn: "Not signed in", localOnly: "Local only", syncLabel: "Sync",
         syncing: "Syncing...", pending: "Pending", synced: "Synced",
-        excelImportBtn: "Excel Import (Raw)", excelModalTitle: "Import Excel study plan (raw)",
+        excelImportShort: "Excel", excelImportBtn: "Excel Import (Raw)", excelModalTitle: "Import Excel study plan (raw)",
         excelDropTitle: "Drop file here or click to browse",
         excelDropHint: "Auto-detects header tables & weekly grids – without modifying Excel.",
         excelMergeLabel: "Merge with existing data (no data loss)",
@@ -1344,6 +1352,8 @@
       document.getElementById("themeLabel").textContent = isDark ? t("themeLight") : t("themeDark");
       document.getElementById("profileBtn").title = `${t("profileTitle")} & ${t("syncLabel")}`;
       document.getElementById("profileBtn").setAttribute("aria-label", `${t("profileTitle")} & ${t("syncLabel")}`);
+      document.getElementById("profileExcelImportBtn").textContent = t("excelImportShort");
+      document.getElementById("profileExcelImportBtn").title = t("excelImportBtn");
       document.getElementById("editSemBtn").title = `${t("semester")} · ${t("editTodo").split(" ")[0]}`;
       document.getElementById("addSemBtn").title = `${t("add")} ${t("semester")}`;
 
@@ -1788,12 +1798,15 @@
       renderExcelPreview();
     }
 
-    document.getElementById("openExcelImportBtn").onclick = () => {
+    function openExcelImportModal() {
+      closeProfileModal();
       excelDraftRows = [];
       document.getElementById("excelImportSummary").textContent = t("excelNoFile");
       renderExcelPreview();
       document.getElementById("excelImportModal").classList.add("open");
-    };
+    }
+    document.getElementById("profileExcelImportBtn").onclick = openExcelImportModal;
+
     const excelDropZone = document.getElementById("excelDropZone");
     const excelFileInput = document.getElementById("excelFileInput");
     excelDropZone.onclick = () => excelFileInput.click();
