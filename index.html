@@ -761,7 +761,7 @@
     </div>
   </div>
 
-  <!-- Profile Modal -->
+  <!-- Profile Modal (Simplified Sign in / Create account / Sync up / Sign out) -->
   <div class="backdrop" id="profileModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -769,39 +769,43 @@
         <button type="button" onclick="closeProfileModal()">×</button>
       </div>
 
-      <div class="field">
-        <label>Display name</label>
-        <input id="profileNameInput" type="text" placeholder="Your name" autocomplete="off" />
-      </div>
-
-      <div class="field">
-        <label>Email</label>
-        <input id="profileEmailInput" type="email" placeholder="you@example.com" autocomplete="off" />
-        <span class="cal-todo-meta" id="profileEmailHint">Signed-out mode saves locally; signed-in updates send a confirmation link if required.</span>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-        <button type="button" class="primary" id="profileSaveBtn">Save profile</button>
-        <button type="button" id="profileUpdateEmailBtn">Update email</button>
-      </div>
-
-      <div class="subj-stat-box">
-        <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
-          <div>
-            <strong>Cloud Sync</strong>
-            <div class="cal-todo-meta" id="profileSyncStatus">Not signed in</div>
-          </div>
-          <span class="cal-todo-meta" id="profileUpdatedAt"></span>
+      <form onsubmit="return false;" autocomplete="on">
+        <div class="field">
+          <label>Display name</label>
+          <input id="profileNameInput" type="text" placeholder="Your name" autocomplete="name" />
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
-          <button type="button" id="profilePullBtn">Pull cloud</button>
-          <button type="button" class="primary" id="profileSyncNowBtn">Sync now</button>
-          <button type="button" class="primary" id="profileOpenHubBtn">Sign in</button>
+
+        <div class="field">
+          <label>Email</label>
+          <input id="profileEmailInput" type="email" placeholder="you@example.com" autocomplete="username" />
+        </div>
+
+        <div class="field" id="profilePasswordField">
+          <label>Password</label>
+          <input id="profilePasswordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="primary" id="profileAuthBtn">Sign in</button>
+          <button type="button" class="primary" id="profileSyncUpBtn" style="display:none;">Sync up</button>
           <button type="button" id="profileSignOutBtn" style="display:none;">Sign out</button>
+          <button type="button" id="profilePullBtn" style="display:none;">Pull cloud</button>
+        </div>
+      </form>
+
+      <div class="subj-stat-box" id="profileCreatePortal" style="display:none;margin-bottom:12px;">
+        <div style="font-weight:600;margin-bottom:4px;">Account not found or wrong password</div>
+        <div class="cal-todo-meta" style="margin-bottom:8px;">
+          If this email is new, create an account with the email and password above.
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="primary" id="profileCreateAccountBtn">Create account</button>
+          <button type="button" id="profileCancelCreateBtn">Cancel</button>
         </div>
       </div>
 
-      <div class="cal-todo-meta" id="profileMsg"></div>
+      <div class="cal-todo-meta" id="profileSyncStatus">Not signed in</div>
+      <div class="cal-todo-meta" id="profileMsg" style="margin-top:6px;"></div>
     </div>
   </div>
 
@@ -948,60 +952,6 @@
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button onclick="closeModalById('todoModal')">Cancel</button>
         <button class="primary" id="saveTodoBtn">Add</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- User Hub Modal -->
-  <div class="backdrop" id="userHubModal">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <h3 style="margin:0;">Sign in</h3>
-        <button type="button" onclick="closeUserHub()">×</button>
-      </div>
-
-      <div id="hubSignedOutView">
-        <form onsubmit="return false;" autocomplete="on">
-          <div class="field">
-            <label>Email</label>
-            <input id="hubEmail" type="email" placeholder="you@example.com" autocomplete="username" />
-          </div>
-          <div class="field">
-            <label>Password</label>
-            <input id="hubPassword" type="password" placeholder="••••••••" autocomplete="current-password" />
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="primary" id="hubPwSignInBtn">Sign in</button>
-            <button type="button" id="hubPwSignUpBtn">Create account</button>
-          </div>
-        </form>
-        <div class="cal-todo-meta" id="hubAuthMsg" style="margin-top:8px;"></div>
-      </div>
-
-      <div id="hubSignedInView" style="display:none;">
-        <div class="subj-stat-box">
-          <div><strong>Signed in:</strong> <span id="hubUserEmail"></span></div>
-          <div class="cal-todo-meta" id="hubSyncMeta" style="margin-top:4px;"></div>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
-          <button type="button" class="primary" id="hubPullBtn">Pull cloud</button>
-          <button type="button" id="hubPushBtn">Push now</button>
-          <button type="button" id="hubSignOutBtn">Sign out</button>
-        </div>
-      </div>
-
-      <div class="subj-stat-box" style="margin-top:10px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong>Storage Audit</strong>
-          <button type="button" id="hubAuditBtn" style="font-size:11px;padding:3px 8px;">Run audit</button>
-        </div>
-        <div class="cal-todo-meta" id="hubAuditResult" style="margin-top:6px;">No audit run yet.</div>
-      </div>
-
-      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span class="cal-todo-meta" id="hubStorageMeta"></span>
-        <button type="button" id="hubResetLocalBtn" style="color:#dc2626;">Reset local cache</button>
       </div>
     </div>
   </div>
@@ -1256,7 +1206,6 @@
       ["matPreviewModal", () => closeMatPreview()],
       ["matModal", () => closeMatModal()],
       ["profileModal", () => closeProfileModal()],
-      ["userHubModal", () => closeUserHub()],
       ["slotModal", () => closeSlotModal()],
       ["semModal", () => closeModalById("semModal")],
       ["examModal", () => closeModalById("examModal")],
@@ -1301,56 +1250,123 @@
     }
 
     function syncProfileModalUI() {
+      const signedIn = !!currentUser;
       const nameInput = document.getElementById("profileNameInput");
       const emailInput = document.getElementById("profileEmailInput");
+
       if (document.activeElement !== nameInput) nameInput.value = db.profile?.name || "";
       if (document.activeElement !== emailInput) emailInput.value = currentUser?.email || db.profile?.email || "";
-      document.getElementById("profileUpdateEmailBtn").disabled = !sb || !currentUser;
-      document.getElementById("profilePullBtn").disabled = !sb || !currentUser;
-      document.getElementById("profileSyncNowBtn").disabled = !sb || !currentUser;
-      document.getElementById("profileOpenHubBtn").style.display = currentUser ? "none" : "";
-      document.getElementById("profileSignOutBtn").style.display = currentUser ? "" : "none";
-      document.getElementById("profileSyncStatus").textContent = currentUser
-        ? `${currentUser.email} · ${syncMessage || "Auto-sync active"}`
+
+      emailInput.disabled = signedIn;
+      document.getElementById("profilePasswordField").style.display = signedIn ? "none" : "";
+      document.getElementById("profileAuthBtn").style.display = signedIn ? "none" : "";
+      document.getElementById("profileSyncUpBtn").style.display = signedIn ? "" : "none";
+      document.getElementById("profileSignOutBtn").style.display = signedIn ? "" : "none";
+      document.getElementById("profilePullBtn").style.display = "none";
+
+      if (signedIn) {
+        document.getElementById("profileCreatePortal").style.display = "none";
+      }
+
+      document.getElementById("profileSyncStatus").textContent = signedIn
+        ? `${currentUser.email} · ${syncMessage || "Synced"}`
         : "Not signed in (local cache only)";
-      document.getElementById("profileUpdatedAt").textContent = db.updatedAt
-        ? new Date(db.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-        : "";
     }
 
-    window.openProfileModal = function () { document.getElementById("profileMsg").textContent = ""; syncProfileModalUI(); document.getElementById("profileModal").classList.add("open"); };
-    window.closeProfileModal = function () { document.getElementById("profileModal").classList.remove("open"); };
-
-    document.getElementById("profileSaveBtn").onclick = async () => {
-      const name = document.getElementById("profileNameInput").value.trim() || "Student";
-      const email = document.getElementById("profileEmailInput").value.trim();
-      db.profile = { name, email: currentUser?.email || email };
-      saveDb(); renderProfileSidebar();
-      if (sb && currentUser) {
-        const { error } = await sb.auth.updateUser({ data: { full_name: name } });
-        document.getElementById("profileMsg").textContent = error ? `Saved locally, auth metadata error: ${error.message}` : "Profile saved & queued for cloud sync.";
-      } else {
-        document.getElementById("profileMsg").textContent = "Profile saved locally.";
-      }
+    window.openProfileModal = function () {
+      document.getElementById("profileMsg").textContent = "";
+      document.getElementById("profileCreatePortal").style.display = "none";
+      document.getElementById("profilePasswordInput").value = "";
       syncProfileModalUI();
+      document.getElementById("profileModal").classList.add("open");
+    };
+    window.closeProfileModal = function () {
+      document.getElementById("profileModal").classList.remove("open");
     };
 
-    document.getElementById("profileUpdateEmailBtn").onclick = async () => {
+    document.getElementById("profileAuthBtn").onclick = async () => {
       const msg = document.getElementById("profileMsg");
-      if (!sb || !currentUser) return (msg.textContent = "Sign in first to change your auth email.");
-      const nextEmail = document.getElementById("profileEmailInput").value.trim();
-      if (!nextEmail) return (msg.textContent = "Enter a valid email address.");
-      msg.textContent = "Sending email confirmation...";
-      const { error } = await sb.auth.updateUser({ email: nextEmail }, { emailRedirectTo: window.location.origin + window.location.pathname });
-      if (error) { msg.textContent = error.message; return; }
-      db.profile.email = nextEmail; saveDb();
-      msg.textContent = "Confirmation sent to both old and new email addresses.";
+      const portal = document.getElementById("profileCreatePortal");
+      msg.textContent = "";
+      portal.style.display = "none";
+
+      const name = document.getElementById("profileNameInput").value.trim();
+      const email = document.getElementById("profileEmailInput").value.trim();
+      const password = document.getElementById("profilePasswordInput").value;
+
+      db.profile.name = name || db.profile.name || "";
+      db.profile.email = email;
+      saveDb(true);
+      renderProfileSidebar();
+
+      if (!sb) {
+        msg.textContent = "Saved locally (Supabase not configured).";
+        return;
+      }
+      if (!email || !password) {
+        msg.textContent = "Enter both email and password.";
+        return;
+      }
+
+      msg.textContent = "Signing in...";
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        msg.textContent = error.message;
+        portal.style.display = "";
+        return;
+      }
+
+      if (name && data?.user) {
+        await sb.auth.updateUser({ data: { full_name: name } });
+      }
+      msg.textContent = "Signed in.";
       syncProfileModalUI();
     };
 
-    document.getElementById("profilePullBtn").onclick = async () => { await pullProfileFromCloud(true); syncProfileModalUI(); document.getElementById("profileMsg").textContent = syncMessage || "Pulled latest cloud profile."; };
-    document.getElementById("profileSyncNowBtn").onclick = async () => { await pushProfileToCloud(true); syncProfileModalUI(); document.getElementById("profileMsg").textContent = syncMessage || "Synced."; };
-    document.getElementById("profileOpenHubBtn").onclick = () => { closeProfileModal(); openUserHub(); };
+    document.getElementById("profileCreateAccountBtn").onclick = async () => {
+      const msg = document.getElementById("profileMsg");
+      const portal = document.getElementById("profileCreatePortal");
+      const name = document.getElementById("profileNameInput").value.trim();
+      const email = document.getElementById("profileEmailInput").value.trim();
+      const password = document.getElementById("profilePasswordInput").value;
+
+      if (!sb) return (msg.textContent = "Supabase not configured.");
+      if (!email || !password) return (msg.textContent = "Enter both email and password.");
+
+      msg.textContent = "Creating account...";
+      const { error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name: name || "" } }
+      });
+
+      if (error) {
+        msg.textContent = error.message;
+        return;
+      }
+      portal.style.display = "none";
+      msg.textContent = "Account created.";
+      syncProfileModalUI();
+    };
+
+    document.getElementById("profileCancelCreateBtn").onclick = () => {
+      document.getElementById("profileCreatePortal").style.display = "none";
+    };
+
+    document.getElementById("profileSyncUpBtn").onclick = async () => {
+      const msg = document.getElementById("profileMsg");
+      const name = document.getElementById("profileNameInput").value.trim();
+      if (name) {
+        db.profile.name = name;
+        if (sb && currentUser) await sb.auth.updateUser({ data: { full_name: name } });
+      }
+      saveDb(true);
+      await pushProfileToCloud(true);
+      renderProfileSidebar();
+      syncProfileModalUI();
+      msg.textContent = syncMessage || "Synced up.";
+    };
 
     async function handleSignOut() {
       if (isSigningOut) return;
@@ -1382,13 +1398,14 @@
 
         render();
         syncProfileModalUI();
-        syncUserHubUI();
         closeProfileModal();
-        closeUserHub();
         isSigningOut = false;
       }
     }
-    document.getElementById("profileSignOutBtn").onclick = handleSignOut;
+    document.getElementById("profileSignOutBtn").onclick = async () => {
+      await handleSignOut();
+      document.getElementById("profileMsg").textContent = "Signed out.";
+    };
 
     async function pullProfileFromCloud(force = false) {
       if (!sb || !currentUser) return;
@@ -1707,7 +1724,7 @@
             const fileActions = hasCloudFile ? `
               <button class="mat-link" type="button" onclick="openMaterialPreviewById('${esc(m.id)}')">Preview</button>
               <button class="mat-link" type="button" onclick="downloadMaterialById('${esc(m.id)}')">Download</button>
-            ` : (isLocked ? `<button class="mat-link" type="button" onclick="openUserHub()">Sign in to view</button>` : "");
+            ` : (isLocked ? `<button class="mat-link" type="button" onclick="openProfileModal()">Sign in to view</button>` : "");
             const imgSlot = isImg && signedUrl
               ? `<img class="mat-preview-img" src="${esc(signedUrl)}" alt="${esc(m.title)}" onclick="openMaterialPreviewById('${esc(m.id)}')" />`
               : "";
@@ -1866,50 +1883,6 @@
     document.getElementById("importBtn").onclick = () => document.getElementById("importFile").click();
     document.getElementById("importFile").onchange = async (e) => { const f = e.target.files[0]; if (!f) return; db = normalizeDb(JSON.parse(await f.text())); rebalanceWeights(null, 0); saveDb(); render(); };
 
-    window.openUserHub = function () { syncUserHubUI(); document.getElementById("userHubModal").classList.add("open"); };
-    window.closeUserHub = function () { document.getElementById("userHubModal").classList.remove("open"); };
-
-    function syncUserHubUI() {
-      const signedIn = !!currentUser;
-      document.getElementById("hubSignedOutView").style.display = signedIn ? "none" : "";
-      document.getElementById("hubSignedInView").style.display = signedIn ? "" : "none";
-      if (signedIn) {
-        document.getElementById("hubUserEmail").textContent = currentUser.email || "";
-        document.getElementById("hubSyncMeta").textContent = `Status: ${syncMessage || "Auto-sync active"} · Last updated: ${db.updatedAt || "never"}`;
-      }
-      const bytes = new Blob([localStorage.getItem(storageKeyForUser(activeUserId)) || ""]).size;
-      document.getElementById("hubStorageMeta").textContent = `Local DB: ${(bytes / 1024).toFixed(1)} KB · Materials: ${db.materials.length}`;
-    }
-
-    document.getElementById("hubAuditBtn").onclick = async () => {
-      const items = db.materials || [];
-      const cloudItems = items.filter(m => m.storagePath);
-      const notesOnly = items.length - cloudItems.length;
-      const unscoped = currentUser ? cloudItems.filter(m => !m.storagePath.startsWith(`${currentUser.id}/`)).length : 0;
-      const locked = currentUser ? 0 : cloudItems.length;
-      let bucketSummary = "";
-      if (sb && currentUser) {
-        const { data, error } = await sb.storage.from(STORAGE_BUCKET).list(currentUser.id, { limit: 200 });
-        if (error) {
-          bucketSummary = ` · Bucket check error: ${error.message}`;
-        } else {
-          const referenced = new Set(cloudItems.map(m => m.storagePath));
-          const files = (data || []).filter(f => f && f.name);
-          const orphans = files.filter(f => !referenced.has(`${currentUser.id}/${f.name}`)).length;
-          bucketSummary = ` · Bucket: ${files.length} files (${orphans} orphan${orphans === 1 ? "" : "s"})`;
-        }
-      }
-      document.getElementById("hubAuditResult").textContent =
-        `${items.length} total (${cloudItems.length} cloud-backed, ${notesOnly} note-only) · ${locked} locked · ${unscoped} unscoped${bucketSummary}.`;
-    };
-
-    document.getElementById("hubPwSignInBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signInWithPassword({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Signed in."; };
-    document.getElementById("hubPwSignUpBtn").onclick = async () => { const msg = document.getElementById("hubAuthMsg"); if (!sb) return (msg.textContent = "Supabase is not configured."); const { error } = await sb.auth.signUp({ email: document.getElementById("hubEmail").value.trim(), password: document.getElementById("hubPassword").value }); msg.textContent = error ? error.message : "Account created."; };
-    document.getElementById("hubPullBtn").onclick = async () => { await pullProfileFromCloud(true); syncUserHubUI(); };
-    document.getElementById("hubPushBtn").onclick = async () => { await pushProfileToCloud(true); syncUserHubUI(); };
-    document.getElementById("hubSignOutBtn").onclick = handleSignOut;
-    document.getElementById("hubResetLocalBtn").onclick = () => { localStorage.removeItem(storageKeyForUser(activeUserId)); if (activeUserId === "guest") localStorage.removeItem(LEGACY_KEY); db = structuredClone(DEFAULT_DATA); if (currentUser?.email) db.profile.email = currentUser.email; rebalanceWeights(null, 0); render(); syncUserHubUI(); };
-
     function esc(str) { return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"); }
     function render() { renderSemSelect(); renderSubjects(); renderCalendar(); renderMaterials(); renderTodos(); renderFocus(); renderProfileSidebar(); }
 
@@ -1935,7 +1908,6 @@
         await pullProfileFromCloud(changed || forcePull);
       }
       if (document.getElementById("profileModal").classList.contains("open")) syncProfileModalUI();
-      if (document.getElementById("userHubModal").classList.contains("open")) syncUserHubUI();
     }
 
     window.addEventListener("online", () => { if (currentUser && pendingCloudSync) pushProfileToCloud(true); });
