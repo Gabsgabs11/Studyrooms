@@ -256,10 +256,14 @@
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       margin-bottom: 10px; flex-wrap: wrap;
     }
-    .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 420px; }
-    .cal-todo-form input {
+    .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 480px; }
+    .cal-todo-form input[type="text"] {
       flex: 1; background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 7px; padding: 6px 10px; font-size: 12px;
+    }
+    .cal-todo-form input[type="number"] {
+      width: 68px; background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right;
     }
     .cal-todo-list {
       display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px;
@@ -378,11 +382,32 @@
     .hours-table th:last-child, .hours-table td:last-child { border-right: none; }
     .hours-table th { background: var(--bg-elev); padding: 8px 6px; font-size: 11px; color: var(--muted); text-align: left; }
     .hour-label {
-      width: 62px; padding: 6px; font-size: 10px; color: var(--muted);
+      width: 62px; height: 48px; padding: 6px; font-size: 10px; color: var(--muted);
       background: var(--bg-sidebar); font-variant-numeric: tabular-nums;
     }
-    .hour-cell { min-height: 48px; padding: 4px 5px; cursor: pointer; transition: background 0.12s ease; }
+    .hour-cell { height: 48px; padding: 0; position: relative; cursor: pointer; transition: background 0.12s ease; }
     .hour-cell:hover { background: var(--bg-hover); }
+    .hour-blob {
+      position: absolute;
+      left: 3px;
+      right: 3px;
+      top: 2px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      padding: 4px 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    .hour-blob-dur {
+      font-size: 9px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      flex: 0 0 auto;
+    }
 
     .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .topic-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; flex: 1; }
@@ -632,7 +657,7 @@
           <div class="cal-controls">
             <div class="seg" id="modeSeg">
               <button data-mode="half" class="active">HALF-DAYS</button>
-              <button data-mode="hours">HOURS</button>
+              <button data-mode="hours">HOURS (24H)</button>
             </div>
           </div>
         </div>
@@ -658,6 +683,7 @@
             </div>
             <form class="cal-todo-form" id="calQuickTodoForm">
               <input id="calQuickTodoInput" type="text" placeholder="Neues To-do hinzufügen..." />
+              <input id="calQuickTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" title="Dauer in Stunden" />
               <button type="submit" class="primary">+</button>
             </form>
           </div>
@@ -778,7 +804,7 @@
     </div>
   </div>
 
-  <!-- Profile Modal (Simplified Sign in / Create account / Sync up / Sign out) -->
+  <!-- Profile Modal -->
   <div class="backdrop" id="profileModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -889,7 +915,7 @@
       <div class="field"><label>Fach</label><select id="examSubjSelect"></select></div>
       <div class="row-2">
         <div class="field"><label>Datum</label><input id="examDateInput" type="date" /></div>
-        <div class="field"><label>Uhrzeit</label><input id="examTimeInput" type="time" value="09:15" /></div>
+        <div class="field"><label>Uhrzeit (24h)</label><input id="examTimeInput" type="time" value="09:15" /></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
         <button onclick="closeModalById('examModal')">Cancel</button>
@@ -915,6 +941,7 @@
         <div id="slotTodoList"></div>
         <div style="display:flex;gap:6px;margin-top:6px;">
           <input id="slotNewTodo" type="text" placeholder="Neues To-do..." style="flex:1;" autocomplete="off" />
+          <input id="slotNewTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" style="width:68px;text-align:right;" title="Stunden" />
           <button type="button" id="slotAddTodoBtn">+</button>
         </div>
       </div>
@@ -955,7 +982,7 @@
       <div class="field"><label>Title</label><input id="newTodoTitle" type="text" placeholder="Aufgabe..." autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label>Subject</label><select id="newTodoSubj"></select></div>
-        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0" max="24" step="0.5" value="1" autocomplete="off" /></div>
+        <div class="field"><label>Aufwand (h)</label><input id="newTodoHours" type="number" min="0.5" max="16" step="0.5" value="1" autocomplete="off" /></div>
       </div>
       <div class="field">
         <label>Quadrant</label>
@@ -991,6 +1018,7 @@
     const SIGNED_URL_TTL_SEC = 3600;
     const SUPABASE_URL = "https://dhgrgqzqsqhthncfjvmg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_NztCHkqLNLnqrAVFpvcQwA_qjPC5j5E";
+    const HOUR_ROW_PX = 48;
 
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
@@ -1074,13 +1102,75 @@
       applyTheme(cur === "dark" ? "light" : "dark");
     };
 
-    function formatSlotKey(key) {
-      if (!key) return "";
+    function parseSlotKey(key) {
+      if (!key) return { date: "", part: "", hour: null };
       const [date, part] = key.split("_");
-      if (part === "AM") return `${date} · AM (VM)`;
-      if (part === "PM") return `${date} · PM (NM)`;
-      if (part && part.startsWith("H")) return `${date} · ${part.slice(1)}:00`;
-      return date || key;
+      if (part === "H1" || part === "AM") return { date, part: "H1", hour: 6 };
+      if (part === "H2" || part === "PM") return { date, part: "H2", hour: 12 };
+      if (part && part.startsWith("H")) {
+        const hour = Number(part.slice(1));
+        return { date, part, hour: Number.isFinite(hour) ? hour : null };
+      }
+      return { date, part: part || "", hour: null };
+    }
+
+    function normalizeHalfKey(key) {
+      const { date, part, hour } = parseSlotKey(key);
+      if (!date) return key;
+      if (part === "H1" || (hour !== null && hour < 12)) return `${date}_H1`;
+      return `${date}_H2`;
+    }
+
+    function hourToHalfKey(date, hour) {
+      return hour >= 12 ? `${date}_H2` : `${date}_H1`;
+    }
+
+    function formatSlotKey(key) {
+      const { date, part, hour } = parseSlotKey(key);
+      if (!date) return key;
+      if (part === "H1") return `${date} · 06:00–12:00`;
+      if (part === "H2") return `${date} · 12:00–23:00`;
+      if (hour !== null) return `${date} · ${String(hour).padStart(2, "0")}:00`;
+      return date;
+    }
+
+    function isHalfSlotKey(key) {
+      return key.endsWith("_H1") || key.endsWith("_H2") || key.endsWith("_AM") || key.endsWith("_PM");
+    }
+
+    function getHalfSlot(iso, half) {
+      return db.slots[`${iso}_${half}`] || db.slots[`${iso}_${half === "H1" ? "AM" : "PM"}`] || null;
+    }
+
+    function syncTodoToCounterpartSlot(sourceKey, todo, action = "upsert") {
+      const { date, part, hour } = parseSlotKey(sourceKey);
+      if (!date || !todo) return;
+      if (part === "H1" || part === "H2") {
+        const targetHour = part === "H1" ? "H06" : "H12";
+        const hourKey = `${date}_${targetHour}`;
+        const hSlot = ensureSlot(hourKey);
+        const idx = hSlot.todos.findIndex(t => t.id === todo.id || t.text === todo.text);
+        if (action === "delete") {
+          if (idx !== -1) hSlot.todos.splice(idx, 1);
+          cleanupSlot(hourKey);
+        } else {
+          const copy = { ...todo, hours: Math.max(0.5, Number(todo.hours) || 1), originHalfKey: sourceKey };
+          if (idx !== -1) hSlot.todos[idx] = copy;
+          else hSlot.todos.push(copy);
+        }
+      } else if (hour !== null) {
+        const halfKey = hourToHalfKey(date, hour);
+        const halfSlot = ensureSlot(halfKey);
+        const idx = halfSlot.todos.findIndex(t => t.id === todo.id || t.text === todo.text);
+        if (action === "delete") {
+          if (idx !== -1) halfSlot.todos.splice(idx, 1);
+          cleanupSlot(halfKey);
+        } else {
+          const copy = { ...todo, hours: Math.max(0.5, Number(todo.hours) || 1), originHourKey: sourceKey };
+          if (idx !== -1) halfSlot.todos[idx] = copy;
+          else halfSlot.todos.push(copy);
+        }
+      }
     }
 
     function clampWeight(val) {
@@ -1620,10 +1710,20 @@
     window.setSubjectWeight = (id, val) => { const s = db.subjects.find(x => x.id === id); if (!s) return; rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
     window.renamePoolTodo = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.title = val.trim() || t.title; saveDb(); renderCalendarTodoStrip(); };
-    window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = Math.max(0, Number(val) || 0); saveDb(); renderTodos(); };
+    window.setPoolTodoHours = (id, val) => { const t = db.todos.find(x => x.id === id); if (!t) return; t.hours = Math.max(0.5, Number(val) || 1); saveDb(); renderTodos(); };
 
-    window.renameSlotTodo = (key, idx, val) => { const t = db.slots[key]?.todos?.[idx]; if (!t) return; t.text = val.trim() || t.text; saveDb(); renderCalendar(); };
-    window.setSlotTodoHours = (key, idx, val) => { const t = db.slots[key]?.todos?.[idx]; if (!t) return; t.hours = Math.max(0, Number(val) || 0); saveDb(); renderTodos(); };
+    window.renameSlotTodo = (key, idx, val) => {
+      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
+      t.text = val.trim() || t.text;
+      syncTodoToCounterpartSlot(key, t, "upsert");
+      saveDb(); renderCalendar();
+    };
+    window.setSlotTodoHours = (key, idx, val) => {
+      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
+      t.hours = Math.max(0.5, Number(val) || 1);
+      syncTodoToCounterpartSlot(key, t, "upsert");
+      saveDb(); renderTodos(); renderCalendar();
+    };
 
     window.onSlotDragStart = (e, key) => { e.stopPropagation(); dragPayload = { type: "slot", fromKey: key }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
     window.onSlotTodoDragStart = (e, fromKey, todoIndex) => { e.stopPropagation(); dragPayload = { type: "slot_todo", fromKey, todoIndex }; e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); e.currentTarget.classList.add("dragging"); };
@@ -1639,32 +1739,36 @@
         const idx = db.todos.findIndex(t => t.id === payload.todoId);
         if (idx === -1 || toKey === "__POOL__") return;
         const item = db.todos[idx];
-        ensureSlot(toKey).todos.push({
+        const todoObj = {
           id: item.id,
           text: item.title,
-          hours: Number(item.hours) || 0,
+          hours: Math.max(0.5, Number(item.hours) || 1),
           subjectId: item.subjectId || "",
           quad: item.quad || "schedule",
           done: !!item.done
-        });
+        };
+        ensureSlot(toKey).todos.push(todoObj);
+        syncTodoToCounterpartSlot(toKey, todoObj, "upsert");
         db.todos.splice(idx, 1);
       } else if (payload.type === "slot_todo") {
         const src = db.slots[payload.fromKey];
         const item = src?.todos?.[payload.todoIndex];
         if (!item) return;
         src.todos.splice(payload.todoIndex, 1);
+        syncTodoToCounterpartSlot(payload.fromKey, item, "delete");
         cleanupSlot(payload.fromKey);
         if (toKey === "__POOL__") {
           db.todos.unshift({
             id: item.id || ("t_" + Date.now()),
             title: item.text,
-            hours: Number(item.hours) || 0,
+            hours: Math.max(0.5, Number(item.hours) || 1),
             subjectId: item.subjectId || src.subjectId || db.subjects[0]?.id || "",
             quad: item.quad || "schedule",
             done: !!item.done
           });
         } else if (payload.fromKey !== toKey) {
           ensureSlot(toKey).todos.push(item);
+          syncTodoToCounterpartSlot(toKey, item, "upsert");
         }
       } else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) {
         const src = db.slots[payload.fromKey]; if (!src) return;
@@ -1676,7 +1780,14 @@
     };
 
     window.deletePoolTodo = (id) => { db.todos = db.todos.filter(t => t.id !== id); saveDb(); render(); };
-    window.deleteSlotTodo = (key, idx) => { if (!db.slots[key]?.todos) return; db.slots[key].todos.splice(idx, 1); cleanupSlot(key); saveDb(); render(); };
+    window.deleteSlotTodo = (key, idx) => {
+      const target = db.slots[key]?.todos?.[idx];
+      if (!target) return;
+      db.slots[key].todos.splice(idx, 1);
+      syncTodoToCounterpartSlot(key, target, "delete");
+      cleanupSlot(key);
+      saveDb(); render();
+    };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
     document.querySelectorAll(".nav-item").forEach(btn => {
@@ -1686,7 +1797,18 @@
     function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = mode === "hours" ? "" : "none"; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
     window.jumpToWeekHours = (wIdx) => { weekOffset = wIdx; setCalMode("hours"); };
-    document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"); const title = inp.value.trim(); if (!title) return; db.todos.unshift({ id: "t_" + Date.now(), title, hours: 0, subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false }); inp.value = ""; saveDb(); render(); };
+    document.getElementById("calQuickTodoForm").onsubmit = (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("calQuickTodoInput");
+      const hInp = document.getElementById("calQuickTodoHours");
+      const title = inp.value.trim();
+      if (!title) return;
+      const hours = Math.max(0.5, Number(hInp.value) || 1);
+      db.todos.unshift({ id: "t_" + Date.now(), title, hours, subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false });
+      inp.value = "";
+      hInp.value = "1";
+      saveDb(); render();
+    };
 
     function renderCalendarTodoStrip() {
       const openUnscheduled = db.todos.filter(t => !t.done).length;
@@ -1696,12 +1818,12 @@
         pool.innerHTML = `<span class="cal-todo-meta">Keine ungenutzten To-dos vorhanden.</span>`;
         return;
       }
-      pool.innerHTML = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)}</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
+      pool.innerHTML = db.todos.map(t => `<div class="cal-todo-chip ${t.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${t.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" /><span>${esc(t.title)} (${Number(t.hours) || 1}h)</span><button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button></div>`).join("");
     }
 
     function getSubj(id) { return db.subjects.find(s => s.id === id) || null; }
-    function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => (k.endsWith("_AM") || k.endsWith("_PM")) && s && s.subjectId === subjId).length; }
-    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.values(db.slots).forEach(slot => { if (slot && Array.isArray(slot.todos)) { slot.todos.forEach(t => { const sid = t.subjectId || slot.subjectId; if (sid === subjId) { total++; if (t.done) done++; } }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
+    function countPlannedHalfDaysForSubject(subjId) { return Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId === subjId).length; }
+    function getTodoStatsForSubject(subjId) { let total = 0, done = 0; db.todos.forEach(t => { if (t.subjectId === subjId) { total++; if (t.done) done++; } }); Object.entries(db.slots).forEach(([k, slot]) => { if (isHalfSlotKey(k) && slot && Array.isArray(slot.todos)) { slot.todos.forEach(t => { const sid = t.subjectId || slot.subjectId; if (sid === subjId) { total++; if (t.done) done++; } }); } }); return { done, total, pct: total ? Math.round((done / total) * 100) : 0 }; }
 
     function renderPhase() {
       const sem = getCurrentSem();
@@ -1716,10 +1838,10 @@
       const today = new Date(); today.setHours(0, 0, 0, 0); const todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       document.getElementById("calRangeSub").textContent = `${sem.name} · ${start.getDate()} ${monthNames[start.getMonth()]} – ${end.getDate()} ${monthNames[end.getMonth()]} ${end.getFullYear()}`;
-      const planned = Object.entries(db.slots).filter(([k, s]) => (k.endsWith("_AM") || k.endsWith("_PM")) && s && (s.subjectId || s.note || s.todos?.length)).length;
+      const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && (s.subjectId || s.note || s.todos?.length)).length;
       const sortedExams = [...db.exams].sort((a, b) => a.date.localeCompare(b.date));
       const strokesHtml = sortedExams.map(ex => { const dt = parseIsoDate(ex.date); const pct = Math.max(0, Math.min(100, ((dt - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)} · ${ex.date.slice(5)}</span></div>`; }).join("");
-      let ribbonHtml = ""; for (let i = 0; i < totalDays; i++) { const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt); const amSubj = getSubj(db.slots[`${iso}_AM`]?.subjectId); const pmSubj = getSubj(db.slots[`${iso}_PM`]?.subjectId); ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${amSubj ? `background:${amSubj.color};` : ""}"></div><div class="ribbon-half" style="${pmSubj ? `background:${pmSubj.color};` : ""}"></div></div>`; }
+      let ribbonHtml = ""; for (let i = 0; i < totalDays; i++) { const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt); const h1Subj = getSubj(getHalfSlot(iso, "H1")?.subjectId); const h2Subj = getSubj(getHalfSlot(iso, "H2")?.subjectId); ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${h1Subj ? `background:${h1Subj.color};` : ""}"></div><div class="ribbon-half" style="${h2Subj ? `background:${h2Subj.color};` : ""}"></div></div>`; }
       const weightMap = computeWeightedHalfDaysMap();
       const subjStatsHtml = db.subjects.map(s => { const doneHalf = countPlannedHalfDaysForSubject(s.id); const targetHalf = weightMap[s.id] || 0; return `<div><div style="display:flex;justify-content:space-between;"><span><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)} (${clampWeight(s.weight)}%)</span><strong>${doneHalf} / ${targetHalf}</strong></div><div style="color:var(--muted);font-size:11px;margin-top:4px;">${Math.max(0, targetHalf - doneHalf)} half-days open</div></div>`; }).join("");
       document.getElementById("phaseCard").innerHTML = `<div class="phase-top"><div><strong>Study phase (${esc(sem.name)})</strong> <span style="color:var(--muted);">· <strong>${planned} of ${totalHalfDays} half-days planned</strong></span></div><div style="color:var(--muted);">Total: <strong>100%</strong> · ${sortedExams.length} Prüfung(en)</div></div><div class="timeline-stage"><div style="position:relative;"><div class="timeline-today-line" style="left:${todayPct}%;"></div>${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="timeline-axis"><span>${start.getDate()} ${monthNames[start.getMonth()]} ${start.getFullYear()}</span><span>${end.getDate()} ${monthNames[end.getMonth()]} ${end.getFullYear()}</span></div><div class="phase-stats">${subjStatsHtml}<div><div style="display:flex;justify-content:space-between;"><span>□ Buffer</span><strong>0</strong></div><div style="color:var(--muted);font-size:11px;margin-top:4px;">free to use</div></div></div>`;
@@ -1731,7 +1853,7 @@
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
       document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
         let halfPlanned = 0, hourPlanned = 0, openTodos = 0, examCount = 0;
-        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["AM", "PM"].forEach(h => { const s = db.slots[`${iso}_${h}`]; if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H")) { if (s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); } }); }
+        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); examCount += db.exams.filter(ex => ex.date === iso).length; ["H1", "H2"].forEach(h => { const s = getHalfSlot(iso, h); if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; (s?.todos || []).forEach(t => { if (!t.done) openTodos++; }); }); Object.entries(db.slots).forEach(([k, s]) => { if (k.startsWith(iso + "_H") && !isHalfSlotKey(k)) { if (s && (s.subjectId || s.note || s.todos?.length)) hourPlanned++; } }); }
         const pct = Math.round((halfPlanned / 14) * 100);
         return `<div class="week-ov-card ${safeOffset === w ? "active" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${halfPlanned}/14</span></div><div class="week-ov-dates">${wStart.getDate()} ${monthNames[wStart.getMonth()]} – ${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div><div class="week-ov-bar"><i style="width:${pct}%;"></i></div><div class="week-ov-meta"><span>${openTodos} To-dos</span><span>${examCount ? examCount + " Exam" : hourPlanned ? hourPlanned + "h" : "–"}</span></div></div>`;
       }).join("");
@@ -1750,21 +1872,96 @@
       }
       renderPhase(); renderWeekOverview(); renderCalendarTodoStrip(); const weeks = getSemesterWeeks(); const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]; const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       if (calMode === "half") {
-        let html = ""; weeks.forEach(({ index: w, wStart, wEnd }) => { html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()} ${monthNames[wStart.getMonth()]} –<br>${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div></div><div class="days-grid">`; for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); const dayExams = db.exams.filter(ex => ex.date === iso); html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`; dayExams.forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; }); ["AM", "PM"].forEach(half => { const key = `${iso}_${half}`; const slot = db.slots[key]; const subj = slot ? getSubj(slot.subjectId) : null; const filled = !!(subj || slot?.note || (slot?.todos && slot.todos.length)); const style = subj ? `border-color:${subj.color};background:${subj.color}26;` : ""; html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${half === "AM" ? "Morning (VM)" : "Afternoon (NM)"}')">`; if (!filled) html += `<div class="slot-empty">+</div>`; else { const title = (subj ? subj.name : "") || slot.note || "To-Dos"; html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span><button class="icon-del" title="Slot löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`; } html += `</div>`; }); html += `</div>`; } html += `</div></div>`; }); document.getElementById("calendarHalfView").innerHTML = html; return;
+        let html = ""; weeks.forEach(({ index: w, wStart, wEnd }) => { html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()} ${monthNames[wStart.getMonth()]} –<br>${wEnd.getDate()} ${monthNames[wEnd.getMonth()]}</div></div><div class="days-grid">`; for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); const dayExams = db.exams.filter(ex => ex.date === iso); html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`; dayExams.forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; }); [["H1", "06:00–12:00"], ["H2", "12:00–23:00"]].forEach(([half, label]) => { const key = `${iso}_${half}`; const slot = getHalfSlot(iso, half); const subj = slot ? getSubj(slot.subjectId) : null; const filled = !!(subj || slot?.note || (slot?.todos && slot.todos.length)); const style = subj ? `border-color:${subj.color};background:${subj.color}26;` : ""; html += `<div class="half-slot ${filled ? "filled" : ""}" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${iso} · ${label}')">`; if (!filled) html += `<div class="slot-empty">+</div>`; else { const title = (subj ? subj.name : "") || slot.note || "To-Dos"; html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span><button class="icon-del" title="Slot löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`; } html += `</div>`; }); html += `</div>`; } html += `</div></div>`; }); document.getElementById("calendarHalfView").innerHTML = html; return;
       }
       const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)); const { wStart } = weeks[safeOffset]; const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(wStart); dt.setDate(wStart.getDate() + i); return { dt, iso: toIso(dt), label: `${dayNames[i]} ${dt.getDate()} ${monthNames[dt.getMonth()]}` }; }); const hours = Array.from({ length: 17 }, (_, i) => i + 6);
-      let html = `<div class="hours-toolbar"><div><div style="font-weight:700;">Week ${String(safeOffset + 1).padStart(2, "0")} / ${String(weeks.length).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</div><div class="hours-hint">Drag & Drop für Uhrzeitänderungen · × zum Löschen.</div></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">← Prev</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">Next →</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">Hour</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
-      hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const key = `${d.iso}_H${hh}`; const slot = db.slots[key]; const subj = slot ? getSubj(slot.subjectId) : null; const style = subj ? `background:${subj.color}26;border-left:3px solid ${subj.color};` : ""; html += `<td class="hour-cell" style="${style}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${d.iso} · ${hh}:00')">`; if (slot && (subj || slot.note)) html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc((subj ? subj.name : "") || slot.note)}</span><button class="icon-del" title="Stunde löschen" onclick="deleteSlotBlock(event,'${key}')">×</button></div>`; if (slot?.todos?.length) html += renderTodoListHtml(key, slot.todos); html += `</td>`; }); html += `</tr>`; });
+      let html = `<div class="hours-toolbar"><div><div style="font-weight:700;">Week ${String(safeOffset + 1).padStart(2, "0")} / ${String(weeks.length).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</div><div class="hours-hint">24h-Ansicht · Blöcke skalieren nach Stunden · Alles ab 12:00 gehört zum 2. Halbtag.</div></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">← Prev</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">Next →</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
+      hours.forEach(h => {
+        const hh = String(h).padStart(2, "0");
+        html += `<tr><td class="hour-label">${hh}:00</td>`;
+        days.forEach(d => {
+          const key = `${d.iso}_H${hh}`;
+          const slot = db.slots[key];
+          const subj = slot ? getSubj(slot.subjectId) : null;
+          const todos = slot?.todos || [];
+          const hasBlob = !!(slot && (subj || slot.note || todos.length));
+          const maxHours = todos.reduce((acc, t) => Math.max(acc, Number(t.hours) || 1), 1);
+          const blobHeight = Math.max(HOUR_ROW_PX - 6, Math.round(maxHours * HOUR_ROW_PX) - 6);
+          const blobStyle = subj
+            ? `height:${blobHeight}px;border-color:${subj.color};background:${subj.color}2e;border-left:3px solid ${subj.color};`
+            : `height:${blobHeight}px;background:var(--bg-elev);`;
+          html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="openSlotModal('${key}','${d.iso} · ${hh}:00')">`;
+          if (hasBlob) {
+            const title = (subj ? subj.name : "") || slot.note || "Block";
+            html += `<div class="hour-blob" style="${blobStyle}" onclick="event.stopPropagation();openSlotModal('${key}','${d.iso} · ${hh}:00')">
+              <div class="slot-head">
+                <span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${esc(title)}</span>
+                <span class="hour-blob-dur">${maxHours}h</span>
+                <button class="icon-del" title="Stunde löschen" onclick="deleteSlotBlock(event,'${key}')">×</button>
+              </div>
+              ${renderTodoListHtml(key, todos)}
+            </div>`;
+          }
+          html += `</td>`;
+        });
+        html += `</tr>`;
+      });
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
 
-    window.toggleSlotTodo = (key, idx, done) => { if (!db.slots[key]?.todos?.[idx]) return; db.slots[key].todos[idx].done = done; saveDb(); render(); };
-    window.openSlotModal = (key, title) => { editingKey = key; draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] }); document.getElementById("slotModalTitle").textContent = title; const sel = document.getElementById("slotSubjSelect"); sel.innerHTML = `<option value="">– None –</option>` + db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = draftSlot.subjectId || ""; document.getElementById("slotNoteInput").value = draftSlot.note || ""; renderDraftTodos(); document.getElementById("slotModal").classList.add("open"); };
+    window.toggleSlotTodo = (key, idx, done) => {
+      const t = db.slots[key]?.todos?.[idx]; if (!t) return;
+      t.done = done;
+      syncTodoToCounterpartSlot(key, t, "upsert");
+      saveDb(); render();
+    };
+    window.openSlotModal = (key, title) => {
+      editingKey = key;
+      draftSlot = structuredClone(db.slots[key] || { subjectId: db.subjects[0]?.id || "", note: "", todos: [] });
+      document.getElementById("slotModalTitle").textContent = title;
+      const sel = document.getElementById("slotSubjSelect");
+      sel.innerHTML = `<option value="">– None –</option>` + db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      sel.value = draftSlot.subjectId || "";
+      document.getElementById("slotNoteInput").value = draftSlot.note || "";
+      document.getElementById("slotNewTodo").value = "";
+      document.getElementById("slotNewTodoHours").value = "1";
+      renderDraftTodos();
+      document.getElementById("slotModal").classList.add("open");
+    };
     window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
-    function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text)}</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
-    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: String(Date.now()), text: val, hours: 0, subjectId: draftSlot.subjectId || "", quad: "schedule", done: false }); inp.value = ""; renderDraftTodos(); };
-    document.getElementById("slotSaveBtn").onclick = () => { draftSlot.subjectId = document.getElementById("slotSubjSelect").value; draftSlot.note = document.getElementById("slotNoteInput").value.trim(); if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) delete db.slots[editingKey]; else db.slots[editingKey] = draftSlot; saveDb(); closeSlotModal(); render(); };
-    document.getElementById("slotClearBtn").onclick = () => { delete db.slots[editingKey]; saveDb(); closeSlotModal(); render(); };
+    function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((t, i) => `<div class="todo-row"><label style="display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span style="${t.done ? "text-decoration:line-through;opacity:0.6;" : ""}">${esc(t.text)} (${Number(t.hours) || 1}h)</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
+    document.getElementById("slotAddTodoBtn").onclick = () => {
+      const inp = document.getElementById("slotNewTodo");
+      const hInp = document.getElementById("slotNewTodoHours");
+      const val = inp.value.trim();
+      if (!val) return;
+      const hours = Math.max(0.5, Number(hInp.value) || 1);
+      draftSlot.todos.push({ id: "t_" + Date.now(), text: val, hours, subjectId: draftSlot.subjectId || "", quad: "schedule", done: false });
+      inp.value = "";
+      hInp.value = "1";
+      renderDraftTodos();
+    };
+    document.getElementById("slotSaveBtn").onclick = () => {
+      draftSlot.subjectId = document.getElementById("slotSubjSelect").value;
+      draftSlot.note = document.getElementById("slotNoteInput").value.trim();
+      const prevTodos = db.slots[editingKey]?.todos || [];
+      prevTodos.forEach(pt => {
+        if (!draftSlot.todos.some(nt => nt.id === pt.id)) syncTodoToCounterpartSlot(editingKey, pt, "delete");
+      });
+      if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) {
+        delete db.slots[editingKey];
+      } else {
+        db.slots[editingKey] = draftSlot;
+        draftSlot.todos.forEach(t => syncTodoToCounterpartSlot(editingKey, t, "upsert"));
+      }
+      saveDb(); closeSlotModal(); render();
+    };
+    document.getElementById("slotClearBtn").onclick = () => {
+      const prevTodos = db.slots[editingKey]?.todos || [];
+      prevTodos.forEach(pt => syncTodoToCounterpartSlot(editingKey, pt, "delete"));
+      delete db.slots[editingKey];
+      saveDb(); closeSlotModal(); render();
+    };
 
     function renderSubjects() { const ects = db.subjects.reduce((a, b) => a + (Number(b.ects) || 0), 0); const sumW = db.subjects.reduce((a, b) => a + clampWeight(b.weight), 0); const weightMap = computeWeightedHalfDaysMap(); document.getElementById("subjCount").textContent = db.subjects.length; document.getElementById("subjMeta").textContent = `${db.subjects.length} subject · ${ects} ECTS · Total: ${sumW}%`; document.getElementById("subjectsGrid").innerHTML = db.subjects.map(s => { const subExams = db.exams.filter(e => e.subjectId === s.id); const doneHalf = countPlannedHalfDaysForSubject(s.id); const allocHalf = weightMap[s.id] || 0; const stats = getTodoStatsForSubject(s.id); return `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><div style="display:flex;gap:4px;"><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button><button style="padding:2px 7px;font-size:11px;" onclick="openExamModal('${s.id}')">+ Prüfung</button></div></div><div style="color:var(--muted);font-size:11px;margin-bottom:8px;">${s.ects || 0} ECTS · ${allocHalf} Halbtage (${doneHalf} geplant)</div><div class="subj-meta-row"><span>Gewichtung (0–100%)</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" step="1" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" /><span>%</span></span></div><div class="subj-stat-box"><div class="topic-row" style="margin-bottom:0;"><span>Aufgaben gelöst</span><div class="topic-bar"><i style="width:${stats.pct}%;background:${s.color};"></i></div><strong style="color:var(--text);">${stats.done}/${stats.total}</strong></div></div>${subExams.map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)} ${esc(ex.time || "")}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`; }).join(""); }
 
@@ -1977,21 +2174,26 @@
         kind: "pool",
         id: t.id,
         title: t.title,
-        hours: Number(t.hours) || 0,
+        hours: Math.max(0.5, Number(t.hours) || 1),
         subjectId: t.subjectId || "",
         quad: t.quad || "schedule",
         done: !!t.done,
         slotKey: ""
       }));
+      const seenIds = new Set();
       Object.entries(db.slots).forEach(([key, slot]) => {
+        if (!isHalfSlotKey(key)) return;
         (slot?.todos || []).forEach((t, idx) => {
+          const dedupKey = t.id || `${key}_${idx}`;
+          if (seenIds.has(dedupKey)) return;
+          seenIds.add(dedupKey);
           list.push({
             kind: "slot",
             slotKey: key,
             slotIdx: idx,
-            id: t.id || `${key}_${idx}`,
+            id: dedupKey,
             title: t.text,
-            hours: Number(t.hours) || 0,
+            hours: Math.max(0.5, Number(t.hours) || 1),
             subjectId: t.subjectId || slot.subjectId || "",
             quad: t.quad || "schedule",
             done: !!t.done
@@ -2027,7 +2229,7 @@
               <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleSlotTodo('${t.slotKey}',${t.slotIdx},this.checked)" />
               <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renameSlotTodo('${t.slotKey}',${t.slotIdx},this.value)" />
               <span class="todo-when-badge" title="Scheduled in calendar">${esc(whenLabel)}</span>
-              <input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setSlotTodoHours('${t.slotKey}',${t.slotIdx},this.value)" title="Stunden" />
+              <input class="todo-edit-hours" type="number" min="0.5" max="16" step="0.5" value="${Number(t.hours) || 1}" onchange="setSlotTodoHours('${t.slotKey}',${t.slotIdx},this.value)" title="Stunden" />
               <span style="color:var(--muted);font-size:11px;">h</span>
               <button class="icon-del" title="Löschen" onclick="deleteSlotTodo('${t.slotKey}',${t.slotIdx})">×</button>
             </div>`;
@@ -2035,7 +2237,7 @@
           return `<div class="todo-row">
             <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodo('${t.id}',this.checked)" />
             <input class="todo-edit-title" style="${t.done ? "text-decoration:line-through;opacity:0.55;" : ""}" value="${esc(t.title)}" onchange="renamePoolTodo('${t.id}',this.value)" />
-            <input class="todo-edit-hours" type="number" min="0" max="24" step="0.5" value="${Number(t.hours) || 0}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" />
+            <input class="todo-edit-hours" type="number" min="0.5" max="16" step="0.5" value="${Number(t.hours) || 1}" onchange="setPoolTodoHours('${t.id}',this.value)" title="Stunden" />
             <span style="color:var(--muted);font-size:11px;">h</span>
             <button class="icon-del" title="Löschen" onclick="deletePoolTodo('${t.id}')">×</button>
           </div>`;
@@ -2043,8 +2245,8 @@
       }).join("");
     }
     window.toggleTodo = (id, done) => { const t = db.todos.find(x => x.id === id); if (t) { t.done = done; saveDb(); render(); } };
-    document.getElementById("openTodoModalBtn").onclick = () => { const sel = document.getElementById("newTodoSubj"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoHours").value = "1"; document.getElementById("todoModal").classList.add("open"); };
-    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todos.push({ id: "t_" + Date.now(), title, hours: Math.max(0, Number(document.getElementById("newTodoHours").value) || 0), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); saveDb(); closeModalById("todoModal"); render(); };
+    document.getElementById("openTodoModalBtn").onclick = () => { const sel = document.getElementById("newTodoSubj"); sel.innerHTML = db.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoTitle").value = ""; document.getElementById("newTodoHours").value = "1"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todos.push({ id: "t_" + Date.now(), title, hours: Math.max(0.5, Number(document.getElementById("newTodoHours").value) || 1), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); document.getElementById("newTodoTitle").value = ""; document.getElementById("newTodoHours").value = "1"; saveDb(); closeModalById("todoModal"); render(); };
 
     let secLeft = 25 * 60, timerId = null;
     function updateTimer() { document.getElementById("timerDisplay").textContent = `${String(Math.floor(secLeft / 60)).padStart(2, "0")}:${String(secLeft % 60).padStart(2, "0")}`; }
