@@ -24,12 +24,12 @@
       --exam-bg: #e6e6e1;
       --exam-border: #d4d4ce;
       --exam-text: #141413;
-      --buffer-bg: rgba(182, 162, 126, 0.18);
-      --buffer-border: #b59f75;
-      --buffer-color: #b59f75;
-      --free-bg: rgba(122, 152, 166, 0.18);
-      --free-border: #7699a8;
-      --free-color: #7699a8;
+      --buffer-bg: rgba(145, 139, 129, 0.16);
+      --buffer-border: #948d82;
+      --buffer-color: #b5afa4;
+      --free-bg: rgba(118, 128, 136, 0.16);
+      --free-border: #7a858f;
+      --free-color: #9ba5ae;
       --slot-todo-bg: rgba(0, 0, 0, 0.24);
       --overlay-bg: rgba(0, 0, 0, 0.65);
       --radius: 10px;
@@ -53,12 +53,12 @@
       --exam-bg: #1f1f1c;
       --exam-border: #1f1f1c;
       --exam-text: #ffffff;
-      --buffer-bg: rgba(168, 140, 86, 0.15);
-      --buffer-border: #a68649;
-      --buffer-color: #96773c;
-      --free-bg: rgba(74, 122, 145, 0.15);
-      --free-border: #558399;
-      --free-color: #467287;
+      --buffer-bg: rgba(125, 118, 108, 0.14);
+      --buffer-border: #857d72;
+      --buffer-color: #696259;
+      --free-bg: rgba(96, 108, 118, 0.14);
+      --free-border: #66737d;
+      --free-color: #4f5b64;
       --slot-todo-bg: rgba(23, 23, 21, 0.08);
       --overlay-bg: rgba(20, 20, 19, 0.45);
     }
@@ -95,6 +95,25 @@
       color: #ffffff;
       border-color: #dc2626;
       font-weight: 600;
+    }
+    button.subtle-trigger {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+    button.subtle-trigger:hover:not(:disabled) {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--bg-elev);
+    }
+    .hidden-color-input {
+      position: fixed;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
     }
     .icon-del {
       border: none;
@@ -958,6 +977,8 @@
             <span class="page-sub" id="subjMeta"></span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="subtle-trigger" id="bufferColorTriggerBtn">Puffer</button>
+            <input type="color" id="bufferColorPicker" class="hidden-color-input" value="#948d82" tabindex="-1" aria-hidden="true" />
             <button type="button" id="subjSortToggleBtn">Sortierung: Manuell</button>
             <button id="openExamModalBtn">+ Prüfung</button>
             <button class="primary" id="openSubjModalBtn">+ Neues Fach</button>
@@ -1466,6 +1487,7 @@
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
       todoPaletteColor: "#b85d79",
+      bufferColor: "",
       quadOrder: ["do_first", "schedule", "do_quickly", "later"],
       subjectSortMode: "manual",
       activeSemesterId: "",
@@ -1527,6 +1549,53 @@
       if (el) el.value = toIso(new Date());
     };
 
+    function hexToRgb(hex) {
+      const clean = String(hex || "#b85d79").replace("#", "");
+      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
+      const n = parseInt(full, 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function applyBufferColor() {
+      const root = document.documentElement;
+      const isLight = (root.getAttribute("data-theme") || "dark") === "light";
+      const custom = (db.bufferColor || "").trim();
+      if (!custom) {
+        root.style.removeProperty("--buffer-bg");
+        root.style.removeProperty("--buffer-border");
+        root.style.removeProperty("--buffer-color");
+        const picker = document.getElementById("bufferColorPicker");
+        if (picker) picker.value = isLight ? "#857d72" : "#948d82";
+        return;
+      }
+      const { r, g, b } = hexToRgb(custom);
+      root.style.setProperty("--buffer-bg", `rgba(${r}, ${g}, ${b}, ${isLight ? "0.16" : "0.2"})`);
+      root.style.setProperty("--buffer-border", custom);
+      root.style.setProperty("--buffer-color", isLight ? `rgb(${Math.round(r * 0.72)}, ${Math.round(g * 0.72)}, ${Math.round(b * 0.72)})` : `rgb(${Math.min(255, Math.round(r * 0.85 + 38))}, ${Math.min(255, Math.round(g * 0.85 + 38))}, ${Math.min(255, Math.round(b * 0.85 + 38))})`);
+      const picker = document.getElementById("bufferColorPicker");
+      if (picker) picker.value = custom;
+    }
+
+    document.getElementById("bufferColorTriggerBtn").onclick = () => {
+      const picker = document.getElementById("bufferColorPicker");
+      if (!picker) return;
+      if (typeof picker.showPicker === "function") picker.showPicker();
+      else picker.click();
+    };
+    document.getElementById("bufferColorPicker").addEventListener("input", (e) => {
+      db.bufferColor = e.target.value;
+      applyBufferColor();
+      renderPhase();
+      renderCalendar();
+    });
+    document.getElementById("bufferColorPicker").addEventListener("change", (e) => {
+      db.bufferColor = e.target.value;
+      applyBufferColor();
+      saveDb();
+      renderPhase();
+      renderCalendar();
+    });
+
     function buildSlotAssignmentOptionsHtml(includeEmpty = true) {
       const ordered = getOrderedSubjects();
       const nonSubject =
@@ -1537,9 +1606,13 @@
     }
 
     function getSlotTypeMeta(subjectId) {
-      const isLight = (document.documentElement.getAttribute("data-theme") || "dark") === "light";
-      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: isLight ? "#a68649" : "#b59f75" };
-      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: isLight ? "#558399" : "#7699a8" };
+      const styles = getComputedStyle(document.documentElement);
+      if (subjectId === SPECIAL_SLOT_BUFFER) {
+        return { kind: "buffer", label: t("bufferDay"), color: styles.getPropertyValue("--buffer-border").trim() || "#948d82" };
+      }
+      if (subjectId === SPECIAL_SLOT_FREE) {
+        return { kind: "free", label: t("freeDay"), color: styles.getPropertyValue("--free-border").trim() || "#7a858f" };
+      }
       return null;
     }
 
@@ -1820,6 +1893,7 @@
 
       document.getElementById("weekOverviewTitle").textContent = t("weekOverview");
       document.getElementById("calQuickTodoInput").placeholder = t("quickTodoPlaceholder");
+      document.getElementById("bufferColorTriggerBtn").textContent = t("bufferDay");
       document.getElementById("openSubjModalBtn").textContent = t("newSubject");
       document.getElementById("openExamModalBtn").textContent = t("newExam");
       document.getElementById("addMatBtn").textContent = t("newResource");
@@ -1904,6 +1978,7 @@
       localStorage.setItem(THEME_KEY, next);
       document.getElementById("themeIcon").textContent = next === "dark" ? "☀" : "☾";
       document.getElementById("themeLabel").textContent = next === "dark" ? t("themeLight") : t("themeDark");
+      applyBufferColor();
     }
     document.getElementById("themeToggleBtn").onclick = () => applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark");
 
@@ -1940,12 +2015,6 @@
       saveDb(); render();
     };
 
-    function hexToRgb(hex) {
-      const clean = String(hex || "#b85d79").replace("#", "");
-      const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
-      const n = parseInt(full, 16);
-      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-    }
     function shadeHexByImportance(quad) {
       const base = db.todoPaletteColor || "#b85d79";
       const { r, g, b } = hexToRgb(base);
@@ -2045,6 +2114,7 @@
       merged.quadOrder = Array.isArray(parsed?.quadOrder) && parsed.quadOrder.length === 4 ? parsed.quadOrder : [...DEFAULT_DATA.quadOrder];
       merged.subjectSortMode = parsed?.subjectSortMode === "alpha" ? "alpha" : "manual";
       merged.todoPaletteColor = parsed?.todoPaletteColor || "#b85d79";
+      merged.bufferColor = typeof parsed?.bufferColor === "string" ? parsed.bufferColor : "";
       merged.semesters = parsed?.semesters || {};
       Object.values(merged.semesters).forEach(s => { if (s && !Array.isArray(s.linkedIds)) s.linkedIds = []; });
       merged.exams = merged.exams || [];
@@ -2156,7 +2226,7 @@
     async function handleSignOut() {
       if (isSigningOut) return; isSigningOut = true;
       try { if (sb) await sb.auth.signOut({ scope: "local" }); } finally {
-        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); weekOffset = 0; render(); closeProfileModal(); isSigningOut = false;
+        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); weekOffset = 0; applyBufferColor(); render(); closeProfileModal(); isSigningOut = false;
       }
     }
     document.getElementById("profileSignOutBtn").onclick = handleSignOut;
@@ -2165,7 +2235,7 @@
       const { data } = await sb.from("user_profiles").select("data, updated_at").eq("user_id", currentUser.id).maybeSingle();
       if (!data?.data) return;
       if (force || (Date.parse(data.updated_at || 0) || 0) > (Date.parse(db.updatedAt || 0) || 0)) {
-        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; render();
+        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; applyBufferColor(); render();
       }
     }
     async function pushProfileToCloud(immediate = false) {
@@ -2659,7 +2729,7 @@
 
     async function switchActiveUser(nextUser, forcePull = false) {
       const nextId = nextUser?.id || "guest", changed = nextId !== activeUserId; currentUser = nextUser || null;
-      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; weekOffset = 0; render(); }
+      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; weekOffset = 0; applyBufferColor(); render(); }
       if (nextUser && (changed || forcePull)) await pullProfileFromCloud(changed || forcePull);
     }
 
