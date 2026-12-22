@@ -328,7 +328,6 @@
     }
     .seg button.active { background: var(--bg-elev); color: var(--text); font-weight: 600; }
 
-    /* Half-days tiny foldable read-only Tipp badge */
     .half-head-bar {
       display: flex;
       align-items: center;
@@ -373,7 +372,6 @@
     }
     .tipp-wrap.open .tipp-panel { display: block; }
 
-    /* Floating hover action popover for multi-selected half-days */
     .sel-hover-menu {
       position: fixed;
       z-index: 45;
@@ -397,22 +395,14 @@
       font-weight: 700;
       color: var(--text);
     }
-    .sel-hover-section {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .sel-hover-section { display: flex; flex-direction: column; gap: 3px; }
     .sel-hover-label {
       font-size: 9px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
     }
-    .sel-hover-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
+    .sel-hover-grid { display: flex; flex-wrap: wrap; gap: 4px; }
     .sel-hover-chip {
       display: inline-flex;
       align-items: center;
@@ -491,7 +481,6 @@
     .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
     .cal-todo-meta { font-size: 11px; color: var(--muted); }
 
-    /* Compact combined phase bar */
     .timeline-stage { position: relative; padding: 20px 2px 6px; }
     .halfday-ribbon {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
@@ -529,12 +518,7 @@
       border-top: 1px solid var(--border-subtle);
       font-size: 11px;
     }
-    .phase-sep {
-      width: 1px;
-      height: 18px;
-      background: var(--border);
-      margin: 0 4px;
-    }
+    .phase-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
     .phase-chip {
       display: inline-flex;
       align-items: center;
@@ -698,7 +682,6 @@
       background: var(--bg-elev); padding: 8px 10px; margin-bottom: 10px;
     }
 
-    /* Objectives */
     .objectives-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
     .obj-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
     .obj-title { font-weight: 700; font-size: 14px; line-height: 1.3; }
@@ -708,7 +691,6 @@
       padding: 2px 7px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elev);
     }
 
-    /* Materials */
     .mat-toolbar {
       display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
       margin-bottom: 12px;
@@ -726,9 +708,7 @@
       padding: 10px 12px;
       margin-bottom: 8px;
     }
-    .mat-top {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
+    .mat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .mat-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .mat-link {
       font-size: 11px; padding: 3px 8px; border-radius: 6px;
@@ -740,7 +720,6 @@
       border: 1px solid var(--border); display: block; cursor: pointer;
     }
 
-    /* To-Dos vertical groups + wide subject drop zones */
     .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
     .pill {
       padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border);
@@ -829,6 +808,43 @@
       border-radius: 5px; background: transparent; cursor: pointer; flex: 0 0 auto;
     }
 
+    .cat-manage-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+      padding: 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      margin-bottom: 8px;
+    }
+    .cat-manage-row input[type="text"] {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 12px;
+    }
+    .cat-manage-row input[type="color"] {
+      width: 36px;
+      height: 30px;
+      padding: 1px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .cat-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 10px 0 12px;
+      font-size: 12px;
+    }
+    .cat-toggles label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
     .focus-grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 14px; }
     .timer-num { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; margin: 14px 0 4px; font-variant-numeric: tabular-nums; }
 
@@ -843,6 +859,7 @@
       border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90vh; overflow-y: auto;
     }
     .modal.wide { max-width: 880px; height: min(86dvh, 760px); display: flex; flex-direction: column; }
+    .modal.cat-modal { max-width: 620px; }
     .preview-frame { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-surface); }
     .preview-img-full { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 8px; }
     .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
@@ -858,6 +875,7 @@
       .content { padding: 18px 16px 40px; }
       .focus-grid { grid-template-columns: 1fr; }
       .mat-search-wrap { max-width: none; width: 100%; }
+      .cat-manage-row { grid-template-columns: 36px 1fr; }
     }
   </style>
 </head>
@@ -1022,7 +1040,8 @@
             <span class="page-sub" id="todoMeta"></span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <button type="button" id="todoSortImportanceBtn">Wichtigkeit ↓</button>
+            <button type="button" id="openTodoCustomizeBtn">Kategorien</button>
+            <button type="button" id="todoSortImportanceBtn">Reihenfolge ↓</button>
             <button class="primary" id="openTodoModalBtn">+ Neues To-Do</button>
           </div>
         </div>
@@ -1112,6 +1131,33 @@
     </div>
   </div>
 
+  <!-- Todo Categories & Customization Modal -->
+  <div class="backdrop" id="todoCustomizeModal">
+    <div class="modal cat-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;" id="todoCatModalTitle">Kategorien & Layout</h3>
+        <button type="button" onclick="closeModalById('todoCustomizeModal')">×</button>
+      </div>
+      <div class="cat-toggles">
+        <label><input type="checkbox" id="prefShowSubject" /> <span id="prefShowSubjectLabel">Fach</span></label>
+        <label><input type="checkbox" id="prefShowWhen" /> <span id="prefShowWhenLabel">Zeit</span></label>
+        <label><input type="checkbox" id="prefShowHours" /> <span id="prefShowHoursLabel">Stunden</span></label>
+        <label><input type="checkbox" id="prefShowColor" /> <span id="prefShowColorLabel">Farbe</span></label>
+      </div>
+      <div id="catManageList"></div>
+      <form id="addTodoCatForm" style="display:grid;grid-template-columns:36px 1fr 1fr auto;gap:6px;margin-top:8px;">
+        <input type="color" id="newCatColor" value="#8c7a6b" style="width:36px;height:34px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;" />
+        <input type="text" id="newCatName" placeholder="Neue Kategorie..." style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
+        <input type="text" id="newCatSub" placeholder="Untertitel (optional)" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
+        <button type="submit" class="primary">+</button>
+      </form>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;">
+        <button type="button" id="resetTodoCatsBtn" data-i18n="clearFilters">Zurücksetzen</button>
+        <button type="button" class="primary" onclick="closeModalById('todoCustomizeModal')" data-i18n="save">Speichern</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Objective Modal -->
   <div class="backdrop" id="objModal">
     <div class="modal">
@@ -1159,7 +1205,7 @@
           <select id="schedEditSubject"></select>
         </div>
         <div class="field">
-          <label id="schedEditQuadLabel">Wichtigkeit</label>
+          <label id="schedEditQuadLabel">Kategorie</label>
           <select id="schedEditQuad"></select>
         </div>
       </div>
@@ -1373,7 +1419,7 @@
       </div>
       <div class="row-2">
         <div class="field">
-          <label data-i18n="importance">Wichtigkeit</label>
+          <label data-i18n="category">Kategorie</label>
           <select id="newTodoQuad"></select>
         </div>
         <div class="field"><label id="todoColorLabel">Farbe</label><input id="newTodoColor" type="color" value="#b85d79" style="height:38px;padding:2px;" /></div>
@@ -1403,7 +1449,10 @@
       de: {
         calendar: "Kalender", subjects: "Fächer", materials: "Materialien", todos: "To-Dos", objectives: "Ziele", focus: "Fokus",
         semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht",
-        openTodos: "offen", importanceDesc: "Wichtigkeit ↓", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
+        openTodos: "offen", orderDesc: "Reihenfolge ↓", orderAsc: "Reihenfolge ↑", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
+        categoriesBtn: "Kategorien", catModalTitle: "Kategorien & Layout", category: "Kategorie",
+        newCatPlaceholder: "Neue Kategorie...", newCatSubPlaceholder: "Untertitel (optional)",
+        showSubject: "Fach", showWhen: "Zeit", showHours: "Stunden", showColor: "Farbe",
         editTodo: "To-Do bearbeiten", title: "Titel", subject: "Fach", importance: "Wichtigkeit",
         date: "Datum", todayBtn: "Heute", time: "Uhrzeit (15m, 24h)", duration: "Dauer (h, 15m)", cancel: "Abbrechen", save: "Speichern",
         delete: "Löschen", add: "Hinzufügen", apply: "Übernehmen", download: "Download", preview: "Vorschau",
@@ -1431,7 +1480,6 @@
         objModalTitle: "Ziel", objProgress: "Fortschritt (%)", objStatus: "Status", objNotes: "Notizen",
         objActive: "Aktiv", objDone: "Erreicht", objPaused: "Pausiert", noObjectives: "Noch keine Ziele angelegt.",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
-        quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später",
         bufferDay: "Puffer", freeDay: "Freizeit", halfDaysAvailable: "Halbtage",
         tippLabel: "Tipp",
         tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen. Danach über die Auswahl hovern zum Zuweisen oder Löschen (auch Entf/Backspace).",
@@ -1440,7 +1488,10 @@
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", objectives: "Objectives", focus: "Focus",
         semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview",
-        openTodos: "open", importanceDesc: "Importance ↓", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
+        openTodos: "open", orderDesc: "Order ↓", orderAsc: "Order ↑", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
+        categoriesBtn: "Categories", catModalTitle: "Categories & layout", category: "Category",
+        newCatPlaceholder: "New category...", newCatSubPlaceholder: "Subtitle (optional)",
+        showSubject: "Subject", showWhen: "Time", showHours: "Hours", showColor: "Color",
         editTodo: "Edit To-Do", title: "Title", subject: "Subject", importance: "Importance",
         date: "Date", todayBtn: "Today", time: "Time (15m, 24h)", duration: "Duration (h, 15m)", cancel: "Cancel", save: "Save",
         delete: "Delete", add: "Add", apply: "Apply", download: "Download", preview: "Preview",
@@ -1448,7 +1499,7 @@
         focusBlockLabel: "WORK BLOCK", noBlock: "No work block yet today.", noTodos: "No to-dos.",
         themeLight: "Light", themeDark: "Dark", sortPrefix: "Sort",
         newSubject: "+ New subject", newExam: "+ Exam", newResource: "+ New resource", newTodo: "+ New to-do", newObjective: "+ New objective",
-        searchPlaceholder: "Search...", clearFilters: "Clear", quickTodoPlaceholder: "New to-do...",
+        searchPlaceholder: "Search...", clearFilters: "Reset", quickTodoPlaceholder: "New to-do...",
         sortNewest: "Newest", sortRelevance: "Relevance", sortSize: "Size", sortTitle: "Title",
         relHigh: "High", relMedium: "Medium", relLow: "Low",
         startTimer: "▶ Start", pauseTimer: "❚❚ Pause", resetTimer: "Reset",
@@ -1468,7 +1519,6 @@
         objModalTitle: "Objective", objProgress: "Progress (%)", objStatus: "Status", objNotes: "Notes",
         objActive: "Active", objDone: "Completed", objPaused: "Paused", noObjectives: "No objectives yet.",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
-        quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later",
         bufferDay: "Buffer", freeDay: "Free time", halfDaysAvailable: "Half-days",
         tippLabel: "Tipp",
         tippText: "Hold Shift and click or drag half-days to select multiple. Then hover over the selection to assign or delete (or press Delete/Backspace).",
@@ -1476,19 +1526,20 @@
       }
     };
 
-    const QUAD_IMPORTANCE_RANK = { do_first: 4, schedule: 3, do_quickly: 2, later: 1 };
-    const QUAD_DEFS = {
-      do_first: { de: ["Sofort erledigen", "DRINGEND · WICHTIG"], en: ["Do first", "URGENT · IMPORTANT"] },
-      schedule: { de: ["Einplanen", "NICHT DRINGEND · WICHTIG"], en: ["Schedule", "NOT URGENT · IMPORTANT"] },
-      do_quickly: { de: ["Schnell erledigen", "DRINGEND · NICHT WICHTIG"], en: ["Do quickly", "URGENT · NOT IMPORTANT"] },
-      later: { de: ["Später", "NICHT DRINGEND · NICHT WICHTIG"], en: ["Later", "NOT URGENT · NOT IMPORTANT"] }
-    };
+    const DEFAULT_CATEGORIES = [
+      { id: "do_first", de: "Sofort erledigen", en: "Do first", subDe: "DRINGEND · WICHTIG", subEn: "URGENT · IMPORTANT", color: "#8c3b55" },
+      { id: "schedule", de: "Einplanen", en: "Schedule", subDe: "NICHT DRINGEND · WICHTIG", subEn: "NOT URGENT · IMPORTANT", color: "#7a5c78" },
+      { id: "do_quickly", de: "Schnell erledigen", en: "Do quickly", subDe: "DRINGEND · NICHT WICHTIG", subEn: "URGENT · NOT IMPORTANT", color: "#9c7c8e" },
+      { id: "later", de: "Später", en: "Later", subDe: "NICHT DRINGEND · NICHT WICHTIG", subEn: "NOT URGENT · NOT IMPORTANT", color: "#888a8f" }
+    ];
 
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
       todoPaletteColor: "#b85d79",
       bufferColor: "",
-      quadOrder: ["do_first", "schedule", "do_quickly", "later"],
+      todoCategories: structuredClone(DEFAULT_CATEGORIES),
+      todoPrefs: { showSubject: true, showWhen: true, showHours: true, showColor: true },
+      quadOrder: DEFAULT_CATEGORIES.map(c => c.id),
       subjectSortMode: "manual",
       activeSemesterId: "",
       semesters: {},
@@ -1516,7 +1567,7 @@
     let tippOpen = false;
     let todoFilter = "ALL";
     let todoSortByImportance = true;
-    let collapsedQuads = { do_first: false, schedule: false, do_quickly: false, later: false };
+    let collapsedQuads = {};
     let matSubjectFilter = "ALL";
     let matSearchQuery = "";
     let previewState = { storagePath: "", fileName: "", fileType: "" };
@@ -1534,7 +1585,6 @@
     const signedUrlCache = new Map();
     let syncTimer = null, pendingCloudSync = false, isSyncing = false, isApplyingRemote = false, isSigningOut = false, syncMessage = "";
 
-    /* Hold-Shift multi-select half-days + hover action popover */
     let shiftSelecting = false;
     let dragSelecting = false;
     let selectedHalfKeys = new Set();
@@ -1548,6 +1598,29 @@
       const el = document.getElementById(inputId);
       if (el) el.value = toIso(new Date());
     };
+
+    function getCategory(id) {
+      return (db.todoCategories || []).find(c => c.id === id) || db.todoCategories?.[0] || DEFAULT_CATEGORIES[0];
+    }
+    function getCategoryLabel(cat) {
+      if (!cat) return "";
+      return currentLang === "en" ? (cat.en || cat.de || cat.id) : (cat.de || cat.en || cat.id);
+    }
+    function getCategorySub(cat) {
+      if (!cat) return "";
+      return currentLang === "en" ? (cat.subEn || cat.subDe || "") : (cat.subDe || cat.subEn || "");
+    }
+    function getOrderedCategories() {
+      const byId = new Map((db.todoCategories || []).map(c => [c.id, c]));
+      const order = Array.isArray(db.quadOrder) && db.quadOrder.length ? db.quadOrder : [...byId.keys()];
+      const seen = new Set();
+      const out = [];
+      order.forEach(id => {
+        if (byId.has(id) && !seen.has(id)) { seen.add(id); out.push(byId.get(id)); }
+      });
+      byId.forEach((cat, id) => { if (!seen.has(id)) out.push(cat); });
+      return out;
+    }
 
     function hexToRgb(hex) {
       const clean = String(hex || "#b85d79").replace("#", "");
@@ -1694,6 +1767,7 @@
     function deleteSelectedHalfBlocks() {
       if (!selectedHalfKeys.size) return;
       const keys = Array.from(selectedHalfKeys);
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       keys.forEach(k => {
         const slot = db.slots[k];
         if (slot?.todos?.length) {
@@ -1707,7 +1781,7 @@
                 title,
                 hours: roundQuarter(item.hours || 1),
                 subjectId: item.subjectId || slot.subjectId || "",
-                quad: item.quad || "schedule",
+                quad: item.quad || fallbackCat,
                 done: !!item.done
               });
             }
@@ -1742,9 +1816,10 @@
       const poolIdx = db.todos.findIndex(item => item.id === todoId);
       if (poolIdx === -1) return;
       const item = db.todos[poolIdx];
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       applyAssignmentToSelected((k) => {
         const slot = ensureSlot(k);
-        slot.todos.push({ id: item.id, title: item.title, text: item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || "schedule", done: !!item.done });
+        slot.todos.push({ id: item.id, title: item.title, text: item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || fallbackCat, done: !!item.done });
       });
       db.todos.splice(poolIdx, 1);
       saveDb();
@@ -1755,9 +1830,10 @@
       const title = inp.value.trim();
       if (!title) return;
       const newId = "t_" + Date.now();
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       applyAssignmentToSelected((k) => {
         const slot = ensureSlot(k);
-        slot.todos.push({ id: newId + "_" + k, title, text: title, hours: 1, subjectId: slot.subjectId || db.subjects[0]?.id || "", quad: "schedule", done: false });
+        slot.todos.push({ id: newId + "_" + k, title, text: title, hours: 1, subjectId: slot.subjectId || db.subjects[0]?.id || "", quad: fallbackCat, done: false });
       });
       inp.value = "";
     };
@@ -1767,15 +1843,11 @@
       if (e.target.closest("button, input, label")) return;
       e.preventDefault();
       dragSelecting = true;
-      if (selectedHalfKeys.has(key) && selectedHalfKeys.size > 1) {
-        selectedHalfKeys.delete(key);
-      } else {
-        selectedHalfKeys.add(key);
-      }
+      if (selectedHalfKeys.has(key) && selectedHalfKeys.size > 1) selectedHalfKeys.delete(key);
+      else selectedHalfKeys.add(key);
       hoverMenuAnchorRect = e.currentTarget.getBoundingClientRect();
       renderCalendar();
     };
-
     window.onHalfSlotMouseEnter = (e, key) => {
       if (dragSelecting && shiftSelecting) {
         selectedHalfKeys.add(key);
@@ -1783,30 +1855,18 @@
         renderCalendar();
         return;
       }
-      if (selectedHalfKeys.has(key)) {
-        showHoverMenuForKey(key, e.currentTarget);
-      }
+      if (selectedHalfKeys.has(key)) showHoverMenuForKey(key, e.currentTarget);
     };
-
-    window.onHalfSlotMouseLeave = (key) => {
-      if (selectedHalfKeys.has(key)) scheduleHideHoverMenu();
-    };
-
+    window.onHalfSlotMouseLeave = (key) => { if (selectedHalfKeys.has(key)) scheduleHideHoverMenu(); };
     window.onHalfSlotClick = (e, key, modalTitle) => {
-      if (shiftSelecting || selectedHalfKeys.size) {
-        e.stopPropagation();
-        return;
-      }
+      if (shiftSelecting || selectedHalfKeys.size) { e.stopPropagation(); return; }
       openSlotModal(key, modalTitle);
     };
 
     document.addEventListener("mouseup", () => {
       if (dragSelecting) {
         dragSelecting = false;
-        if (selectedHalfKeys.size && hoverMenuAnchorRect) {
-          refreshHoverMenuContent();
-          positionHoverMenu();
-        }
+        if (selectedHalfKeys.size && hoverMenuAnchorRect) { refreshHoverMenuContent(); positionHoverMenu(); }
       }
     });
 
@@ -1822,27 +1882,17 @@
         deleteSelectedHalfBlocks();
         return;
       }
-      if (e.key === "Escape" && selectedHalfKeys.size) {
-        clearSelectionState();
-        renderCalendar();
-      }
+      if (e.key === "Escape" && selectedHalfKeys.size) { clearSelectionState(); renderCalendar(); }
     });
     document.addEventListener("keyup", (e) => {
       if (e.key === "Shift") {
         shiftSelecting = false;
         dragSelecting = false;
         document.body.classList.remove("shift-selecting");
-        if (selectedHalfKeys.size && hoverMenuAnchorRect) {
-          refreshHoverMenuContent();
-          positionHoverMenu();
-        }
+        if (selectedHalfKeys.size && hoverMenuAnchorRect) { refreshHoverMenuContent(); positionHoverMenu(); }
       }
     });
-    window.addEventListener("blur", () => {
-      shiftSelecting = false;
-      dragSelecting = false;
-      document.body.classList.remove("shift-selecting");
-    });
+    window.addEventListener("blur", () => { shiftSelecting = false; dragSelecting = false; document.body.classList.remove("shift-selecting"); });
 
     function applyWeekOverviewCollapsed() {
       const card = document.getElementById("weekOverviewCard");
@@ -1876,6 +1926,13 @@
       if (prev !== undefined && prev !== null) selectEl.value = prev;
     }
 
+    function rebuildCategorySelects() {
+      const cats = getOrderedCategories();
+      const opts = cats.map(c => [c.id, getCategoryLabel(c)]);
+      syncSelectOptions(document.getElementById("schedEditQuad"), opts);
+      syncSelectOptions(document.getElementById("newTodoQuad"), opts);
+    }
+
     function applyLanguage(lang) {
       currentLang = lang === "en" ? "en" : "de";
       localStorage.setItem(LANG_KEY, currentLang);
@@ -1898,6 +1955,14 @@
       document.getElementById("openExamModalBtn").textContent = t("newExam");
       document.getElementById("addMatBtn").textContent = t("newResource");
       document.getElementById("openTodoModalBtn").textContent = t("newTodo");
+      document.getElementById("openTodoCustomizeBtn").textContent = t("categoriesBtn");
+      document.getElementById("todoCatModalTitle").textContent = t("catModalTitle");
+      document.getElementById("newCatName").placeholder = t("newCatPlaceholder");
+      document.getElementById("newCatSub").placeholder = t("newCatSubPlaceholder");
+      document.getElementById("prefShowSubjectLabel").textContent = t("showSubject");
+      document.getElementById("prefShowWhenLabel").textContent = t("showWhen");
+      document.getElementById("prefShowHoursLabel").textContent = t("showHours");
+      document.getElementById("prefShowColorLabel").textContent = t("showColor");
       document.getElementById("openObjModalBtn").textContent = t("newObjective");
       document.getElementById("matSearchInput").placeholder = t("searchPlaceholder");
       document.getElementById("matClearFiltersBtn").textContent = t("clearFilters");
@@ -1920,21 +1985,17 @@
       document.getElementById("focusTodayTitle").textContent = t("today");
       document.getElementById("timerToggleBtn").textContent = timerRunning ? t("pauseTimer") : t("startTimer");
       document.getElementById("timerResetBtn").textContent = t("resetTimer");
-      document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("importanceDesc") : t("manualSort");
+      document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("orderDesc") : t("orderAsc");
       document.getElementById("subjSortToggleBtn").textContent = `${t("sortPrefix")}: ${db.subjectSortMode === "alpha" ? t("alphaSort") : t("manualSort")}`;
 
       document.getElementById("schedEditHeading").textContent = t("editTodo");
       document.getElementById("schedEditTitleLabel").textContent = t("title");
       document.getElementById("schedEditSubjLabel").textContent = t("subject");
-      document.getElementById("schedEditQuadLabel").textContent = t("importance");
+      document.getElementById("schedEditQuadLabel").textContent = t("category");
       document.getElementById("schedEditDateLabel").textContent = t("date");
       document.getElementById("schedEditTimeLabel").textContent = t("time");
       document.getElementById("schedEditHoursLabel").textContent = t("duration");
-      const quadOpts = [
-        ["do_first", t("quadDoFirst")], ["schedule", t("quadSchedule")], ["do_quickly", t("quadDoQuickly")], ["later", t("quadLater")]
-      ];
-      syncSelectOptions(document.getElementById("schedEditQuad"), quadOpts);
-      syncSelectOptions(document.getElementById("newTodoQuad"), quadOpts);
+      rebuildCategorySelects();
 
       document.getElementById("confirmTitle").textContent = t("confirmTitle");
       document.getElementById("matPreviewTitle").textContent = t("preview");
@@ -2015,15 +2076,12 @@
       saveDb(); render();
     };
 
-    function shadeHexByImportance(quad) {
-      const base = db.todoPaletteColor || "#b85d79";
+    function shadeHexByCategory(catId) {
+      const cat = getCategory(catId);
+      const base = cat?.color || db.todoPaletteColor || "#b85d79";
       const { r, g, b } = hexToRgb(base);
-      const rank = QUAD_IMPORTANCE_RANK[quad] || 2;
-      const factor = rank === 4 ? 0.34 : rank === 3 ? 0.56 : rank === 2 ? 0.82 : 1.15;
-      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-      const nr = clamp(r * factor), ng = clamp(g * factor), nb = clamp(b * factor);
-      const lum = (0.2126 * nr + 0.7152 * ng + 0.0722 * nb) / 255;
-      return { bg: `rgba(${nr}, ${ng}, ${nb}, 0.62)`, border: `rgba(${nr}, ${ng}, ${nb}, 0.92)`, fg: lum < 0.48 ? "#ffffff" : "#141413" };
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      return { bg: `rgba(${r}, ${g}, ${b}, 0.62)`, border: `rgba(${r}, ${g}, ${b}, 0.92)`, fg: lum < 0.48 ? "#ffffff" : "#141413" };
     }
 
     function roundQuarter(hours) {
@@ -2081,7 +2139,8 @@
       const { date, part, hour, minute } = parseSlotKey(targetKey);
       if (!date) return;
       const hours = roundQuarter(todo.hours || 1);
-      const cleanTodo = { ...todo, hours, quad: todo.quad || "schedule" };
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      const cleanTodo = { ...todo, hours, quad: todo.quad || fallbackCat };
       purgeTodoEverywhere(cleanTodo.id);
       if (part === "H1" || part === "H2") {
         ensureSlot(`${date}_${part}`).todos.push(cleanTodo);
@@ -2111,7 +2170,21 @@
     function normalizeDb(parsed) {
       const merged = { ...structuredClone(DEFAULT_DATA), ...(parsed || {}) };
       merged.profile = { ...structuredClone(DEFAULT_DATA.profile), ...(parsed?.profile || {}) };
-      merged.quadOrder = Array.isArray(parsed?.quadOrder) && parsed.quadOrder.length === 4 ? parsed.quadOrder : [...DEFAULT_DATA.quadOrder];
+      merged.todoPrefs = { ...structuredClone(DEFAULT_DATA.todoPrefs), ...(parsed?.todoPrefs || {}) };
+      merged.todoCategories = Array.isArray(parsed?.todoCategories) && parsed.todoCategories.length
+        ? parsed.todoCategories.map(c => ({
+            id: c.id || ("cat_" + Math.random().toString(36).slice(2, 7)),
+            de: c.de || c.en || c.id || "Kategorie",
+            en: c.en || c.de || c.id || "Category",
+            subDe: c.subDe || "",
+            subEn: c.subEn || "",
+            color: c.color || merged.todoPaletteColor || "#b85d79"
+          }))
+        : structuredClone(DEFAULT_CATEGORIES);
+      const validIds = new Set(merged.todoCategories.map(c => c.id));
+      const order = Array.isArray(parsed?.quadOrder) ? parsed.quadOrder.filter(id => validIds.has(id)) : [];
+      merged.todoCategories.forEach(c => { if (!order.includes(c.id)) order.push(c.id); });
+      merged.quadOrder = order;
       merged.subjectSortMode = parsed?.subjectSortMode === "alpha" ? "alpha" : "manual";
       merged.todoPaletteColor = parsed?.todoPaletteColor || "#b85d79";
       merged.bufferColor = typeof parsed?.bufferColor === "string" ? parsed.bufferColor : "";
@@ -2226,7 +2299,7 @@
     async function handleSignOut() {
       if (isSigningOut) return; isSigningOut = true;
       try { if (sb) await sb.auth.signOut({ scope: "local" }); } finally {
-        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); weekOffset = 0; applyBufferColor(); render(); closeProfileModal(); isSigningOut = false;
+        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); weekOffset = 0; applyBufferColor(); rebuildCategorySelects(); render(); closeProfileModal(); isSigningOut = false;
       }
     }
     document.getElementById("profileSignOutBtn").onclick = handleSignOut;
@@ -2235,7 +2308,7 @@
       const { data } = await sb.from("user_profiles").select("data, updated_at").eq("user_id", currentUser.id).maybeSingle();
       if (!data?.data) return;
       if (force || (Date.parse(data.updated_at || 0) || 0) > (Date.parse(db.updatedAt || 0) || 0)) {
-        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; applyBufferColor(); render();
+        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; applyBufferColor(); rebuildCategorySelects(); render();
       }
     }
     async function pushProfileToCloud(immediate = false) {
@@ -2459,18 +2532,20 @@
     window.unscheduleTodoToPool = (todoId, fallbackItem = null) => {
       const found = todoId ? findTodoByIdInSlots(todoId) : null; const src = found?.todo || fallbackItem; if (!src && !todoId) return;
       const id = src?.id || todoId, title = src?.title || src?.text || t("defaultTodoTitle"), existingPool = db.todos.find(t => t.id === id);
-      const poolItem = { id, title, hours: roundQuarter(src?.hours ?? existingPool?.hours ?? 1), subjectId: src?.subjectId ?? existingPool?.subjectId ?? "", quad: src?.quad ?? existingPool?.quad ?? "schedule", done: !!(src?.done ?? existingPool?.done) };
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      const poolItem = { id, title, hours: roundQuarter(src?.hours ?? existingPool?.hours ?? 1), subjectId: src?.subjectId ?? existingPool?.subjectId ?? "", quad: src?.quad ?? existingPool?.quad ?? fallbackCat, done: !!(src?.done ?? existingPool?.done) };
       if (id) purgeTodoEverywhere(id); db.todos = db.todos.filter(t => t.id !== id); db.todos.unshift(poolItem); saveDb(); render();
     };
 
     window.openScheduleEditModal = (todoId) => {
+      rebuildCategorySelects();
       const found = findTodoByIdInSlots(todoId), poolItem = db.todos.find(t => t.id === todoId), item = found?.todo || poolItem; if (!item) return;
       const parsed = found ? parseSlotKey(found.key) : { date: getCurrentSem()?.startDate || toIso(new Date()), hour: 9, minute: 0 };
       const startMins = Number.isFinite(item.startMinutes) ? item.startMinutes : ((parsed.hour ?? 9) * 60 + (parsed.minute || 0));
       schedEditTarget = { id: todoId, item };
       document.getElementById("schedEditTitle").value = item.title || item.text || "";
       const subjSel = document.getElementById("schedEditSubject"); subjSel.innerHTML = `<option value="">–</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); subjSel.value = item.subjectId || "";
-      document.getElementById("schedEditQuad").value = item.quad || "schedule";
+      document.getElementById("schedEditQuad").value = item.quad || getOrderedCategories()[0]?.id || "schedule";
       document.getElementById("schedEditDate").value = parsed.date || toIso(new Date());
       populateTimeSelect(document.getElementById("schedEditTime"), startMins);
       document.getElementById("schedEditHours").value = String(roundQuarter(item.hours || 1));
@@ -2496,7 +2571,7 @@
       e.preventDefault(); e.stopPropagation(); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
       let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
       dragPayload = null; if (!payload) return;
-      if (payload.type === "quad_order" && payload.quad !== targetQuad) { const arr = [...db.quadOrder]; const fromIdx = arr.indexOf(payload.quad), toIdx = arr.indexOf(targetQuad); if (fromIdx !== -1 && toIdx !== -1) { arr.splice(fromIdx, 1); arr.splice(toIdx, 0, payload.quad); db.quadOrder = arr; saveDb(); renderTodos(); } return; }
+      if (payload.type === "quad_order" && payload.quad !== targetQuad) { const arr = getOrderedCategories().map(c => c.id); const fromIdx = arr.indexOf(payload.quad), toIdx = arr.indexOf(targetQuad); if (fromIdx !== -1 && toIdx !== -1) { arr.splice(fromIdx, 1); arr.splice(toIdx, 0, payload.quad); db.quadOrder = arr; saveDb(); renderTodos(); } return; }
       if (payload.todoId) { updateTodoInAllLocations(payload.todoId, t => { t.quad = targetQuad; }); saveDb(); renderTodos(); renderCalendar(); }
     };
     window.onSubjectDrop = (e, subjectId) => {
@@ -2509,8 +2584,9 @@
       e.preventDefault(); e.stopPropagation(); document.querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over"));
       let payload = dragPayload; if (!payload) { try { payload = JSON.parse(e.dataTransfer.getData("text/plain")); } catch (_) {} }
       dragPayload = null; if (!payload) return;
-      if (payload.type === "pool_todo") { const idx = db.todos.findIndex(t => t.id === payload.todoId); if (idx === -1 || toKey === "__POOL__") return; const item = db.todos[idx]; placeTodoInCalendar(toKey, { id: item.id, title: item.title, text: item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || "schedule", done: !!item.done }); db.todos.splice(idx, 1); }
-      else if (payload.type === "slot_todo") { const src = db.slots[payload.fromKey], item = src?.todos?.[payload.todoIndex]; if (!item) return; const todoId = item.id || `${payload.fromKey}_${payload.todoIndex}`; purgeTodoEverywhere(todoId); if (toKey === "__POOL__") db.todos.unshift({ id: todoId, title: item.text || item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || "schedule", done: !!item.done }); else placeTodoInCalendar(toKey, { ...item, id: todoId, title: item.text || item.title, text: item.text || item.title }); }
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      if (payload.type === "pool_todo") { const idx = db.todos.findIndex(t => t.id === payload.todoId); if (idx === -1 || toKey === "__POOL__") return; const item = db.todos[idx]; placeTodoInCalendar(toKey, { id: item.id, title: item.title, text: item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || fallbackCat, done: !!item.done }); db.todos.splice(idx, 1); }
+      else if (payload.type === "slot_todo") { const src = db.slots[payload.fromKey], item = src?.todos?.[payload.todoIndex]; if (!item) return; const todoId = item.id || `${payload.fromKey}_${payload.todoIndex}`; purgeTodoEverywhere(todoId); if (toKey === "__POOL__") db.todos.unshift({ id: todoId, title: item.text || item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || fallbackCat, done: !!item.done }); else placeTodoInCalendar(toKey, { ...item, id: todoId, title: item.text || item.title, text: item.text || item.title }); }
       else if (payload.type === "slot" && toKey !== "__POOL__" && payload.fromKey !== toKey) { const src = db.slots[payload.fromKey]; if (!src) return; const dst = db.slots[toKey]; db.slots[toKey] = src; if (dst) db.slots[payload.fromKey] = dst; else delete db.slots[payload.fromKey]; }
       saveDb(); render();
     };
@@ -2523,7 +2599,7 @@
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
     window.jumpToWeekHours = (wIdx) => { weekOffset = wIdx; setCalMode("hours"); };
 
-    document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"); const title = inp.value.trim(); if (!title) return; db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: db.subjects[0]?.id || "", quad: "schedule", done: false }); inp.value = ""; hInp.value = "1"; saveDb(); render(); };
+    document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"); const title = inp.value.trim(); if (!title) return; const fallbackCat = getOrderedCategories()[0]?.id || "schedule"; db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: db.subjects[0]?.id || "", quad: fallbackCat, done: false }); inp.value = ""; hInp.value = "1"; saveDb(); render(); };
     function renderCalendarTodoStrip() { const openUnscheduled = db.todos.filter(t => !t.done).length; document.getElementById("calTodoSummary").textContent = ` · ${openUnscheduled} ${t("openTodos")}`; const pool = document.getElementById("calTodoPool"); if (!db.todos.length) { pool.innerHTML = `<span class="cal-todo-meta">${t("noTodos")}</span>`; return; } pool.innerHTML = db.todos.map(tItem => `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`).join(""); }
 
     function getPhaseTimelineRange(sem) {
@@ -2587,9 +2663,7 @@
         const startIso = toIso(wStart), endIso = toIso(wEnd);
         let halfPlanned = 0;
         for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); ["H1", "H2"].forEach(h => { const s = getHalfSlot(iso, h); if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; }); }
-        const weekExams = db.exams
-          .filter(ex => ex.date >= startIso && ex.date <= endIso)
-          .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+        const weekExams = db.exams.filter(ex => ex.date >= startIso && ex.date <= endIso).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
         const examsHtml = weekExams.length
           ? `<div class="week-ov-exams">` + weekExams.map(ex => {
               const s = getSubj(ex.subjectId);
@@ -2603,14 +2677,11 @@
 
     function renderTodoListHtml(key, todos) {
       if (!todos?.length) return "";
-      return `<div class="slot-todos">` + todos.map((tItem, idx) => { const pal = shadeHexByImportance(tItem.quad || "schedule"); return `<div class="slot-todo ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border:1px solid ${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(tItem.id || "")}')"><label onclick="event.stopPropagation()"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(tItem.id || "")}',this.checked)" /><span>${esc(tItem.text || tItem.title)}</span></label><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();deleteSlotTodo('${key}',${idx})">×</button></div>`; }).join("") + `</div>`;
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      return `<div class="slot-todos">` + todos.map((tItem, idx) => { const pal = shadeHexByCategory(tItem.quad || fallbackCat); return `<div class="slot-todo ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border:1px solid ${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(tItem.id || "")}')"><label onclick="event.stopPropagation()"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(tItem.id || "")}',this.checked)" /><span>${esc(tItem.text || tItem.title)}</span></label><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();deleteSlotTodo('${key}',${idx})">×</button></div>`; }).join("") + `</div>`;
     }
 
-    window.toggleTippPanel = (e) => {
-      e.stopPropagation();
-      tippOpen = !tippOpen;
-      renderCalendar();
-    };
+    window.toggleTippPanel = (e) => { e.stopPropagation(); tippOpen = !tippOpen; renderCalendar(); };
 
     function renderCalendar() {
       if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
@@ -2652,8 +2723,9 @@
       days.forEach(d => { blobsByDay[d.iso] = []; });
       Object.entries(db.slots).forEach(([key, slot]) => { if (isHalfSlotKey(key) || !slot) return; const { date, hour, minute } = parseSlotKey(key); if (!blobsByDay[date] || hour === null) return; const startMins = hour * 60 + minute; (slot.todos || []).forEach((tItem, idx) => { const dur = roundQuarter(tItem.hours || 1); blobsByDay[date].push({ key, idx, todo: tItem, subj: getSubj(slot.subjectId), startMins, endMins: startMins + dur * 60, dur, col: 0, cols: 1 }); }); });
       days.forEach(d => { const list = blobsByDay[d.iso].sort((a, b) => a.startMins - b.startMins); list.forEach((b, i) => { const overlapping = list.filter((o, j) => j !== i && o.startMins < b.endMins && o.endMins > b.startMins); const usedCols = new Set(overlapping.map(o => o.col)); let c = 0; while (usedCols.has(c)) c++; b.col = c; const maxCols = Math.max(c + 1, ...overlapping.map(o => o.col + 1)); b.cols = maxCols; overlapping.forEach(o => { o.cols = Math.max(o.cols, maxCols); }); }); });
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       let html = `<div class="hours-toolbar"><div><strong>W${String(safeOffset + 1).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</strong></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">←</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">→</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
-      hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const baseMins = h * 60, cellKey = minutesToKey(d.iso, baseMins); const matching = (blobsByDay[d.iso] || []).filter(b => b.startMins >= baseMins && b.startMins < baseMins + 60); html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${cellKey}')" onclick="openSlotModal('${cellKey}','${d.iso} · ${hh}:00')"><div class="quarter-lines"><i></i><i></i><i></i><i></i></div>`; matching.forEach(b => { const topPx = Math.round(((b.startMins - baseMins) / 60) * HOUR_ROW_PX) + 1, heightPx = Math.max(20, Math.round(b.dur * HOUR_ROW_PX) - 2), widthPct = 100 / b.cols, leftPct = b.col * widthPct, pal = shadeHexByImportance(b.todo?.quad || "schedule"), title = b.todo?.text || b.todo?.title || t("defaultTodoTitle"), todoId = b.todo?.id || ""; const overlapCls = b.cols > 1 ? "overlapping" : ""; html += `<div class="hour-blob ${overlapCls}" title="${esc(title)}" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 1px);width:calc(${widthPct}% - 2px);background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${b.key}',${Math.max(0, b.idx)})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(todoId)}')"><div class="slot-head"><span class="slot-subj" style="${b.todo?.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${esc(title)}</span><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();unscheduleTodoToPool('${esc(todoId)}')">×</button></div></div>`; }); html += `</td>`; }); html += `</tr>`; });
+      hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const baseMins = h * 60, cellKey = minutesToKey(d.iso, baseMins); const matching = (blobsByDay[d.iso] || []).filter(b => b.startMins >= baseMins && b.startMins < baseMins + 60); html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${cellKey}')" onclick="openSlotModal('${cellKey}','${d.iso} · ${hh}:00')"><div class="quarter-lines"><i></i><i></i><i></i><i></i></div>`; matching.forEach(b => { const topPx = Math.round(((b.startMins - baseMins) / 60) * HOUR_ROW_PX) + 1, heightPx = Math.max(20, Math.round(b.dur * HOUR_ROW_PX) - 2), widthPct = 100 / b.cols, leftPct = b.col * widthPct, pal = shadeHexByCategory(b.todo?.quad || fallbackCat), title = b.todo?.text || b.todo?.title || t("defaultTodoTitle"), todoId = b.todo?.id || ""; const overlapCls = b.cols > 1 ? "overlapping" : ""; html += `<div class="hour-blob ${overlapCls}" title="${esc(title)}" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 1px);width:calc(${widthPct}% - 2px);background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${b.key}',${Math.max(0, b.idx)})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(todoId)}')"><div class="slot-head"><span class="slot-subj" style="${b.todo?.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${esc(title)}</span><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();unscheduleTodoToPool('${esc(todoId)}')">×</button></div></div>`; }); html += `</td>`; }); html += `</tr>`; });
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
 
@@ -2670,7 +2742,7 @@
     };
     window.closeSlotModal = () => document.getElementById("slotModal").classList.remove("open");
     function renderDraftTodos() { document.getElementById("slotTodoList").innerHTML = (draftSlot.todos || []).map((tItem, i) => `<div class="todo-row" style="background:var(--bg-elev);"><label style="display:flex;align-items:center;gap:6px;flex:1;"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="draftSlot.todos[${i}].done=this.checked;renderDraftTodos()" /><span>${esc(tItem.text || tItem.title)}</span></label><button onclick="draftSlot.todos.splice(${i},1);renderDraftTodos()">×</button></div>`).join(""); }
-    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"), hInp = document.getElementById("slotNewTodoHours"); const val = inp.value.trim(); if (!val) return; draftSlot.todos.push({ id: "t_" + Date.now(), title: val, text: val, hours: roundQuarter(hInp.value), subjectId: document.getElementById("slotSubjSelect").value, quad: "schedule", done: false }); inp.value = ""; hInp.value = "1"; renderDraftTodos(); };
+    document.getElementById("slotAddTodoBtn").onclick = () => { const inp = document.getElementById("slotNewTodo"), hInp = document.getElementById("slotNewTodoHours"); const val = inp.value.trim(); if (!val) return; const fallbackCat = getOrderedCategories()[0]?.id || "schedule"; draftSlot.todos.push({ id: "t_" + Date.now(), title: val, text: val, hours: roundQuarter(hInp.value), subjectId: document.getElementById("slotSubjSelect").value, quad: fallbackCat, done: false }); inp.value = ""; hInp.value = "1"; renderDraftTodos(); };
     document.getElementById("slotSaveBtn").onclick = () => { draftSlot.subjectId = document.getElementById("slotSubjSelect").value; draftSlot.note = document.getElementById("slotNoteInput").value.trim(); const prev = db.slots[editingKey]?.todos || []; prev.forEach(pt => { if (pt.id && !draftSlot.todos.some(nt => nt.id === pt.id)) purgeTodoEverywhere(pt.id); }); if (!draftSlot.subjectId && !draftSlot.note && !draftSlot.todos.length) delete db.slots[editingKey]; else { db.slots[editingKey] = draftSlot; draftSlot.todos.forEach(tItem => placeTodoInCalendar(editingKey, tItem)); } saveDb(); closeSlotModal(); render(); };
     document.getElementById("slotClearBtn").onclick = () => { (db.slots[editingKey]?.todos || []).forEach(pt => { if (pt.id) purgeTodoEverywhere(pt.id); }); delete db.slots[editingKey]; saveDb(); closeSlotModal(); render(); };
 
@@ -2697,26 +2769,116 @@
     document.getElementById("matSaveBtn").onclick = async () => { const title = document.getElementById("matTitleInput").value.trim(); if (!title || !db.subjects.length) return; db.materials.unshift({ id: "m_" + Date.now(), subjectId: document.getElementById("matSubjSelect").value, title, relevance: document.getElementById("matRelSelect").value, createdAt: new Date().toISOString() }); saveDb(); closeMatModal(); renderMaterials(); };
     window.deleteMaterial = (id) => { db.materials = db.materials.filter(m => m.id !== id); saveDb(); renderMaterials(); };
 
+    /* Todo Categories & Layout Customizer */
+    function renderCategoryManager() {
+      const prefs = db.todoPrefs || DEFAULT_DATA.todoPrefs;
+      document.getElementById("prefShowSubject").checked = prefs.showSubject !== false;
+      document.getElementById("prefShowWhen").checked = prefs.showWhen !== false;
+      document.getElementById("prefShowHours").checked = prefs.showHours !== false;
+      document.getElementById("prefShowColor").checked = prefs.showColor !== false;
+
+      const cats = getOrderedCategories();
+      document.getElementById("catManageList").innerHTML = cats.map((c, idx) => `
+        <div class="cat-manage-row">
+          <input type="color" value="${esc(c.color || "#b85d79")}" onchange="updateTodoCategory('${esc(c.id)}','color',this.value)" />
+          <input type="text" value="${esc(getCategoryLabel(c))}" onchange="renameTodoCategory('${esc(c.id)}',this.value)" />
+          <input type="text" value="${esc(getCategorySub(c))}" placeholder="${esc(t("newCatSubPlaceholder"))}" onchange="updateTodoCategorySub('${esc(c.id)}',this.value)" />
+          <div style="display:flex;gap:4px;">
+            <button type="button" ${idx === 0 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',-1)">↑</button>
+            <button type="button" ${idx === cats.length - 1 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',1)">↓</button>
+            <button type="button" class="icon-del" onclick="deleteTodoCategory('${esc(c.id)}')">×</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.updateTodoCategory = (id, field, value) => {
+      const c = db.todoCategories.find(x => x.id === id); if (!c) return;
+      c[field] = value; saveDb(); renderTodos(); renderCalendar();
+    };
+    window.renameTodoCategory = (id, value) => {
+      const v = value.trim(); if (!v) return;
+      const c = db.todoCategories.find(x => x.id === id); if (!c) return;
+      c[currentLang === "en" ? "en" : "de"] = v;
+      if (!c.de) c.de = v; if (!c.en) c.en = v;
+      saveDb(); rebuildCategorySelects(); renderTodos(); renderCategoryManager();
+    };
+    window.updateTodoCategorySub = (id, value) => {
+      const c = db.todoCategories.find(x => x.id === id); if (!c) return;
+      c[currentLang === "en" ? "subEn" : "subDe"] = value.trim();
+      saveDb(); renderTodos();
+    };
+    window.moveTodoCategory = (id, delta) => {
+      const order = getOrderedCategories().map(c => c.id);
+      const idx = order.indexOf(id); if (idx === -1) return;
+      const next = idx + delta; if (next < 0 || next >= order.length) return;
+      order.splice(idx, 1); order.splice(next, 0, id);
+      db.quadOrder = order; saveDb(); renderCategoryManager(); renderTodos();
+    };
+    window.deleteTodoCategory = async (id) => {
+      const cat = getCategory(id);
+      const ok = await openConfirmModal({ message: `${t("delete")} "${getCategoryLabel(cat)}"?` });
+      if (!ok) return;
+      const remaining = getOrderedCategories().filter(c => c.id !== id);
+      const fallback = remaining[0]?.id || "";
+      db.todos.forEach(item => { if (item.quad === id) item.quad = fallback; });
+      Object.values(db.slots).forEach(slot => { (slot?.todos || []).forEach(item => { if (item.quad === id) item.quad = fallback; }); });
+      db.todoCategories = remaining;
+      db.quadOrder = remaining.map(c => c.id);
+      delete collapsedQuads[id];
+      saveDb(); rebuildCategorySelects(); renderCategoryManager(); renderTodos(); renderCalendar();
+    };
+    document.getElementById("addTodoCatForm").onsubmit = (e) => {
+      e.preventDefault();
+      const nameInp = document.getElementById("newCatName"), subInp = document.getElementById("newCatSub"), colInp = document.getElementById("newCatColor");
+      const name = nameInp.value.trim(); if (!name) return;
+      const id = "cat_" + Date.now();
+      const sub = subInp.value.trim();
+      db.todoCategories.push({ id, de: name, en: name, subDe: sub, subEn: sub, color: colInp.value || "#b85d79" });
+      db.quadOrder.push(id);
+      nameInp.value = ""; subInp.value = "";
+      saveDb(); rebuildCategorySelects(); renderCategoryManager(); renderTodos();
+    };
+    document.getElementById("resetTodoCatsBtn").onclick = () => {
+      db.todoCategories = structuredClone(DEFAULT_CATEGORIES);
+      db.quadOrder = DEFAULT_CATEGORIES.map(c => c.id);
+      db.todoPrefs = { showSubject: true, showWhen: true, showHours: true, showColor: true };
+      saveDb(); rebuildCategorySelects(); renderCategoryManager(); renderTodos();
+    };
+    ["prefShowSubject", "prefShowWhen", "prefShowHours", "prefShowColor"].forEach(id => {
+      document.getElementById(id).onchange = (e) => {
+        const key = "show" + id.slice("prefShow".length);
+        db.todoPrefs = { ...(db.todoPrefs || DEFAULT_DATA.todoPrefs), [key]: e.target.checked };
+        saveDb(); renderTodos();
+      };
+    });
+    document.getElementById("openTodoCustomizeBtn").onclick = () => { renderCategoryManager(); document.getElementById("todoCustomizeModal").classList.add("open"); };
+
     function getAllTodosCombined() {
-      const list = db.todos.map(tItem => ({ kind: "pool", id: tItem.id, title: tItem.title, hours: roundQuarter(tItem.hours || 1), subjectId: tItem.subjectId || "", quad: tItem.quad || "schedule", done: !!tItem.done, slotKey: "" }));
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      const list = db.todos.map(tItem => ({ kind: "pool", id: tItem.id, title: tItem.title, hours: roundQuarter(tItem.hours || 1), subjectId: tItem.subjectId || "", quad: tItem.quad || fallbackCat, done: !!tItem.done, slotKey: "" }));
       const seen = new Set();
-      Object.entries(db.slots).forEach(([key, slot]) => { if (!isHalfSlotKey(key)) return; (slot?.todos || []).forEach((tItem, idx) => { const id = tItem.id || `${key}_${idx}`; if (seen.has(id)) return; seen.add(id); list.push({ kind: "slot", slotKey: key, id, title: tItem.text || tItem.title, hours: roundQuarter(tItem.hours || 1), subjectId: tItem.subjectId || slot.subjectId || "", quad: tItem.quad || "schedule", done: !!tItem.done }); }); });
+      Object.entries(db.slots).forEach(([key, slot]) => { if (!isHalfSlotKey(key)) return; (slot?.todos || []).forEach((tItem, idx) => { const id = tItem.id || `${key}_${idx}`; if (seen.has(id)) return; seen.add(id); list.push({ kind: "slot", slotKey: key, id, title: tItem.text || tItem.title, hours: roundQuarter(tItem.hours || 1), subjectId: tItem.subjectId || slot.subjectId || "", quad: tItem.quad || fallbackCat, done: !!tItem.done }); }); });
       return list;
     }
-    document.getElementById("todoSortImportanceBtn").onclick = () => { todoSortByImportance = !todoSortByImportance; document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("importanceDesc") : t("manualSort"); renderTodos(); };
+    document.getElementById("todoSortImportanceBtn").onclick = () => { todoSortByImportance = !todoSortByImportance; document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("orderDesc") : t("orderAsc"); renderTodos(); };
     function renderTodos() {
       const allTodos = getAllTodosCombined(), open = allTodos.filter(x => !x.done).length, totalHours = allTodos.reduce((a, b) => a + (Number(b.hours) || 0), 0);
       document.getElementById("todoMeta").textContent = `${open} ${t("openTodos")} · ${totalHours}h`;
       const zones = [{ id: "ALL", name: t("allSubjects"), color: "var(--muted)" }, ...getOrderedSubjects()];
       document.getElementById("todoSubjectDropBar").innerHTML = zones.map(z => `<div class="subj-drop-zone ${todoFilter === z.id ? "active" : ""}" style="border-color:${z.color};" onclick="todoFilter='${z.id}';renderTodos()" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSubjectDrop(event,'${z.id === "ALL" ? "" : z.id}')"><span><span class="dot" style="background:${z.color};margin-right:6px;"></span>${esc(z.name)}</span><span class="cal-todo-meta">${z.id === "ALL" ? allTodos.length : allTodos.filter(x => x.subjectId === z.id).length}</span></div>`).join("");
-      const order = todoSortByImportance ? db.quadOrder : [...db.quadOrder].reverse(), filtered = allTodos.filter(x => todoFilter === "ALL" || x.subjectId === todoFilter);
-      document.getElementById("eisenhowerGrid").innerHTML = order.map(q => {
-        const def = QUAD_DEFS[q]?.[currentLang] || [q, ""], items = filtered.filter(x => x.quad === q), isCollapsed = !!collapsedQuads[q];
-        return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><strong>${def[0]}</strong><span style="color:var(--muted);font-size:10px;">${def[1]}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:db.subjects[0]?.id||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(def[0])}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = shadeHexByImportance(q), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}<input class="todo-color-pick" type="color" value="${esc(db.todoPaletteColor)}" title="${esc(t("todoColor"))}" onchange="setUnifiedTodoPalette(this.value)" />${item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.2);color:${pal.fg};border-color:rgba(255,255,255,0.22);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button><input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" /><button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
+      const orderedCats = getOrderedCategories();
+      const cats = todoSortByImportance ? orderedCats : [...orderedCats].reverse();
+      const filtered = allTodos.filter(x => todoFilter === "ALL" || x.subjectId === todoFilter);
+      const prefs = db.todoPrefs || DEFAULT_DATA.todoPrefs;
+      document.getElementById("eisenhowerGrid").innerHTML = cats.map(cat => {
+        const q = cat.id, label = getCategoryLabel(cat), sub = getCategorySub(cat);
+        const items = filtered.filter(x => x.quad === q || (!orderedCats.some(c => c.id === x.quad) && q === orderedCats[0]?.id));
+        const isCollapsed = !!collapsedQuads[q];
+        return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" style="border-color:${cat.color || "var(--border)"};" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><span class="dot" style="background:${cat.color || "var(--accent)"};"></span><strong>${esc(label)}</strong><span style="color:var(--muted);font-size:10px;">${esc(sub)}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:db.subjects[0]?.id||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(label)}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = shadeHexByCategory(q), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${prefs.showSubject && subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}${prefs.showColor ? `<input class="todo-color-pick" type="color" value="${esc(cat.color || db.todoPaletteColor)}" title="${esc(t("todoColor"))}" onchange="updateTodoCategory('${esc(q)}','color',this.value)" />` : ""}${prefs.showWhen && item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.2);color:${pal.fg};border-color:rgba(255,255,255,0.22);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button>${prefs.showHours ? `<input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" />` : ""}<button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
       }).join("");
     }
-    document.getElementById("openTodoModalBtn").onclick = () => { document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#b85d79"; document.getElementById("todoModal").classList.add("open"); };
-    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; db.todoPaletteColor = document.getElementById("newTodoColor").value || db.todoPaletteColor; db.todos.push({ id: "t_" + Date.now(), title, hours: roundQuarter(document.getElementById("newTodoHours").value), subjectId: document.getElementById("newTodoSubj").value, quad: document.getElementById("newTodoQuad").value, done: false }); document.getElementById("newTodoTitle").value = ""; saveDb(); closeModalById("todoModal"); render(); };
+    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#b85d79"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; const quad = document.getElementById("newTodoQuad").value || getOrderedCategories()[0]?.id || "schedule"; const col = document.getElementById("newTodoColor").value; if (col) { const cat = db.todoCategories.find(c => c.id === quad); if (cat) cat.color = col; } db.todos.push({ id: "t_" + Date.now(), title, hours: roundQuarter(document.getElementById("newTodoHours").value), subjectId: document.getElementById("newTodoSubj").value, quad, done: false }); document.getElementById("newTodoTitle").value = ""; saveDb(); closeModalById("todoModal"); render(); };
 
     let secLeft = 25 * 60, timerId = null;
     function updateTimer() { document.getElementById("timerDisplay").textContent = `${String(Math.floor(secLeft / 60)).padStart(2, "0")}:${String(secLeft % 60).padStart(2, "0")}`; }
@@ -2729,7 +2891,7 @@
 
     async function switchActiveUser(nextUser, forcePull = false) {
       const nextId = nextUser?.id || "guest", changed = nextId !== activeUserId; currentUser = nextUser || null;
-      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; weekOffset = 0; applyBufferColor(); render(); }
+      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; weekOffset = 0; applyBufferColor(); rebuildCategorySelects(); render(); }
       if (nextUser && (changed || forcePull)) await pullProfileFromCloud(changed || forcePull);
     }
 
