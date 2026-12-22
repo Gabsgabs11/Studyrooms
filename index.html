@@ -108,6 +108,23 @@
       border-color: var(--border);
       background: var(--bg-elev);
     }
+    button.all-weeks-ghost {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      opacity: 0.28;
+      font-size: 10px;
+      line-height: 1;
+      padding: 3px 5px;
+      border-radius: 5px;
+    }
+    button.all-weeks-ghost:hover,
+    button.all-weeks-ghost.active {
+      opacity: 0.85;
+      border-color: var(--border-subtle);
+      color: var(--text);
+      background: var(--bg-elev);
+    }
     .hidden-color-input {
       position: fixed;
       opacity: 0;
@@ -1519,12 +1536,13 @@
         tippLabel: "Tipp",
         tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen. Danach über die Auswahl hovern zum Zuweisen oder Löschen (auch Entf/Backspace).",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
-        showPastWeeks: "Vergangene Wochen anzeigen ({n})",
-        hidePastWeeks: "Vergangene Wochen ausblenden",
+        prevWeekBtn: "1 Woche zurück",
+        hidePastWeeks: "Vergangene ausblenden",
         pastWeeksHiddenMsg: "{n} vergangene Wochen ausgeblendet.",
         currentWeekBadge: "Aktuelle Woche",
         pastWeekBadge: "Vergangen",
-        snapToday: "Heute"
+        snapToday: "Heute",
+        allWeeksBtn: "alle"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", objectives: "Objectives", focus: "Focus",
@@ -1564,12 +1582,13 @@
         tippLabel: "Tipp",
         tippText: "Hold Shift and click or drag half-days to select multiple. Then hover over the selection to assign or delete (or press Delete/Backspace).",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
-        showPastWeeks: "Show past weeks ({n})",
-        hidePastWeeks: "Hide past weeks",
+        prevWeekBtn: "1 week back",
+        hidePastWeeks: "Hide past",
         pastWeeksHiddenMsg: "{n} past weeks hidden.",
         currentWeekBadge: "Current week",
         pastWeekBadge: "Past",
-        snapToday: "Today"
+        snapToday: "Today",
+        allWeeksBtn: "all"
       }
     };
 
@@ -1610,7 +1629,8 @@
     let activeView = "calendar";
     let calMode = "half";
     let weekOffset = 0;
-    let showPastWeeks = false;
+    let pastWeeksRevealed = 0;
+    let showAllWeeks = false;
     let weekOverviewCollapsed = false;
     let tippOpen = false;
     let todoFilter = "ALL";
@@ -1671,13 +1691,21 @@
       weekOffset = getCurrentWeekIndex(weeks);
     }
 
-    window.togglePastWeeks = () => {
-      showPastWeeks = !showPastWeeks;
+    window.stepBackOneWeek = () => {
+      const currentIdx = getCurrentWeekIndex();
+      pastWeeksRevealed = Math.min(currentIdx, pastWeeksRevealed + 1);
+      renderCalendar();
+    };
+
+    window.toggleAllWeeks = () => {
+      showAllWeeks = !showAllWeeks;
+      if (!showAllWeeks) pastWeeksRevealed = 0;
       renderCalendar();
     };
 
     window.jumpToTodayWeek = () => {
-      showPastWeeks = false;
+      pastWeeksRevealed = 0;
+      showAllWeeks = false;
       syncWeekOffsetToToday();
       renderCalendar();
     };
@@ -2382,7 +2410,7 @@
     async function handleSignOut() {
       if (isSigningOut) return; isSigningOut = true;
       try { if (sb) await sb.auth.signOut({ scope: "local" }); } finally {
-        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); showPastWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); closeProfileModal(); isSigningOut = false;
+        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); closeProfileModal(); isSigningOut = false;
       }
     }
     document.getElementById("profileSignOutBtn").onclick = handleSignOut;
@@ -2484,7 +2512,7 @@
       const linked = (cur?.linkedIds || []).map(id => db.semesters[id]).filter(Boolean);
       document.getElementById("semLinkedBadges").innerHTML = linked.map(l => `<span class="sem-linked-chip">+ ${esc(l.name)}</span>`).join("");
     }
-    document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; showPastWeeks = false; syncWeekOffsetToToday(); saveDb(); render(); };
+    document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); saveDb(); render(); };
     document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = toIso(new Date()); document.getElementById("semEndInput").value = toIso(new Date(Date.now() + 30 * 86400000)); document.getElementById("semDeleteBtn").style.display = "none"; populateCombineSelect(""); document.getElementById("semModal").classList.add("open"); };
     document.getElementById("editSemBtn").onclick = () => { const sem = getCurrentSem(); if (!sem) return document.getElementById("addSemBtn").click(); editingSemMode = "edit"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = ""; populateCombineSelect(sem.id); document.getElementById("semModal").classList.add("open"); };
     document.getElementById("semSaveBtn").onclick = () => {
@@ -2494,7 +2522,7 @@
       if (editingSemMode === "create" || !getCurrentSem()) { const id = "sem_" + Date.now(); targetSem = { id, name, startDate: s, endDate: e, linkedIds: [] }; db.semesters[id] = targetSem; db.activeSemesterId = id; }
       else { targetSem = getCurrentSem(); targetSem.name = name; targetSem.startDate = s; targetSem.endDate = e; }
       if (combineId) combineSemesters(targetSem, combineId);
-      showPastWeeks = false; syncWeekOffsetToToday(); saveDb(); closeModalById("semModal"); render();
+      pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); saveDb(); closeModalById("semModal"); render();
     };
     document.getElementById("semDeleteBtn").onclick = () => { const cur = getCurrentSem(); if (!cur) return; Object.values(db.semesters).forEach(s => { if (Array.isArray(s.linkedIds)) s.linkedIds = s.linkedIds.filter(id => id !== cur.id); }); delete db.semesters[cur.id]; db.activeSemesterId = Object.keys(db.semesters)[0] || ""; saveDb(); closeModalById("semModal"); render(); };
 
@@ -2677,10 +2705,10 @@
     window.deleteSlotTodo = (key, idx) => { const target = db.slots[key]?.todos?.[idx]; if (!target) return; unscheduleTodoToPool(target.id || `${key}_${idx}`, { ...target, id: target.id || `${key}_${idx}` }); };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
-    document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { showPastWeeks = false; syncWeekOffsetToToday(); } render(); }; });
+    document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); } render(); }; });
     function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = ""; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); syncWeekOffsetToToday(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
-    window.jumpToWeekHours = (wIdx) => { const currentIdx = getCurrentWeekIndex(); if (wIdx < currentIdx) showPastWeeks = true; weekOffset = wIdx; setCalMode("hours"); };
+    window.jumpToWeekHours = (wIdx) => { const currentIdx = getCurrentWeekIndex(); if (wIdx < currentIdx) pastWeeksRevealed = Math.max(pastWeeksRevealed, currentIdx - wIdx); weekOffset = wIdx; setCalMode("hours"); };
 
     document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"); const title = inp.value.trim(); if (!title) return; const fallbackCat = getOrderedCategories()[0]?.id || "schedule"; db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: db.subjects[0]?.id || "", quad: fallbackCat, done: false }); inp.value = ""; hInp.value = "1"; saveDb(); render(); };
     function renderCalendarTodoStrip() { const openUnscheduled = db.todos.filter(t => !t.done).length; document.getElementById("calTodoSummary").textContent = ` · ${openUnscheduled} ${t("openTodos")}`; const pool = document.getElementById("calTodoPool"); if (!db.todos.length) { pool.innerHTML = `<span class="cal-todo-meta">${t("noTodos")}</span>`; return; } pool.innerHTML = db.todos.map(tItem => `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`).join(""); }
@@ -2775,20 +2803,20 @@
       const weeks = getSemesterWeeks(), dayNames = currentLang === "de" ? ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       const currentWeekIdx = getCurrentWeekIndex(weeks);
       if (calMode === "half") {
-        const pastCount = currentWeekIdx;
-        const visibleWeeks = showPastWeeks ? weeks : weeks.filter(w => w.index >= currentWeekIdx);
-        const pastBtnLabel = showPastWeeks
-          ? t("hidePastWeeks")
-          : t("showPastWeeks").replace("{n}", String(pastCount));
+        const clampedRevealed = Math.min(currentWeekIdx, pastWeeksRevealed);
+        const minVisibleIdx = showAllWeeks ? 0 : Math.max(0, currentWeekIdx - clampedRevealed);
+        const hiddenPastCount = minVisibleIdx;
+        const visibleWeeks = weeks.filter(w => w.index >= minVisibleIdx);
         let html = `<div class="half-head-bar">
           <div class="tipp-wrap ${tippOpen ? "open" : ""}"><button type="button" class="tipp-btn" onclick="toggleTippPanel(event)">${tippOpen ? "▾" : "▸"} ${esc(t("tippLabel"))}</button><div class="tipp-panel">${esc(t("tippText"))}</div></div>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-            ${pastCount > 0 ? `<button type="button" onclick="togglePastWeeks()">${showPastWeeks ? "↑" : "←"} ${esc(pastBtnLabel)}</button>` : ""}
-            <button type="button" class="subtle-trigger" onclick="jumpToTodayWeek()">${esc(t("snapToday"))}</button>
+            ${minVisibleIdx > 0 ? `<button type="button" onclick="stepBackOneWeek()">← ${esc(t("prevWeekBtn"))}</button>` : ""}
+            ${(clampedRevealed > 0 || showAllWeeks) ? `<button type="button" class="subtle-trigger" onclick="jumpToTodayWeek()">${esc(t("hidePastWeeks"))}</button>` : ""}
+            <button type="button" class="all-weeks-ghost ${showAllWeeks ? "active" : ""}" onclick="toggleAllWeeks()" title="${esc(t("allWeeksBtn"))}">${esc(t("allWeeksBtn"))}</button>
           </div>
         </div>`;
-        if (!showPastWeeks && pastCount > 0) {
-          html += `<div class="past-weeks-banner"><span>${esc(t("pastWeeksHiddenMsg").replace("{n}", String(pastCount)))}</span><button type="button" onclick="togglePastWeeks()">← ${esc(t("showPastWeeks").replace("{n}", String(pastCount)))}</button></div>`;
+        if (!showAllWeeks && hiddenPastCount > 0) {
+          html += `<div class="past-weeks-banner"><span>${esc(t("pastWeeksHiddenMsg").replace("{n}", String(hiddenPastCount)))}</span><button type="button" onclick="stepBackOneWeek()">← ${esc(t("prevWeekBtn"))}</button></div>`;
         }
         visibleWeeks.forEach(({ index: w, wStart, wEnd }) => {
           const isTodayWeek = w === currentWeekIdx;
@@ -2829,7 +2857,7 @@
       Object.entries(db.slots).forEach(([key, slot]) => { if (isHalfSlotKey(key) || !slot) return; const { date, hour, minute } = parseSlotKey(key); if (!blobsByDay[date] || hour === null) return; const startMins = hour * 60 + minute; (slot.todos || []).forEach((tItem, idx) => { const dur = roundQuarter(tItem.hours || 1); blobsByDay[date].push({ key, idx, todo: tItem, subj: getSubj(slot.subjectId), startMins, endMins: startMins + dur * 60, dur, col: 0, cols: 1 }); }); });
       days.forEach(d => { const list = blobsByDay[d.iso].sort((a, b) => a.startMins - b.startMins); list.forEach((b, i) => { const overlapping = list.filter((o, j) => j !== i && o.startMins < b.endMins && o.endMins > b.startMins); const usedCols = new Set(overlapping.map(o => o.col)); let c = 0; while (usedCols.has(c)) c++; b.col = c; const maxCols = Math.max(c + 1, ...overlapping.map(o => o.col + 1)); b.cols = maxCols; overlapping.forEach(o => { o.cols = Math.max(o.cols, maxCols); }); }); });
       const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
-      let html = `<div class="hours-toolbar"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong>W${String(safeOffset + 1).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</strong>${isTodayWeek ? `<span class="current-week-badge" style="margin-top:0;">${esc(t("currentWeekBadge"))}</span>` : (isPastWeek ? `<span class="obj-badge">${esc(t("pastWeekBadge"))}</span>` : "")}</div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">←</button><button onclick="jumpToTodayWeek()" ${isTodayWeek ? "disabled" : ""}>${esc(t("snapToday"))}</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">→</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="hours-toolbar"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong>W${String(safeOffset + 1).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</strong>${isTodayWeek ? `<span class="current-week-badge" style="margin-top:0;">${esc(t("currentWeekBadge"))}</span>` : (isPastWeek ? `<span class="obj-badge">${esc(t("pastWeekBadge"))}</span>` : "")}</div><div style="display:flex;gap:6px;align-items:center;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">←</button><button onclick="jumpToTodayWeek()" ${isTodayWeek ? "disabled" : ""}>${esc(t("snapToday"))}</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">→</button><button type="button" class="all-weeks-ghost ${showAllWeeks ? "active" : ""}" onclick="toggleAllWeeks()" title="${esc(t("allWeeksBtn"))}">${esc(t("allWeeksBtn"))}</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
       hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const baseMins = h * 60, cellKey = minutesToKey(d.iso, baseMins); const matching = (blobsByDay[d.iso] || []).filter(b => b.startMins >= baseMins && b.startMins < baseMins + 60); html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${cellKey}')" onclick="openSlotModal('${cellKey}','${d.iso} · ${hh}:00')"><div class="quarter-lines"><i></i><i></i><i></i><i></i></div>`; matching.forEach(b => { const topPx = Math.round(((b.startMins - baseMins) / 60) * HOUR_ROW_PX) + 1, heightPx = Math.max(20, Math.round(b.dur * HOUR_ROW_PX) - 2), widthPct = 100 / b.cols, leftPct = b.col * widthPct, pal = shadeHexByCategory(b.todo?.quad || fallbackCat), title = b.todo?.text || b.todo?.title || t("defaultTodoTitle"), todoId = b.todo?.id || ""; const overlapCls = b.cols > 1 ? "overlapping" : ""; html += `<div class="hour-blob ${overlapCls}" title="${esc(title)}" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 1px);width:calc(${widthPct}% - 2px);background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${b.key}',${Math.max(0, b.idx)})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(todoId)}')"><div class="slot-head"><span class="slot-subj" style="${b.todo?.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${esc(title)}</span><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();unscheduleTodoToPool('${esc(todoId)}')">×</button></div></div>`; }); html += `</td>`; }); html += `</tr>`; });
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
@@ -2996,7 +3024,7 @@
 
     async function switchActiveUser(nextUser, forcePull = false) {
       const nextId = nextUser?.id || "guest", changed = nextId !== activeUserId; currentUser = nextUser || null;
-      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; showPastWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); }
+      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); }
       if (nextUser && (changed || forcePull)) await pullProfileFromCloud(changed || forcePull);
     }
 
