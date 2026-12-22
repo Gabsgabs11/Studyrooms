@@ -24,10 +24,12 @@
       --exam-bg: #e6e6e1;
       --exam-border: #d4d4ce;
       --exam-text: #141413;
-      --buffer-bg: rgba(140, 140, 134, 0.14);
-      --buffer-border: #76766f;
-      --free-bg: rgba(114, 118, 116, 0.14);
-      --free-border: #5e625f;
+      --buffer-bg: rgba(182, 162, 126, 0.18);
+      --buffer-border: #b59f75;
+      --buffer-color: #b59f75;
+      --free-bg: rgba(122, 152, 166, 0.18);
+      --free-border: #7699a8;
+      --free-color: #7699a8;
       --slot-todo-bg: rgba(0, 0, 0, 0.24);
       --overlay-bg: rgba(0, 0, 0, 0.65);
       --radius: 10px;
@@ -51,10 +53,12 @@
       --exam-bg: #1f1f1c;
       --exam-border: #1f1f1c;
       --exam-text: #ffffff;
-      --buffer-bg: rgba(132, 132, 126, 0.12);
-      --buffer-border: #8d8d85;
-      --free-bg: rgba(108, 112, 110, 0.12);
-      --free-border: #747875;
+      --buffer-bg: rgba(168, 140, 86, 0.15);
+      --buffer-border: #a68649;
+      --buffer-color: #96773c;
+      --free-bg: rgba(74, 122, 145, 0.15);
+      --free-border: #558399;
+      --free-color: #467287;
       --slot-todo-bg: rgba(23, 23, 21, 0.08);
       --overlay-bg: rgba(20, 20, 19, 0.45);
     }
@@ -103,6 +107,16 @@
       flex: 0 0 auto;
     }
     .icon-del:hover { color: #ef4444; opacity: 1; background: transparent; }
+
+    .date-row { display: flex; gap: 6px; align-items: center; }
+    .date-row input[type="date"] { flex: 1; min-width: 0; }
+    .today-btn {
+      font-size: 11px;
+      padding: 6px 8px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+      background: var(--bg-elev);
+    }
 
     .app {
       display: grid;
@@ -496,13 +510,6 @@
       border-top: 1px solid var(--border-subtle);
       font-size: 11px;
     }
-    .phase-group-label {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-right: 2px;
-    }
     .phase-sep {
       width: 1px;
       height: 18px;
@@ -563,14 +570,16 @@
     .half-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
     .half-slot.filled { border-style: solid; }
     .half-slot.buffer {
-      border-style: dashed;
+      border-style: solid;
       border-color: var(--buffer-border);
       background: var(--buffer-bg);
+      color: var(--buffer-color);
     }
     .half-slot.free {
-      border-style: dashed;
+      border-style: solid;
       border-color: var(--free-border);
       background: var(--free-bg);
+      color: var(--free-color);
     }
     .slot-empty { margin: auto; color: var(--muted); font-size: 13px; line-height: 1; }
     .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 3px; min-width: 0; }
@@ -580,13 +589,6 @@
       overflow: hidden; word-break: break-word; cursor: grab;
     }
     .slot-subj:active { cursor: grabbing; }
-    .slot-kind-tag {
-      font-size: 9px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.8;
-      margin-right: 3px;
-    }
     .slot-todos { display: flex; flex-direction: column; gap: 2px; }
     .slot-todo {
       display: flex; align-items: center; justify-content: space-between; gap: 3px;
@@ -657,6 +659,7 @@
     .topic-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; flex: 1; }
     .topic-bar > i { display: block; height: 100%; background: var(--accent); }
     .topic-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11px; color: var(--muted); }
+    .obj-slider { flex: 1; accent-color: var(--accent); cursor: pointer; height: 6px; }
     .exam-chip {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       padding: 5px 8px; border: 1px solid var(--border-subtle); border-radius: 6px;
@@ -1055,7 +1058,6 @@
     </div>
 
     <div class="sel-hover-section">
-      <span class="sel-hover-label" id="selHoverNonSubjLabel">Puffer &amp; Pausen</span>
       <div class="sel-hover-grid">
         <button type="button" class="sel-hover-chip" id="selApplyBufferBtn">
           <span class="dot" style="background:var(--buffer-border);"></span>
@@ -1063,7 +1065,7 @@
         </button>
         <button type="button" class="sel-hover-chip" id="selApplyFreeBtn">
           <span class="dot" style="background:var(--free-border);"></span>
-          <span id="selFreeText">Pause</span>
+          <span id="selFreeText">Freizeit</span>
         </button>
         <button type="button" class="sel-hover-chip" id="selApplyEmptyBtn">
           <span id="selEmptyText">Leeren</span>
@@ -1096,7 +1098,13 @@
       <div class="field"><label data-i18n="title">Titel</label><input id="objTitleInput" type="text" autocomplete="off" /></div>
       <div class="row-2">
         <div class="field"><label data-i18n="subject">Fach</label><select id="objSubjSelect"></select></div>
-        <div class="field"><label data-i18n="date">Datum</label><input id="objDueInput" type="date" /></div>
+        <div class="field">
+          <label data-i18n="date">Datum</label>
+          <div class="date-row">
+            <input id="objDueInput" type="date" />
+            <button type="button" class="today-btn" onclick="setInputToday('objDueInput')">Heute</button>
+          </div>
+        </div>
       </div>
       <div class="row-2">
         <div class="field"><label id="objProgressLabel">Fortschritt (%)</label><input id="objProgressInput" type="number" min="0" max="100" step="5" value="0" /></div>
@@ -1137,7 +1145,10 @@
       <div class="row-2">
         <div class="field">
           <label id="schedEditDateLabel">Datum</label>
-          <input id="schedEditDate" type="date" />
+          <div class="date-row">
+            <input id="schedEditDate" type="date" />
+            <button type="button" class="today-btn" onclick="setInputToday('schedEditDate')">Heute</button>
+          </div>
         </div>
         <div class="field">
           <label id="schedEditTimeLabel">Uhrzeit (15m, 24h)</label>
@@ -1233,8 +1244,20 @@
       <h3 id="semModalTitle" style="margin:0 0 12px;">Semester</h3>
       <div class="field"><label id="semNameLabel">Name</label><input id="semNameInput" type="text" autocomplete="off" /></div>
       <div class="row-2">
-        <div class="field"><label id="semStartLabel">Start</label><input id="semStartInput" type="date" /></div>
-        <div class="field"><label id="semEndLabel">Ende</label><input id="semEndInput" type="date" /></div>
+        <div class="field">
+          <label id="semStartLabel">Start</label>
+          <div class="date-row">
+            <input id="semStartInput" type="date" />
+            <button type="button" class="today-btn" onclick="setInputToday('semStartInput')">Heute</button>
+          </div>
+        </div>
+        <div class="field">
+          <label id="semEndLabel">Ende</label>
+          <div class="date-row">
+            <input id="semEndInput" type="date" />
+            <button type="button" class="today-btn" onclick="setInputToday('semEndInput')">Heute</button>
+          </div>
+        </div>
       </div>
       <div class="field">
         <label id="semCombineLabel">Mit Semester kombinieren (Inhalte übernehmen & Zeitraum erweitern)</label>
@@ -1257,7 +1280,13 @@
       <div class="field"><label data-i18n="title">Titel</label><input id="examTitleInput" type="text" value="PRÜFUNG" autocomplete="off" /></div>
       <div class="field"><label data-i18n="subject">Fach</label><select id="examSubjSelect"></select></div>
       <div class="row-2">
-        <div class="field"><label data-i18n="date">Datum</label><input id="examDateInput" type="date" /></div>
+        <div class="field">
+          <label data-i18n="date">Datum</label>
+          <div class="date-row">
+            <input id="examDateInput" type="date" />
+            <button type="button" class="today-btn" onclick="setInputToday('examDateInput')">Heute</button>
+          </div>
+        </div>
         <div class="field"><label id="examTimeLabel">Uhrzeit (24h)</label><input id="examTimeInput" type="time" value="09:15" /></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
@@ -1355,7 +1384,7 @@
         semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht",
         openTodos: "offen", importanceDesc: "Wichtigkeit ↓", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
         editTodo: "To-Do bearbeiten", title: "Titel", subject: "Fach", importance: "Wichtigkeit",
-        date: "Datum", time: "Uhrzeit (15m, 24h)", duration: "Dauer (h, 15m)", cancel: "Abbrechen", save: "Speichern",
+        date: "Datum", todayBtn: "Heute", time: "Uhrzeit (15m, 24h)", duration: "Dauer (h, 15m)", cancel: "Abbrechen", save: "Speichern",
         delete: "Löschen", add: "Hinzufügen", apply: "Übernehmen", download: "Download", preview: "Vorschau",
         clearSlot: "Leeren", today: "HEUTE", focusSub: "Fokus-Timer mit Arbeitsblöcken und Pausen.",
         focusBlockLabel: "ARBEITSBLOCK", noBlock: "Heute noch kein Block.", noTodos: "Keine To-dos.",
@@ -1380,10 +1409,9 @@
         matModalTitle: "Neue Ressource", matRelevance: "Relevanz",
         objModalTitle: "Ziel", objProgress: "Fortschritt (%)", objStatus: "Status", objNotes: "Notizen",
         objActive: "Aktiv", objDone: "Erreicht", objPaused: "Pausiert", noObjectives: "Noch keine Ziele angelegt.",
-        nonSubjectGroup: "Puffer & Pausen (keine Fächer)", subjectGroup: "Fächer",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
         quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später",
-        bufferDay: "Puffer", freeDay: "Pause", halfDaysAvailable: "Halbtage",
+        bufferDay: "Puffer", freeDay: "Freizeit", halfDaysAvailable: "Halbtage",
         tippLabel: "Tipp",
         tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen. Danach über die Auswahl hovern zum Zuweisen oder Löschen (auch Entf/Backspace).",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do..."
@@ -1393,7 +1421,7 @@
         semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview",
         openTodos: "open", importanceDesc: "Importance ↓", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
         editTodo: "Edit To-Do", title: "Title", subject: "Subject", importance: "Importance",
-        date: "Date", time: "Time (15m, 24h)", duration: "Duration (h, 15m)", cancel: "Cancel", save: "Save",
+        date: "Date", todayBtn: "Today", time: "Time (15m, 24h)", duration: "Duration (h, 15m)", cancel: "Cancel", save: "Save",
         delete: "Delete", add: "Add", apply: "Apply", download: "Download", preview: "Preview",
         clearSlot: "Clear", today: "TODAY", focusSub: "Focus timer with work blocks and breaks.",
         focusBlockLabel: "WORK BLOCK", noBlock: "No work block yet today.", noTodos: "No to-dos.",
@@ -1418,10 +1446,9 @@
         matModalTitle: "New resource", matRelevance: "Relevance",
         objModalTitle: "Objective", objProgress: "Progress (%)", objStatus: "Status", objNotes: "Notes",
         objActive: "Active", objDone: "Completed", objPaused: "Paused", noObjectives: "No objectives yet.",
-        nonSubjectGroup: "Buffer & Breaks (not subjects)", subjectGroup: "Subjects",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
         quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later",
-        bufferDay: "Buffer", freeDay: "Break", halfDaysAvailable: "Half-days",
+        bufferDay: "Buffer", freeDay: "Free time", halfDaysAvailable: "Half-days",
         tippLabel: "Tipp",
         tippText: "Hold Shift and click or drag half-days to select multiple. Then hover over the selection to assign or delete (or press Delete/Backspace).",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do..."
@@ -1495,25 +1522,24 @@
     const t = (k) => I18N[currentLang]?.[k] || I18N.en[k] || k;
     function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
     window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
+    window.setInputToday = (inputId) => {
+      const el = document.getElementById(inputId);
+      if (el) el.value = toIso(new Date());
+    };
 
     function buildSlotAssignmentOptionsHtml(includeEmpty = true) {
       const ordered = getOrderedSubjects();
       const nonSubject =
-        `<optgroup label="${esc(t("nonSubjectGroup"))}">` +
-          `<option value="${SPECIAL_SLOT_BUFFER}">${esc(t("bufferDay"))}</option>` +
-          `<option value="${SPECIAL_SLOT_FREE}">${esc(t("freeDay"))}</option>` +
-        `</optgroup>`;
-      const subjects =
-        `<optgroup label="${esc(t("subjectGroup"))}">` +
-          ordered.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("") +
-        `</optgroup>`;
+        `<option value="${SPECIAL_SLOT_BUFFER}">${esc(t("bufferDay"))}</option>` +
+        `<option value="${SPECIAL_SLOT_FREE}">${esc(t("freeDay"))}</option>`;
+      const subjects = ordered.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
       return (includeEmpty ? `<option value="">–</option>` : "") + nonSubject + subjects;
     }
 
     function getSlotTypeMeta(subjectId) {
       const isLight = (document.documentElement.getAttribute("data-theme") || "dark") === "light";
-      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: isLight ? "#8d8d85" : "#76766f" };
-      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: isLight ? "#747875" : "#5e625f" };
+      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: isLight ? "#a68649" : "#b59f75" };
+      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: isLight ? "#558399" : "#7699a8" };
       return null;
     }
 
@@ -1541,7 +1567,6 @@
         return;
       }
       document.getElementById("selHoverCount").textContent = t("selectedCount").replace("{n}", String(selectedHalfKeys.size));
-      document.getElementById("selHoverNonSubjLabel").textContent = t("nonSubjectGroup");
       document.getElementById("selBufferText").textContent = t("bufferDay");
       document.getElementById("selFreeText").textContent = t("freeDay");
       document.getElementById("selEmptyText").textContent = t("clearSlot");
@@ -1784,6 +1809,7 @@
       document.documentElement.lang = currentLang;
       document.querySelectorAll("#langSwitch button").forEach(b => b.classList.toggle("active", b.dataset.lang === currentLang));
       document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll(".today-btn").forEach(btn => { btn.textContent = t("todayBtn"); });
 
       const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
       document.getElementById("themeLabel").textContent = isDark ? t("themeLight") : t("themeDark");
@@ -2258,7 +2284,7 @@
     document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
     window.setSubjectWeight = (id, val) => { rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
-    /* Objectives CRUD */
+    /* Objectives CRUD + live progress slider */
     function openObjectiveModal(objId = null) {
       editingObjId = objId;
       const obj = objId ? db.objectives.find(o => o.id === objId) : null;
@@ -2275,15 +2301,37 @@
     }
     document.getElementById("openObjModalBtn").onclick = () => openObjectiveModal(null);
     window.editObjective = (id) => openObjectiveModal(id);
+    window.onObjectiveProgressInput = (id, val) => {
+      const pct = Math.max(0, Math.min(100, Number(val) || 0));
+      const obj = db.objectives.find(o => o.id === id);
+      if (!obj) return;
+      obj.progress = pct;
+      if (pct === 100) obj.status = "done";
+      const label = document.getElementById(`objPctLabel_${id}`);
+      if (label) label.textContent = `${pct}%`;
+      const list = db.objectives || [];
+      const avg = list.length ? Math.round(list.reduce((a, o) => a + (Number(o.progress) || 0), 0) / list.length) : 0;
+      document.getElementById("objMeta").textContent = `${list.length} · Ø ${avg}%`;
+    };
+    window.commitObjectiveProgress = (id, val) => {
+      const pct = Math.max(0, Math.min(100, Number(val) || 0));
+      const obj = db.objectives.find(o => o.id === id);
+      if (!obj) return;
+      obj.progress = pct;
+      if (pct === 100) obj.status = "done";
+      saveDb();
+      renderObjectives();
+    };
     document.getElementById("saveObjBtn").onclick = () => {
       const title = document.getElementById("objTitleInput").value.trim();
       if (!title) return;
+      const pct = Math.max(0, Math.min(100, Number(document.getElementById("objProgressInput").value) || 0));
       const payload = {
         title,
         subjectId: document.getElementById("objSubjSelect").value,
         dueDate: document.getElementById("objDueInput").value,
-        progress: Math.max(0, Math.min(100, Number(document.getElementById("objProgressInput").value) || 0)),
-        status: document.getElementById("objStatusSelect").value || "active",
+        progress: pct,
+        status: pct === 100 ? "done" : (document.getElementById("objStatusSelect").value || "active"),
         notes: document.getElementById("objNotesInput").value.trim()
       };
       if (editingObjId) {
@@ -2324,8 +2372,8 @@
           </div>
           ${o.notes ? `<div class="obj-notes">${esc(o.notes)}</div>` : ""}
           <div class="topic-row" style="margin-bottom:0;">
-            <div class="topic-bar"><i style="width:${pct}%;background:${subj?.color || "var(--accent)"};"></i></div>
-            <strong>${pct}%</strong>
+            <input class="obj-slider" type="range" min="0" max="100" step="1" value="${pct}" style="accent-color:${subj?.color || "var(--accent)"};" oninput="onObjectiveProgressInput('${esc(o.id)}',this.value)" onchange="commitObjectiveProgress('${esc(o.id)}',this.value)" />
+            <strong id="objPctLabel_${esc(o.id)}">${pct}%</strong>
           </div>
         </div>`;
       }).join("");
@@ -2448,18 +2496,16 @@
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
       const subjectChips = getOrderedSubjects().map(s => `<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><span class="phase-chip-pct">${clampWeight(s.weight)}%</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong></div>`).join("");
       const nonSubjectChips = [
-        `<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div>`,
-        `<div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`
+        `<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);color:var(--buffer-color);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div>`,
+        `<div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);color:var(--free-color);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`
       ].join("");
       document.getElementById("phaseCard").innerHTML =
         `<div class="timeline-stage"><div style="position:relative;">${showToday ? `<div class="timeline-today-line" data-today-label="${t("today")}" style="left:${todayPct}%;"></div>` : ""}${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div>` +
         `<div class="phase-summary-strip">` +
           `<div class="phase-chip"><span>${esc(t("halfDaysAvailable"))}</span><strong>${planned}/${availableHalfDays}</strong></div>` +
           `<span class="phase-sep"></span>` +
-          `<span class="phase-group-label">${esc(t("subjectGroup"))}:</span>` +
           subjectChips +
           `<span class="phase-sep"></span>` +
-          `<span class="phase-group-label">${esc(t("nonSubjectGroup"))}:</span>` +
           nonSubjectChips +
         `</div>`;
     }
@@ -2515,7 +2561,7 @@
               const selectedCls = selectedHalfKeys.has(key) ? "selected-multi" : "";
               const extraClass = `${special ? `filled ${special.kind}` : (filled ? "filled" : "")} ${selectedCls}`;
               const style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
-              const headLabel = special ? `<span class="slot-kind-tag">[${esc(special.label)}]</span>${esc(slot.note || "")}` : esc(subj?.name || slot?.note || t("todos"));
+              const headLabel = special ? `${esc(special.label)}${slot.note ? ` · ${esc(slot.note)}` : ""}` : esc(subj?.name || slot?.note || t("todos"));
               html += `<div class="half-slot ${extraClass}" style="${style}" onmousedown="onHalfSlotMouseDown(event,'${key}')" onmouseenter="onHalfSlotMouseEnter(event,'${key}')" onmouseleave="onHalfSlotMouseLeave('${key}')" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="onHalfSlotClick(event,'${key}','${iso} · ${label}')">`;
               if (!filled) html += `<div class="slot-empty">+</div>`;
               else html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${headLabel}</span><button class="icon-del" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`;
