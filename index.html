@@ -295,26 +295,119 @@
     }
     .seg button.active { background: var(--bg-elev); color: var(--text); font-weight: 600; }
 
-    .paint-bar {
-      display: none;
+    /* Half-days tiny foldable read-only Tipp badge */
+    .half-head-bar {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--accent);
+    }
+    .tipp-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .tipp-btn {
+      font-size: 10px;
+      line-height: 1;
+      padding: 3px 7px;
+      border-radius: 999px;
       background: var(--bg-elev);
-      margin-bottom: 12px;
-      font-size: 12px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
     }
-    .paint-bar.active { display: flex; }
-    .paint-bar-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .paint-bar select {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 6px; padding: 4px 8px; font-size: 12px;
+    .tipp-btn:hover { color: var(--text); background: var(--bg-hover); }
+    .tipp-panel {
+      display: none;
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      max-width: 420px;
+      user-select: none;
+      pointer-events: none;
     }
-    body.paint-mode .half-slot { cursor: crosshair; }
+    .tipp-wrap.open .tipp-panel { display: block; }
+
+    /* Floating hover action popover for multi-selected half-days */
+    .sel-hover-menu {
+      position: fixed;
+      z-index: 45;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 224px;
+      max-width: 270px;
+      padding: 9px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-sidebar);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      font-size: 11px;
+    }
+    .sel-hover-menu.open { display: flex; }
+    .sel-hover-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sel-hover-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sel-hover-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .sel-hover-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .sel-hover-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+    }
+    .sel-hover-chip:hover { background: var(--bg-hover); border-color: var(--text); }
+    .sel-hover-menu select,
+    .sel-hover-menu input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 6px;
+      font-size: 11px;
+    }
+    .sel-hover-row { display: flex; gap: 4px; }
+
+    .half-slot.selected-multi {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      box-shadow: inset 0 0 0 999px rgba(184, 93, 121, 0.14);
+    }
+    body.shift-selecting .half-slot { cursor: crosshair; }
 
     .card {
       background: var(--bg-surface);
@@ -477,10 +570,6 @@
       border-style: dashed;
       border-color: var(--free-border);
       background: var(--free-bg);
-    }
-    .half-slot.paint-match {
-      outline: 2px solid var(--accent);
-      outline-offset: -2px;
     }
     .slot-empty { margin: auto; color: var(--muted); font-size: 13px; line-height: 1; }
     .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 3px; min-width: 0; }
@@ -814,23 +903,10 @@
             <span class="page-sub" id="calRangeSub"></span>
           </div>
           <div class="cal-controls">
-            <button type="button" id="paintModeBtn" title="Shift halten oder P drücken">Pinsel (P)</button>
             <div class="seg" id="modeSeg">
               <button data-mode="half" class="active" data-i18n="halfDays">HALBTAGE</button>
               <button data-mode="hours" data-i18n="hours">STUNDEN</button>
             </div>
-          </div>
-        </div>
-
-        <div class="paint-bar" id="paintBar">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong id="paintBarTitle">Fach-Pinsel aktiv</strong>
-            <span class="cal-todo-meta" id="paintBarHint">Shift halten &amp; klicken/ziehen (ohne Bestätigung; Esc zum Beenden)</span>
-          </div>
-          <div class="paint-bar-controls">
-            <select id="paintSubjectSelect"></select>
-            <button type="button" id="paintClearBtn">Leeren</button>
-            <button type="button" id="paintExitBtn">Fertig</button>
           </div>
         </div>
 
@@ -968,6 +1044,45 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Floating Hover Menu for Selected Half-Days -->
+  <div class="sel-hover-menu" id="selHoverMenu" role="menu">
+    <div class="sel-hover-head">
+      <span id="selHoverCount">0 ausgewählt</span>
+      <button type="button" class="icon-del" id="selHoverClearSelBtn" title="Auswahl aufheben">×</button>
+    </div>
+
+    <div class="sel-hover-section">
+      <span class="sel-hover-label" id="selHoverNonSubjLabel">Puffer &amp; Pausen</span>
+      <div class="sel-hover-grid">
+        <button type="button" class="sel-hover-chip" id="selApplyBufferBtn">
+          <span class="dot" style="background:var(--buffer-border);"></span>
+          <span id="selBufferText">Puffer</span>
+        </button>
+        <button type="button" class="sel-hover-chip" id="selApplyFreeBtn">
+          <span class="dot" style="background:var(--free-border);"></span>
+          <span id="selFreeText">Pause</span>
+        </button>
+        <button type="button" class="sel-hover-chip" id="selApplyEmptyBtn">
+          <span id="selEmptyText">Leeren</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sel-hover-section">
+      <span class="sel-hover-label" id="selHoverSubjLabel">Fach</span>
+      <select id="selHoverSubjSelect"></select>
+    </div>
+
+    <div class="sel-hover-section">
+      <span class="sel-hover-label" id="selHoverTodoLabel">To-Do</span>
+      <select id="selHoverTodoSelect"></select>
+      <div class="sel-hover-row">
+        <input id="selHoverNewTodo" type="text" placeholder="Neues To-Do..." />
+        <button type="button" class="primary" id="selHoverAddTodoBtn">+</button>
+      </div>
+    </div>
   </div>
 
   <!-- Objective Modal -->
@@ -1265,8 +1380,9 @@
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
         quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später",
         bufferDay: "Puffer", freeDay: "Pause", halfDaysAvailable: "Halbtage",
-        paintBtn: "Pinsel (P)", paintActive: "Mehrfach-Auswahl aktiv (Shift gedrückt)",
-        paintHint: "Klicke oder ziehe über Halbtage ohne Bestätigung · Esc zum Beenden", paintDone: "Fertig"
+        tippLabel: "Tipp",
+        tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere ohne Bestätigung auszuwählen. Danach über die Auswahl hovern, um Fach, Puffer, Pause oder To-Do zuzuweisen.",
+        selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do..."
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", objectives: "Objectives", focus: "Focus",
@@ -1302,8 +1418,9 @@
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
         quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later",
         bufferDay: "Buffer", freeDay: "Break", halfDaysAvailable: "Half-days",
-        paintBtn: "Paint (P)", paintActive: "Multi-select active (Shift held)",
-        paintHint: "Click or drag half-days without confirmation · Esc to exit", paintDone: "Done"
+        tippLabel: "Tipp",
+        tippText: "Hold Shift and click or drag half-days to multi-select without confirming each one. Then hover over the selection to assign a subject, buffer, break, or to-do.",
+        selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do..."
       }
     };
 
@@ -1343,6 +1460,7 @@
     let calMode = "half";
     let weekOffset = 0;
     let weekOverviewCollapsed = false;
+    let tippOpen = false;
     let todoFilter = "ALL";
     let todoSortByImportance = true;
     let collapsedQuads = { do_first: false, schedule: false, do_quickly: false, later: false };
@@ -1363,18 +1481,16 @@
     const signedUrlCache = new Map();
     let syncTimer = null, pendingCloudSync = false, isSyncing = false, isApplyingRemote = false, isSigningOut = false, syncMessage = "";
 
-    /* Hold-to-select / paint state for multi-halfday assignment without confirmation */
-    let paintModeLocked = false;
-    let shiftPaintHeld = false;
-    let paintSubjectId = "";
-    let isPaintingDrag = false;
-    let paintDirty = false;
+    /* Hold-Shift multi-select half-days + hover action popover */
+    let shiftSelecting = false;
+    let dragSelecting = false;
+    let selectedHalfKeys = new Set();
+    let hoverMenuHideTimer = null;
+    let hoverMenuAnchorRect = null;
 
     const t = (k) => I18N[currentLang]?.[k] || I18N.en[k] || k;
     function storageKeyForUser(userId) { return `${KEY_PREFIX}${userId || "guest"}`; }
     window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
-
-    function isPaintActive() { return paintModeLocked || shiftPaintHeld; }
 
     function buildSlotAssignmentOptionsHtml(includeEmpty = true) {
       const ordered = getOrderedSubjects();
@@ -1390,163 +1506,202 @@
       return (includeEmpty ? `<option value="">–</option>` : "") + nonSubject + subjects;
     }
 
-    function populatePaintSubjectSelect() {
-      const sel = document.getElementById("paintSubjectSelect");
-      if (!sel) return;
-      const ordered = getOrderedSubjects();
-      if (!paintSubjectId && ordered[0]) paintSubjectId = ordered[0].id;
-      sel.innerHTML = buildSlotAssignmentOptionsHtml(true);
-      sel.value = paintSubjectId || "";
+    function getSlotTypeMeta(subjectId) {
+      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: "#d99b3e" };
+      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: "#5eb386" };
+      return null;
     }
 
-    function syncPaintUI() {
-      const active = isPaintActive();
-      document.body.classList.toggle("paint-mode", active);
-      document.getElementById("paintBar")?.classList.toggle("active", active);
-      const btn = document.getElementById("paintModeBtn");
-      if (btn) btn.classList.toggle("primary", paintModeLocked);
-      document.getElementById("paintBarTitle").textContent = t("paintActive");
-      document.getElementById("paintBarHint").textContent = t("paintHint");
-      document.getElementById("paintClearBtn").textContent = t("clearSlot");
-      document.getElementById("paintExitBtn").textContent = t("paintDone");
-      populatePaintSubjectSelect();
-    }
-
-    function applySubjectToHalfSlot(key, subjId) {
-      if (!subjId) {
-        const cur = db.slots[key];
-        if (!cur) return false;
-        cur.subjectId = "";
-        cleanupSlot(key);
-        return true;
+    function positionHoverMenu() {
+      const menu = document.getElementById("selHoverMenu");
+      if (!menu || !selectedHalfKeys.size || !hoverMenuAnchorRect) {
+        menu?.classList.remove("open");
+        return;
       }
-      const slot = ensureSlot(key);
-      if (slot.subjectId === subjId) return false;
-      slot.subjectId = subjId;
-      return true;
+      menu.classList.add("open");
+      const mRect = menu.getBoundingClientRect();
+      let left = hoverMenuAnchorRect.left;
+      let top = hoverMenuAnchorRect.top - mRect.height - 8;
+      if (top < 8) top = hoverMenuAnchorRect.bottom + 8;
+      if (left + mRect.width > window.innerWidth - 10) left = window.innerWidth - mRect.width - 10;
+      if (left < 10) left = 10;
+      menu.style.left = `${left}px`;
+      menu.style.top = `${top}px`;
     }
+
+    function refreshHoverMenuContent() {
+      const menu = document.getElementById("selHoverMenu");
+      if (!menu || !selectedHalfKeys.size) {
+        menu?.classList.remove("open");
+        return;
+      }
+      document.getElementById("selHoverCount").textContent = t("selectedCount").replace("{n}", String(selectedHalfKeys.size));
+      document.getElementById("selHoverNonSubjLabel").textContent = t("nonSubjectGroup");
+      document.getElementById("selBufferText").textContent = t("bufferDay");
+      document.getElementById("selFreeText").textContent = t("freeDay");
+      document.getElementById("selEmptyText").textContent = t("clearSlot");
+      document.getElementById("selHoverSubjLabel").textContent = t("subject");
+      document.getElementById("selHoverTodoLabel").textContent = t("todos");
+      document.getElementById("selHoverNewTodo").placeholder = t("newTodoShort");
+
+      const subjSel = document.getElementById("selHoverSubjSelect");
+      subjSel.innerHTML = `<option value="">– ${esc(t("subject"))} –</option>` +
+        getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+      subjSel.value = "";
+
+      const todoSel = document.getElementById("selHoverTodoSelect");
+      todoSel.innerHTML = `<option value="">${esc(t("chooseTodo"))}</option>` +
+        db.todos.map(item => `<option value="${esc(item.id)}">${esc(item.title)}</option>`).join("");
+      todoSel.value = "";
+    }
+
+    function showHoverMenuForKey(key, el) {
+      if (!selectedHalfKeys.size || !selectedHalfKeys.has(key)) return;
+      clearTimeout(hoverMenuHideTimer);
+      hoverMenuAnchorRect = el.getBoundingClientRect();
+      refreshHoverMenuContent();
+      positionHoverMenu();
+    }
+
+    function scheduleHideHoverMenu() {
+      clearTimeout(hoverMenuHideTimer);
+      hoverMenuHideTimer = setTimeout(() => {
+        const menu = document.getElementById("selHoverMenu");
+        if (menu && menu.matches(":hover")) return;
+        menu?.classList.remove("open");
+      }, 180);
+    }
+
+    function clearSelectionState() {
+      selectedHalfKeys.clear();
+      hoverMenuAnchorRect = null;
+      document.getElementById("selHoverMenu")?.classList.remove("open");
+    }
+
+    function applyAssignmentToSelected(assignFn) {
+      if (!selectedHalfKeys.size) return;
+      const keys = Array.from(selectedHalfKeys);
+      keys.forEach(k => assignFn(k));
+      clearSelectionState();
+      saveDb();
+      render();
+    }
+
+    document.getElementById("selHoverMenu").addEventListener("mouseenter", () => clearTimeout(hoverMenuHideTimer));
+    document.getElementById("selHoverMenu").addEventListener("mouseleave", scheduleHideHoverMenu);
+    document.getElementById("selHoverClearSelBtn").onclick = () => { clearSelectionState(); renderCalendar(); };
+    document.getElementById("selApplyBufferBtn").onclick = () => applyAssignmentToSelected((k) => { ensureSlot(k).subjectId = SPECIAL_SLOT_BUFFER; });
+    document.getElementById("selApplyFreeBtn").onclick = () => applyAssignmentToSelected((k) => { ensureSlot(k).subjectId = SPECIAL_SLOT_FREE; });
+    document.getElementById("selApplyEmptyBtn").onclick = () => applyAssignmentToSelected((k) => {
+      if (!db.slots[k]) return;
+      db.slots[k].subjectId = "";
+      cleanupSlot(k);
+    });
+    document.getElementById("selHoverSubjSelect").onchange = (e) => {
+      const sid = e.target.value;
+      if (!sid) return;
+      applyAssignmentToSelected((k) => { ensureSlot(k).subjectId = sid; });
+    };
+    document.getElementById("selHoverTodoSelect").onchange = (e) => {
+      const todoId = e.target.value;
+      if (!todoId) return;
+      const poolIdx = db.todos.findIndex(item => item.id === todoId);
+      if (poolIdx === -1) return;
+      const item = db.todos[poolIdx];
+      applyAssignmentToSelected((k) => {
+        const slot = ensureSlot(k);
+        slot.todos.push({ id: item.id, title: item.title, text: item.title, hours: roundQuarter(item.hours || 1), subjectId: item.subjectId || "", quad: item.quad || "schedule", done: !!item.done });
+      });
+      db.todos.splice(poolIdx, 1);
+      saveDb();
+      render();
+    };
+    document.getElementById("selHoverAddTodoBtn").onclick = () => {
+      const inp = document.getElementById("selHoverNewTodo");
+      const title = inp.value.trim();
+      if (!title) return;
+      const newId = "t_" + Date.now();
+      applyAssignmentToSelected((k) => {
+        const slot = ensureSlot(k);
+        slot.todos.push({ id: newId + "_" + k, title, text: title, hours: 1, subjectId: slot.subjectId || db.subjects[0]?.id || "", quad: "schedule", done: false });
+      });
+      inp.value = "";
+    };
+
+    window.onHalfSlotMouseDown = (e, key) => {
+      if (!shiftSelecting || e.button !== 0) return;
+      if (e.target.closest("button, input, label")) return;
+      e.preventDefault();
+      dragSelecting = true;
+      if (selectedHalfKeys.has(key) && selectedHalfKeys.size > 1) {
+        selectedHalfKeys.delete(key);
+      } else {
+        selectedHalfKeys.add(key);
+      }
+      hoverMenuAnchorRect = e.currentTarget.getBoundingClientRect();
+      renderCalendar();
+    };
+
+    window.onHalfSlotMouseEnter = (e, key) => {
+      if (dragSelecting && shiftSelecting) {
+        selectedHalfKeys.add(key);
+        hoverMenuAnchorRect = e.currentTarget.getBoundingClientRect();
+        renderCalendar();
+        return;
+      }
+      if (selectedHalfKeys.has(key)) {
+        showHoverMenuForKey(key, e.currentTarget);
+      }
+    };
+
+    window.onHalfSlotMouseLeave = (key) => {
+      if (selectedHalfKeys.has(key)) scheduleHideHoverMenu();
+    };
 
     window.onHalfSlotClick = (e, key, modalTitle) => {
-      if (isPaintActive()) {
+      if (shiftSelecting || selectedHalfKeys.size) {
         e.stopPropagation();
-        const existing = db.slots[key]?.subjectId || "";
-        if (!paintSubjectId && existing) {
-          paintSubjectId = existing;
-          syncPaintUI();
-        }
-        const changed = applySubjectToHalfSlot(key, paintSubjectId);
-        if (changed) { saveDb(); render(); }
         return;
       }
       openSlotModal(key, modalTitle);
     };
 
-    window.onHalfSlotMouseDown = (e, key) => {
-      if (!isPaintActive() || e.button !== 0) return;
-      if (e.target.closest("button, input, label")) return;
-      e.preventDefault();
-      isPaintingDrag = true;
-      paintDirty = false;
-      const existing = db.slots[key]?.subjectId || "";
-      if (!paintSubjectId && existing) {
-        paintSubjectId = existing;
-        syncPaintUI();
-      }
-      if (applySubjectToHalfSlot(key, paintSubjectId)) {
-        paintDirty = true;
-        renderPhase();
-        renderWeekOverview();
-      }
-    };
-
-    window.onHalfSlotMouseEnter = (key) => {
-      if (!isPaintActive() || !isPaintingDrag) return;
-      if (applySubjectToHalfSlot(key, paintSubjectId)) {
-        paintDirty = true;
-        renderCalendar();
-      }
-    };
-
     document.addEventListener("mouseup", () => {
-      if (isPaintingDrag) {
-        isPaintingDrag = false;
-        if (paintDirty) { paintDirty = false; saveDb(); render(); }
+      if (dragSelecting) {
+        dragSelecting = false;
+        if (selectedHalfKeys.size && hoverMenuAnchorRect) {
+          refreshHoverMenuContent();
+          positionHoverMenu();
+        }
       }
     });
 
-    document.getElementById("paintModeBtn").onclick = () => {
-      paintModeLocked = !paintModeLocked;
-      if (paintModeLocked && !paintSubjectId) paintSubjectId = db.subjects[0]?.id || SPECIAL_SLOT_BUFFER;
-      syncPaintUI();
-      renderCalendar();
-    };
-    document.getElementById("paintSubjectSelect").onchange = (e) => {
-      paintSubjectId = e.target.value;
-      renderCalendar();
-    };
-    document.getElementById("paintClearBtn").onclick = () => {
-      paintSubjectId = "";
-      document.getElementById("paintSubjectSelect").value = "";
-      renderCalendar();
-    };
-    document.getElementById("paintExitBtn").onclick = () => {
-      paintModeLocked = false;
-      shiftPaintHeld = false;
-      isPaintingDrag = false;
-      syncPaintUI();
-      renderCalendar();
-    };
-
     document.addEventListener("keydown", (e) => {
-      const tag = e.target?.tagName;
-      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable;
-      if (e.key === "Escape" && isPaintActive()) {
-        paintModeLocked = false;
-        shiftPaintHeld = false;
-        isPaintingDrag = false;
-        syncPaintUI();
-        renderCalendar();
-        return;
+      if (e.key === "Shift" && !shiftSelecting && activeView === "calendar" && calMode === "half") {
+        shiftSelecting = true;
+        document.body.classList.add("shift-selecting");
       }
-      if (e.key === "Shift" && !shiftPaintHeld && activeView === "calendar" && calMode === "half") {
-        shiftPaintHeld = true;
-        syncPaintUI();
-        renderCalendar();
-      }
-      if (!isTyping && (e.key === "p" || e.key === "P") && activeView === "calendar" && calMode === "half") {
-        paintModeLocked = !paintModeLocked;
-        if (paintModeLocked && !paintSubjectId) paintSubjectId = db.subjects[0]?.id || SPECIAL_SLOT_BUFFER;
-        syncPaintUI();
+      if (e.key === "Escape" && selectedHalfKeys.size) {
+        clearSelectionState();
         renderCalendar();
       }
     });
     document.addEventListener("keyup", (e) => {
-      if (e.key === "Shift" && shiftPaintHeld) {
-        shiftPaintHeld = false;
-        isPaintingDrag = false;
-        if (paintDirty) { paintDirty = false; saveDb(); }
-        syncPaintUI();
-        renderCalendar();
+      if (e.key === "Shift") {
+        shiftSelecting = false;
+        dragSelecting = false;
+        document.body.classList.remove("shift-selecting");
+        if (selectedHalfKeys.size && hoverMenuAnchorRect) {
+          refreshHoverMenuContent();
+          positionHoverMenu();
+        }
       }
     });
     window.addEventListener("blur", () => {
-      if (shiftPaintHeld) {
-        shiftPaintHeld = false;
-        isPaintingDrag = false;
-        syncPaintUI();
-        renderCalendar();
-      }
+      shiftSelecting = false;
+      dragSelecting = false;
+      document.body.classList.remove("shift-selecting");
     });
-
-    function getSlotTypeMeta(subjectId) {
-      if (subjectId === SPECIAL_SLOT_BUFFER) {
-        return { kind: "buffer", label: t("bufferDay"), color: "#d99b3e" };
-      }
-      if (subjectId === SPECIAL_SLOT_FREE) {
-        return { kind: "free", label: t("freeDay"), color: "#5eb386" };
-      }
-      return null;
-    }
 
     function applyWeekOverviewCollapsed() {
       const card = document.getElementById("weekOverviewCard");
@@ -1594,7 +1749,6 @@
       document.getElementById("editSemBtn").title = `${t("semester")} · ${t("editTodo").split(" ")[0]}`;
       document.getElementById("addSemBtn").title = `${t("add")} ${t("semester")}`;
 
-      document.getElementById("paintModeBtn").textContent = t("paintBtn");
       document.getElementById("weekOverviewTitle").textContent = t("weekOverview");
       document.getElementById("calQuickTodoInput").placeholder = t("quickTodoPlaceholder");
       document.getElementById("openSubjModalBtn").textContent = t("newSubject");
@@ -1605,20 +1759,13 @@
       document.getElementById("matSearchInput").placeholder = t("searchPlaceholder");
       document.getElementById("matClearFiltersBtn").textContent = t("clearFilters");
       syncSelectOptions(document.getElementById("matSortSelect"), [
-        ["newest", t("sortNewest")],
-        ["relevance", t("sortRelevance")],
-        ["size", t("sortSize")],
-        ["title", t("sortTitle")]
+        ["newest", t("sortNewest")], ["relevance", t("sortRelevance")], ["size", t("sortSize")], ["title", t("sortTitle")]
       ]);
       syncSelectOptions(document.getElementById("matRelSelect"), [
-        ["High", t("relHigh")],
-        ["Medium", t("relMedium")],
-        ["Low", t("relLow")]
+        ["High", t("relHigh")], ["Medium", t("relMedium")], ["Low", t("relLow")]
       ]);
       syncSelectOptions(document.getElementById("objStatusSelect"), [
-        ["active", t("objActive")],
-        ["paused", t("objPaused")],
-        ["done", t("objDone")]
+        ["active", t("objActive")], ["paused", t("objPaused")], ["done", t("objDone")]
       ]);
       document.getElementById("objModalTitle").textContent = t("objModalTitle");
       document.getElementById("objProgressLabel").textContent = t("objProgress");
@@ -1641,10 +1788,7 @@
       document.getElementById("schedEditTimeLabel").textContent = t("time");
       document.getElementById("schedEditHoursLabel").textContent = t("duration");
       const quadOpts = [
-        ["do_first", t("quadDoFirst")],
-        ["schedule", t("quadSchedule")],
-        ["do_quickly", t("quadDoQuickly")],
-        ["later", t("quadLater")]
+        ["do_first", t("quadDoFirst")], ["schedule", t("quadSchedule")], ["do_quickly", t("quadDoQuickly")], ["later", t("quadLater")]
       ];
       syncSelectOptions(document.getElementById("schedEditQuad"), quadOpts);
       syncSelectOptions(document.getElementById("newTodoQuad"), quadOpts);
@@ -1680,7 +1824,6 @@
       document.getElementById("todoHoursLabel").textContent = t("todoHours");
       document.getElementById("todoColorLabel").textContent = t("todoColor");
 
-      syncPaintUI();
       applyWeekOverviewCollapsed();
       render();
     }
@@ -2215,7 +2358,7 @@
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
     document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); render(); }; });
-    function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = ""; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; renderCalendar(); }
+    function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = ""; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
     window.jumpToWeekHours = (wIdx) => { weekOffset = wIdx; setCalMode("hours"); };
 
@@ -2304,12 +2447,17 @@
       return `<div class="slot-todos">` + todos.map((tItem, idx) => { const pal = shadeHexByImportance(tItem.quad || "schedule"); return `<div class="slot-todo ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border:1px solid ${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(tItem.id || "")}')"><label onclick="event.stopPropagation()"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(tItem.id || "")}',this.checked)" /><span>${esc(tItem.text || tItem.title)}</span></label><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();deleteSlotTodo('${key}',${idx})">×</button></div>`; }).join("") + `</div>`;
     }
 
+    window.toggleTippPanel = (e) => {
+      e.stopPropagation();
+      tippOpen = !tippOpen;
+      renderCalendar();
+    };
+
     function renderCalendar() {
       if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
       const weeks = getSemesterWeeks(), dayNames = currentLang === "de" ? ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
       if (calMode === "half") {
-        const paintActive = isPaintActive();
-        let html = "";
+        let html = `<div class="half-head-bar"><div class="tipp-wrap ${tippOpen ? "open" : ""}"><button type="button" class="tipp-btn" onclick="toggleTippPanel(event)">${tippOpen ? "▾" : "▸"} ${esc(t("tippLabel"))}</button><div class="tipp-panel">${esc(t("tippText"))}</div></div></div>`;
         weeks.forEach(({ index: w, wStart, wEnd }) => {
           html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()}.${wStart.getMonth() + 1} –<br>${wEnd.getDate()}.${wEnd.getMonth() + 1}</div></div><div class="days-grid">`;
           for (let d = 0; d < 7; d++) {
@@ -2321,20 +2469,22 @@
               const special = getSlotTypeMeta(slot?.subjectId);
               const subj = slot && !special ? getSubj(slot.subjectId) : null;
               const filled = !!(special || subj || slot?.note || slot?.todos?.length);
-              const matchClass = paintActive && paintSubjectId && slot?.subjectId === paintSubjectId ? "paint-match" : "";
-              const extraClass = `${special ? `filled ${special.kind}` : (filled ? "filled" : "")} ${matchClass}`;
+              const selectedCls = selectedHalfKeys.has(key) ? "selected-multi" : "";
+              const extraClass = `${special ? `filled ${special.kind}` : (filled ? "filled" : "")} ${selectedCls}`;
               const style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
               const headLabel = special ? `<span class="slot-kind-tag">[${esc(special.label)}]</span>${esc(slot.note || "")}` : esc(subj?.name || slot?.note || t("todos"));
-              html += `<div class="half-slot ${extraClass}" style="${style}" onmousedown="onHalfSlotMouseDown(event,'${key}')" onmouseenter="onHalfSlotMouseEnter('${key}')" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="onHalfSlotClick(event,'${key}','${iso} · ${label}')">`;
+              html += `<div class="half-slot ${extraClass}" style="${style}" onmousedown="onHalfSlotMouseDown(event,'${key}')" onmouseenter="onHalfSlotMouseEnter(event,'${key}')" onmouseleave="onHalfSlotMouseLeave('${key}')" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${key}')" onclick="onHalfSlotClick(event,'${key}','${iso} · ${label}')">`;
               if (!filled) html += `<div class="slot-empty">+</div>`;
-              else html += `<div class="slot-head"><span class="slot-subj" draggable="${!paintActive}" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${headLabel}</span><button class="icon-del" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`;
+              else html += `<div class="slot-head"><span class="slot-subj" draggable="true" ondragstart="onSlotDragStart(event,'${key}')" ondragend="onDragEndClear(event)">${headLabel}</span><button class="icon-del" onclick="deleteSlotBlock(event,'${key}')">×</button></div>${renderTodoListHtml(key, slot.todos)}`;
               html += `</div>`;
             });
             html += `</div>`;
           }
           html += `</div></div>`;
         });
-        document.getElementById("calendarHalfView").innerHTML = html; return;
+        document.getElementById("calendarHalfView").innerHTML = html;
+        if (selectedHalfKeys.size && hoverMenuAnchorRect) { refreshHoverMenuContent(); positionHoverMenu(); }
+        return;
       }
 
       const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)), { wStart } = weeks[safeOffset];
