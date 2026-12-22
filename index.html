@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>studyroom Studio</title>
   <link id="appFavicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23181817'/><text x='8' y='12' font-size='9' text-anchor='middle' fill='%23ecece8'>s</text></svg>" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root,
     :root[data-theme="dark"] {
@@ -906,11 +907,13 @@
     }
     .backdrop.open { display: flex; }
     #confirmModal { z-index: 80; }
+    #ethImportModal { z-index: 75; }
     .modal {
       width: 100%; max-width: 480px; background: var(--bg-sidebar);
       border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90vh; overflow-y: auto;
     }
     .modal.wide { max-width: 880px; height: min(86dvh, 760px); display: flex; flex-direction: column; }
+    .modal.eth-wide { max-width: 980px; }
     .modal.cat-modal { max-width: 620px; }
     .preview-frame { flex: 1; width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-surface); }
     .preview-img-full { max-width: 100%; max-height: 100%; object-fit: contain; margin: auto; border-radius: 8px; }
@@ -920,6 +923,67 @@
     }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; flex: 0 0 auto; }
+
+    /* Compact Excel Upload Button & Review Table */
+    .eth-btn-sm {
+      padding: 4px 9px;
+      font-size: 11px;
+      line-height: 1.2;
+      border-radius: 6px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .eth-btn-sm:hover { background: var(--bg-hover); }
+    .eth-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .eth-meta-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .eth-meta-grid input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 7px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .eth-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .eth-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 720px;
+    }
+    .eth-table th, .eth-table td {
+      border-bottom: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding: 4px;
+      text-align: left;
+    }
+    .eth-table th { background: var(--bg-elev); color: var(--muted); font-weight: 600; }
+    .eth-table input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      padding: 3px 5px;
+      font-size: 11px;
+    }
 
     @media (max-width: 820px) {
       .app { grid-template-columns: 1fr; }
@@ -1311,7 +1375,7 @@
     </div>
   </div>
 
-  <!-- Profile Modal -->
+  <!-- Profile Modal (with small Excel Import Button) -->
   <div class="backdrop" id="profileModal">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -1322,11 +1386,13 @@
         <div class="field"><label id="profileNameLabel">Anzeigename</label><input id="profileNameInput" type="text" autocomplete="name" /></div>
         <div class="field"><label id="profileEmailLabel">E-Mail</label><input id="profileEmailInput" type="email" autocomplete="username" /></div>
         <div class="field" id="profilePasswordField"><label id="profilePasswordLabel">Passwort</label><input id="profilePasswordInput" type="password" autocomplete="current-password" /></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;">
           <button type="button" class="primary" id="profileAuthBtn">Anmelden</button>
           <button type="button" class="primary" id="profileSyncUpBtn" style="display:none;">Hochladen</button>
           <button type="button" id="profileSignOutBtn" style="display:none;">Abmelden</button>
           <button type="button" id="profilePullBtn" style="display:none;">Cloud laden</button>
+          <button type="button" class="eth-btn-sm" id="ethImportBtn">Import .xlsx</button>
+          <input id="ethExcelInput" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
         </div>
       </form>
       <div class="subj-stat-box" id="profileCreatePortal" style="display:none;margin-bottom:12px;">
@@ -1338,6 +1404,53 @@
       </div>
       <div class="cal-todo-meta" id="profileSyncStatus">Nicht angemeldet</div>
       <div class="cal-todo-meta" id="profileMsg" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- ETH Excel Review & Edit Modal -->
+  <div class="backdrop" id="ethImportModal">
+    <div class="modal eth-wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;" id="ethImportModalTitle">ETH Lernplanung prüfen</h3>
+        <button type="button" onclick="closeModalById('ethImportModal')">×</button>
+      </div>
+      <div class="eth-meta-grid">
+        <label>Title <input id="ethMetaTitle" type="text" /></label>
+        <label>Source URL <input id="ethMetaSourceUrl" type="text" /></label>
+        <label>Learning Start <input id="ethMetaLearningStart" type="text" /></label>
+        <label>Exam Start <input id="ethMetaExamStart" type="text" /></label>
+        <label>Control HD <input id="ethMetaControlHd" type="text" /></label>
+        <label>Week Label <input id="ethMetaWeekLabel" type="text" /></label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;color:var(--muted);">
+        <span id="ethDraftCount">Non-empty subject slots: 0</span>
+        <button type="button" class="eth-btn-sm" id="ethAddSubjectRowBtn">+ Add Subject</button>
+      </div>
+      <div class="eth-table-wrap">
+        <table class="eth-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Fach</th>
+              <th>Motivation</th>
+              <th>Zielnote</th>
+              <th>Heute</th>
+              <th>NG</th>
+              <th>NG %</th>
+              <th>Pers. %</th>
+              <th>HD</th>
+              <th>Note</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="ethDraftSubjectsBody"></tbody>
+        </table>
+      </div>
+      <div class="cal-todo-meta" id="ethImportMsg" style="margin-bottom:10px;"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" onclick="closeModalById('ethImportModal')" data-i18n="cancel">Abbrechen</button>
+        <button type="button" class="primary" id="ethApplyImportBtn">Upload Non-Empty Data</button>
+      </div>
     </div>
   </div>
 
@@ -2436,6 +2549,290 @@
       syncTimer = setTimeout(run, 400);
     }
     function flushCloudSync() { if (sb && currentUser && pendingCloudSync) pushProfileToCloud(true); }
+
+    /* =====================================================================
+       ETH EXCEL (.xlsx) IMPORTER — strips empty & zero-placeholder cells
+       ===================================================================== */
+    const ETH_PLACEHOLDERS = new Set(["", "0", "0.0", "0,0", "null", "undefined", "n/a", "-"]);
+    const ETH_SUBJECT_FIELDS = [
+      "fach", "motivation", "zielnote", "heute",
+      "ng", "ngPercent", "personalWeightPercent", "hd", "achievedGrade"
+    ];
+    let ethDraft = null;
+
+    function ethCleanCell(ws, addr) {
+      if (!ws) return undefined;
+      const cell = ws[addr];
+      if (!cell || cell.v === undefined || cell.v === null) return undefined;
+      if (cell.t === "d" && cell.v instanceof Date) {
+        return Number.isNaN(cell.v.getTime()) ? undefined : cell.v.toISOString().slice(0, 10);
+      }
+      const text = String(cell.v).trim();
+      return ETH_PLACEHOLDERS.has(text.toLowerCase()) ? undefined : text;
+    }
+
+    function ethPruneEmpty(value) {
+      if (value === null || value === undefined) return undefined;
+      if (typeof value === "string") {
+        const trimmed = value.trim();
+        return ETH_PLACEHOLDERS.has(trimmed.toLowerCase()) ? undefined : trimmed;
+      }
+      if (Array.isArray(value)) {
+        const next = value.map(ethPruneEmpty).filter((v) => v !== undefined);
+        return next.length > 0 ? next : undefined;
+      }
+      if (typeof value === "object") {
+        const entries = Object.entries(value)
+          .map(([k, v]) => [k, ethPruneEmpty(v)])
+          .filter(([, v]) => v !== undefined);
+        return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+      }
+      return value;
+    }
+
+    function ethHasSubjectData(s) {
+      return ETH_SUBJECT_FIELDS.some((f) => Boolean(s[f]));
+    }
+
+    function parseEthWorkbook(arrayBuffer) {
+      const wb = XLSX.read(arrayBuffer, { type: "array", cellDates: true });
+      const uebersicht = wb.Sheets["Übersicht"];
+      const status = wb.Sheets["1 ETH Statusliste"];
+      const lernphase = wb.Sheets["2 ETH Lernplan (Lernphase)"];
+      const pruefungsphase = wb.Sheets["3 ETH Lernplan (Prüfungsphase)"];
+      const fachliste = wb.Sheets["4 ETH Fachliste"];
+      const wochenplan = wb.Sheets["5 ETH Wochenplan"];
+      const evaluation = wb.Sheets["6 ETH Evaluation Lernen"];
+
+      const subjects = [];
+      for (let idx = 0; idx < 12; idx++) {
+        const r = 6 + idx;
+        const cleaned = ethPruneEmpty({
+          slot: idx + 1,
+          fach: ethCleanCell(status, `C${r}`),
+          motivation: ethCleanCell(status, `D${r}`),
+          zielnote: ethCleanCell(status, `E${r}`),
+          heute: ethCleanCell(status, `F${r}`),
+          ng: ethCleanCell(status, `G${r}`),
+          ngPercent: ethCleanCell(status, `H${r}`),
+          personalWeightPercent: ethCleanCell(status, `I${r}`),
+          hd: ethCleanCell(status, `J${r}`),
+          achievedGrade: ethCleanCell(evaluation, `E${r}`)
+        });
+        if (cleaned && ethHasSubjectData(cleaned)) subjects.push(cleaned);
+      }
+
+      const fachlisteBlocks = [];
+      if (fachliste) {
+        for (let startCol = 1; startCol < 145; startCol += 12) {
+          const col = (offset) => XLSX.utils.encode_col(startCol + offset);
+          const materials = [];
+          for (let r = 16; r <= 24; r++) {
+            const item = ethCleanCell(fachliste, `${col(0)}${r}`);
+            if (!item) continue;
+            const important = ethCleanCell(fachliste, `${col(8)}${r}`);
+            materials.push(important ? { item, important } : { item });
+          }
+          const topics = [];
+          for (let i = 0; i < 15; i++) {
+            const r = 39 + i * 2;
+            const cleanedTopic = ethPruneEmpty({
+              index: i + 1,
+              topic: ethCleanCell(fachliste, `${col(1)}${r}`),
+              currentLevel: ethCleanCell(fachliste, `${col(6)}${r}`),
+              priority: ethCleanCell(fachliste, `${col(7)}${r}`),
+              hours: ethCleanCell(fachliste, `${col(8)}${r}`),
+              done: ethCleanCell(fachliste, `${col(9)}${r}`),
+              newLevel: ethCleanCell(fachliste, `${col(10)}${r}`)
+            });
+            if (cleanedTopic && Object.keys(cleanedTopic).length > 1) topics.push(cleanedTopic);
+          }
+          const block = ethPruneEmpty({
+            subject: ethCleanCell(fachliste, `${col(1)}4`),
+            examDateTimeRoom: ethCleanCell(fachliste, `${col(0)}9`),
+            duration: ethCleanCell(fachliste, `${col(0)}11`),
+            questionTypes: ethCleanCell(fachliste, `${col(3)}9`),
+            gradeWeight: ethCleanCell(fachliste, `${col(3)}11`),
+            allowedAids: ethCleanCell(fachliste, `${col(6)}9`),
+            summaryHd: ethCleanCell(fachliste, `${col(6)}11`),
+            consultationNotes: ethCleanCell(fachliste, `${col(0)}27`),
+            materials: materials.length ? materials : undefined,
+            topics: topics.length ? topics : undefined
+          });
+          if (block) fachlisteBlocks.push(block);
+        }
+      }
+
+      const metadata = ethPruneEmpty({
+        sourceUrl: ethCleanCell(uebersicht, "B5"),
+        workbookTitle: ethCleanCell(uebersicht, "B6"),
+        sheetCount: wb.SheetNames.length,
+        learningPhaseStart: ethCleanCell(lernphase, "F7"),
+        learningAvailableHd: ethCleanCell(lernphase, "D10"),
+        examPhaseStart: ethCleanCell(pruefungsphase, "F7"),
+        examAvailableHd: ethCleanCell(pruefungsphase, "D10"),
+        statusTotalHd: ethCleanCell(status, "J18"),
+        statusControlWeight: ethCleanCell(status, "I19"),
+        statusControlHd: ethCleanCell(status, "J19"),
+        weekLabel: ethCleanCell(wochenplan, "H2")
+      });
+
+      return { metadata: metadata || {}, subjects, fachlisteBlocks };
+    }
+
+    function renderEthDraftTable() {
+      const tbody = document.getElementById("ethDraftSubjectsBody");
+      const list = ethDraft?.subjects || [];
+      document.getElementById("ethDraftCount").textContent = `Non-empty subject slots: ${list.length}`;
+      tbody.innerHTML = "";
+      list.forEach((s, idx) => {
+        const tr = document.createElement("tr");
+        const tdSlot = document.createElement("td");
+        tdSlot.textContent = s.slot;
+        tr.appendChild(tdSlot);
+
+        ETH_SUBJECT_FIELDS.forEach((field) => {
+          const td = document.createElement("td");
+          const inp = document.createElement("input");
+          inp.value = s[field] || "";
+          inp.addEventListener("input", (e) => { ethDraft.subjects[idx][field] = e.target.value; });
+          td.appendChild(inp);
+          tr.appendChild(td);
+        });
+
+        const tdDel = document.createElement("td");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "icon-del";
+        delBtn.textContent = "×";
+        delBtn.onclick = () => { ethDraft.subjects.splice(idx, 1); renderEthDraftTable(); };
+        tdDel.appendChild(delBtn);
+        tr.appendChild(tdDel);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("ethImportBtn").onclick = () => document.getElementById("ethExcelInput").click();
+    document.getElementById("ethExcelInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      document.getElementById("profileMsg").textContent = "";
+      document.getElementById("ethImportMsg").textContent = "";
+      try {
+        const buf = await file.arrayBuffer();
+        ethDraft = parseEthWorkbook(buf);
+        document.getElementById("ethMetaTitle").value = ethDraft.metadata.workbookTitle || "";
+        document.getElementById("ethMetaSourceUrl").value = ethDraft.metadata.sourceUrl || "";
+        document.getElementById("ethMetaLearningStart").value = ethDraft.metadata.learningPhaseStart || "";
+        document.getElementById("ethMetaExamStart").value = ethDraft.metadata.examPhaseStart || "";
+        document.getElementById("ethMetaControlHd").value = ethDraft.metadata.statusControlHd || "";
+        document.getElementById("ethMetaWeekLabel").value = ethDraft.metadata.weekLabel || "";
+        renderEthDraftTable();
+        document.getElementById("ethImportModal").classList.add("open");
+      } catch (err) {
+        document.getElementById("profileMsg").textContent = "Could not parse .xlsx file.";
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    document.getElementById("ethAddSubjectRowBtn").onclick = () => {
+      if (!ethDraft) return;
+      const nextSlot = ethDraft.subjects.reduce((m, s) => Math.max(m, s.slot), 0) + 1;
+      ethDraft.subjects.push({ slot: nextSlot });
+      renderEthDraftTable();
+    };
+
+    document.getElementById("ethApplyImportBtn").onclick = () => {
+      if (!ethDraft) return;
+      const prunedSubjects = (ethDraft.subjects || [])
+        .map(ethPruneEmpty)
+        .filter((s) => s && ethHasSubjectData(s));
+
+      const payload = ethPruneEmpty({
+        metadata: {
+          ...ethDraft.metadata,
+          workbookTitle: document.getElementById("ethMetaTitle").value,
+          sourceUrl: document.getElementById("ethMetaSourceUrl").value,
+          learningPhaseStart: document.getElementById("ethMetaLearningStart").value,
+          examPhaseStart: document.getElementById("ethMetaExamStart").value,
+          statusControlHd: document.getElementById("ethMetaControlHd").value,
+          weekLabel: document.getElementById("ethMetaWeekLabel").value
+        },
+        subjects: prunedSubjects.length ? prunedSubjects : undefined,
+        fachlisteBlocks: ethDraft.fachlisteBlocks
+      });
+
+      if (!payload) {
+        document.getElementById("ethImportMsg").textContent = "No non-empty cells found to upload.";
+        return;
+      }
+
+      // 1. Update/Create Semester if start/end dates exist
+      if (payload.metadata?.learningPhaseStart || payload.metadata?.examPhaseStart) {
+        const semName = payload.metadata.workbookTitle || "ETH Wintersession";
+        const startDate = payload.metadata.learningPhaseStart || toIso(new Date());
+        const endDate = payload.metadata.examPhaseStart || startDate;
+        let curSem = getCurrentSem();
+        if (!curSem) {
+          const id = "sem_" + Date.now();
+          curSem = { id, name: semName, startDate, endDate, linkedIds: [] };
+          db.semesters[id] = curSem;
+          db.activeSemesterId = id;
+        } else {
+          if (payload.metadata.learningPhaseStart) curSem.startDate = startDate;
+          if (payload.metadata.examPhaseStart) curSem.endDate = endDate;
+        }
+      }
+
+      // 2. Merge non-empty subjects into db.subjects
+      const palette = ["#b85d79", "#7a5c78", "#5b7f8c", "#6c8c6b", "#9c7c8e", "#8c7a6b"];
+      let addedSubjects = 0;
+      (payload.subjects || []).forEach((s) => {
+        if (!s.fach) return;
+        const exists = db.subjects.some((x) => x.name.toLowerCase() === s.fach.toLowerCase());
+        if (!exists) {
+          const rawW = parseFloat(String(s.personalWeightPercent || "").replace(",", "."));
+          db.subjects.push({
+            id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            name: s.fach,
+            ects: 3,
+            weight: Number.isFinite(rawW) ? clampWeight(rawW <= 1 && rawW > 0 ? rawW * 100 : rawW) : 20,
+            color: palette[db.subjects.length % palette.length]
+          });
+          addedSubjects++;
+        }
+      });
+      if (addedSubjects > 0) rebalanceWeights(null, 0);
+
+      // 3. Import non-empty topics from 4 ETH Fachliste as todos
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
+      let addedTodos = 0;
+      (payload.fachlisteBlocks || []).forEach((block) => {
+        const matchedSubj = block.subject
+          ? db.subjects.find((x) => x.name.toLowerCase() === block.subject.toLowerCase())
+          : null;
+        (block.topics || []).forEach((tp) => {
+          if (!tp.topic) return;
+          db.todos.unshift({
+            id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+            title: tp.topic,
+            hours: roundQuarter(parseFloat(String(tp.hours || "1").replace(",", ".")) || 1),
+            subjectId: matchedSubj?.id || "",
+            quad: fallbackCat,
+            done: false
+          });
+          addedTodos++;
+        });
+      });
+
+      syncWeekOffsetToToday();
+      saveDb();
+      render();
+      closeModalById("ethImportModal");
+      document.getElementById("profileMsg").textContent = `Imported ${addedSubjects} subject(s), ${addedTodos} topic(s).`;
+    };
 
     /* Semesters & Subjects */
     function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0] || null; }
