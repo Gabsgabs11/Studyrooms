@@ -24,10 +24,10 @@
       --exam-bg: #e6e6e1;
       --exam-border: #d4d4ce;
       --exam-text: #141413;
-      --buffer-bg: rgba(217, 155, 62, 0.16);
-      --buffer-border: #d99b3e;
-      --free-bg: rgba(94, 179, 134, 0.16);
-      --free-border: #5eb386;
+      --buffer-bg: rgba(140, 140, 134, 0.14);
+      --buffer-border: #76766f;
+      --free-bg: rgba(114, 118, 116, 0.14);
+      --free-border: #5e625f;
       --slot-todo-bg: rgba(0, 0, 0, 0.24);
       --overlay-bg: rgba(0, 0, 0, 0.65);
       --radius: 10px;
@@ -51,10 +51,10 @@
       --exam-bg: #1f1f1c;
       --exam-border: #1f1f1c;
       --exam-text: #ffffff;
-      --buffer-bg: rgba(217, 155, 62, 0.14);
-      --buffer-border: #c58628;
-      --free-bg: rgba(74, 163, 116, 0.14);
-      --free-border: #4aa374;
+      --buffer-bg: rgba(132, 132, 126, 0.12);
+      --buffer-border: #8d8d85;
+      --free-bg: rgba(108, 112, 110, 0.12);
+      --free-border: #747875;
       --slot-todo-bg: rgba(23, 23, 21, 0.08);
       --overlay-bg: rgba(20, 20, 19, 0.45);
     }
@@ -334,7 +334,7 @@
       color: var(--muted);
       font-size: 11px;
       line-height: 1.45;
-      max-width: 420px;
+      max-width: 440px;
       user-select: none;
       pointer-events: none;
     }
@@ -391,6 +391,7 @@
       border: 1px solid var(--border);
     }
     .sel-hover-chip:hover { background: var(--bg-hover); border-color: var(--text); }
+    .sel-hover-chip.danger-chip:hover { border-color: #ef4444; color: #ef4444; }
     .sel-hover-menu select,
     .sel-hover-menu input {
       width: 100%;
@@ -1067,6 +1068,9 @@
         <button type="button" class="sel-hover-chip" id="selApplyEmptyBtn">
           <span id="selEmptyText">Leeren</span>
         </button>
+        <button type="button" class="sel-hover-chip danger-chip" id="selDeleteBlocksBtn">
+          <span id="selDeleteText">Löschen</span>
+        </button>
       </div>
     </div>
 
@@ -1381,7 +1385,7 @@
         quadDoFirst: "Sofort erledigen", quadSchedule: "Einplanen", quadDoQuickly: "Schnell erledigen", quadLater: "Später",
         bufferDay: "Puffer", freeDay: "Pause", halfDaysAvailable: "Halbtage",
         tippLabel: "Tipp",
-        tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere ohne Bestätigung auszuwählen. Danach über die Auswahl hovern, um Fach, Puffer, Pause oder To-Do zuzuweisen.",
+        tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen. Danach über die Auswahl hovern zum Zuweisen oder Löschen (auch Entf/Backspace).",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do..."
       },
       en: {
@@ -1419,7 +1423,7 @@
         quadDoFirst: "Do first", quadSchedule: "Schedule", quadDoQuickly: "Do quickly", quadLater: "Later",
         bufferDay: "Buffer", freeDay: "Break", halfDaysAvailable: "Half-days",
         tippLabel: "Tipp",
-        tippText: "Hold Shift and click or drag half-days to multi-select without confirming each one. Then hover over the selection to assign a subject, buffer, break, or to-do.",
+        tippText: "Hold Shift and click or drag half-days to select multiple. Then hover over the selection to assign or delete (or press Delete/Backspace).",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do..."
       }
     };
@@ -1507,8 +1511,9 @@
     }
 
     function getSlotTypeMeta(subjectId) {
-      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: "#d99b3e" };
-      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: "#5eb386" };
+      const isLight = (document.documentElement.getAttribute("data-theme") || "dark") === "light";
+      if (subjectId === SPECIAL_SLOT_BUFFER) return { kind: "buffer", label: t("bufferDay"), color: isLight ? "#8d8d85" : "#76766f" };
+      if (subjectId === SPECIAL_SLOT_FREE) return { kind: "free", label: t("freeDay"), color: isLight ? "#747875" : "#5e625f" };
       return null;
     }
 
@@ -1540,6 +1545,7 @@
       document.getElementById("selBufferText").textContent = t("bufferDay");
       document.getElementById("selFreeText").textContent = t("freeDay");
       document.getElementById("selEmptyText").textContent = t("clearSlot");
+      document.getElementById("selDeleteText").textContent = t("delete");
       document.getElementById("selHoverSubjLabel").textContent = t("subject");
       document.getElementById("selHoverTodoLabel").textContent = t("todos");
       document.getElementById("selHoverNewTodo").placeholder = t("newTodoShort");
@@ -1587,6 +1593,35 @@
       render();
     }
 
+    function deleteSelectedHalfBlocks() {
+      if (!selectedHalfKeys.size) return;
+      const keys = Array.from(selectedHalfKeys);
+      keys.forEach(k => {
+        const slot = db.slots[k];
+        if (slot?.todos?.length) {
+          slot.todos.forEach(item => {
+            const id = item.id;
+            const title = item.text || item.title || t("defaultTodoTitle");
+            if (id) purgeTodoEverywhere(id);
+            if (!db.todos.some(pt => pt.id === id)) {
+              db.todos.unshift({
+                id: id || ("t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+                title,
+                hours: roundQuarter(item.hours || 1),
+                subjectId: item.subjectId || slot.subjectId || "",
+                quad: item.quad || "schedule",
+                done: !!item.done
+              });
+            }
+          });
+        }
+        delete db.slots[k];
+      });
+      clearSelectionState();
+      saveDb();
+      render();
+    }
+
     document.getElementById("selHoverMenu").addEventListener("mouseenter", () => clearTimeout(hoverMenuHideTimer));
     document.getElementById("selHoverMenu").addEventListener("mouseleave", scheduleHideHoverMenu);
     document.getElementById("selHoverClearSelBtn").onclick = () => { clearSelectionState(); renderCalendar(); };
@@ -1597,6 +1632,7 @@
       db.slots[k].subjectId = "";
       cleanupSlot(k);
     });
+    document.getElementById("selDeleteBlocksBtn").onclick = deleteSelectedHalfBlocks;
     document.getElementById("selHoverSubjSelect").onchange = (e) => {
       const sid = e.target.value;
       if (!sid) return;
@@ -1677,9 +1713,16 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      const tag = e.target?.tagName;
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target?.isContentEditable;
       if (e.key === "Shift" && !shiftSelecting && activeView === "calendar" && calMode === "half") {
         shiftSelecting = true;
         document.body.classList.add("shift-selecting");
+      }
+      if (!isTyping && (e.key === "Delete" || e.key === "Backspace") && selectedHalfKeys.size) {
+        e.preventDefault();
+        deleteSelectedHalfBlocks();
+        return;
       }
       if (e.key === "Escape" && selectedHalfKeys.size) {
         clearSelectionState();
