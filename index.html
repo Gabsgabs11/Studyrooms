@@ -333,8 +333,34 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
+    }
+    .past-weeks-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--bg-elev);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .current-week-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text);
+      margin-top: 6px;
     }
     .tipp-wrap {
       position: relative;
@@ -538,6 +564,8 @@
     }
     .week-ov-card:hover { border-color: var(--muted); background: var(--bg-hover); }
     .week-ov-card.active { border-color: var(--text); }
+    .week-ov-card.is-today-week { box-shadow: inset 0 0 0 1px var(--accent); }
+    .week-ov-card.is-past-week { opacity: 0.72; }
     .week-ov-card.has-exam { border-color: var(--exam-border); }
     .week-ov-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 12px; }
     .week-ov-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
@@ -553,10 +581,17 @@
     }
 
     .week-row {
-      display: grid; grid-template-columns: 78px 1fr; gap: 14px;
+      display: grid; grid-template-columns: 88px 1fr; gap: 14px;
       padding: 14px 0; border-top: 1px solid var(--border-subtle);
     }
     .week-row:first-child { border-top: none; padding-top: 0; }
+    .week-row.is-today-week {
+      background: rgba(184, 93, 121, 0.05);
+      border-radius: 8px;
+      padding: 12px 10px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
     .week-num { font-size: 24px; font-weight: 700; line-height: 1; }
     .week-range { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
@@ -1483,7 +1518,13 @@
         bufferDay: "Puffer", freeDay: "Freizeit", halfDaysAvailable: "Halbtage",
         tippLabel: "Tipp",
         tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen. Danach über die Auswahl hovern zum Zuweisen oder Löschen (auch Entf/Backspace).",
-        selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do..."
+        selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
+        showPastWeeks: "Vergangene Wochen anzeigen ({n})",
+        hidePastWeeks: "Vergangene Wochen ausblenden",
+        pastWeeksHiddenMsg: "{n} vergangene Wochen ausgeblendet.",
+        currentWeekBadge: "Aktuelle Woche",
+        pastWeekBadge: "Vergangen",
+        snapToday: "Heute"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", objectives: "Objectives", focus: "Focus",
@@ -1522,7 +1563,13 @@
         bufferDay: "Buffer", freeDay: "Free time", halfDaysAvailable: "Half-days",
         tippLabel: "Tipp",
         tippText: "Hold Shift and click or drag half-days to select multiple. Then hover over the selection to assign or delete (or press Delete/Backspace).",
-        selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do..."
+        selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
+        showPastWeeks: "Show past weeks ({n})",
+        hidePastWeeks: "Hide past weeks",
+        pastWeeksHiddenMsg: "{n} past weeks hidden.",
+        currentWeekBadge: "Current week",
+        pastWeekBadge: "Past",
+        snapToday: "Today"
       }
     };
 
@@ -1563,6 +1610,7 @@
     let activeView = "calendar";
     let calMode = "half";
     let weekOffset = 0;
+    let showPastWeeks = false;
     let weekOverviewCollapsed = false;
     let tippOpen = false;
     let todoFilter = "ALL";
@@ -1597,6 +1645,41 @@
     window.setInputToday = (inputId) => {
       const el = document.getElementById(inputId);
       if (el) el.value = toIso(new Date());
+    };
+
+    function getTodayMidnight() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    function getCurrentWeekIndex(weeks = getSemesterWeeks()) {
+      if (!weeks.length) return 0;
+      const today = getTodayMidnight();
+      const match = weeks.findIndex(w => {
+        const end = new Date(w.wEnd);
+        end.setHours(23, 59, 59, 999);
+        return today >= w.wStart && today <= end;
+      });
+      if (match !== -1) return match;
+      if (today < weeks[0].wStart) return 0;
+      return weeks.length - 1;
+    }
+
+    function syncWeekOffsetToToday() {
+      const weeks = getSemesterWeeks();
+      weekOffset = getCurrentWeekIndex(weeks);
+    }
+
+    window.togglePastWeeks = () => {
+      showPastWeeks = !showPastWeeks;
+      renderCalendar();
+    };
+
+    window.jumpToTodayWeek = () => {
+      showPastWeeks = false;
+      syncWeekOffsetToToday();
+      renderCalendar();
     };
 
     function getCategory(id) {
@@ -2299,7 +2382,7 @@
     async function handleSignOut() {
       if (isSigningOut) return; isSigningOut = true;
       try { if (sb) await sb.auth.signOut({ scope: "local" }); } finally {
-        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); weekOffset = 0; applyBufferColor(); rebuildCategorySelects(); render(); closeProfileModal(); isSigningOut = false;
+        currentUser = null; activeUserId = "guest"; db = loadDbForUser("guest"); showPastWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); closeProfileModal(); isSigningOut = false;
       }
     }
     document.getElementById("profileSignOutBtn").onclick = handleSignOut;
@@ -2308,7 +2391,7 @@
       const { data } = await sb.from("user_profiles").select("data, updated_at").eq("user_id", currentUser.id).maybeSingle();
       if (!data?.data) return;
       if (force || (Date.parse(data.updated_at || 0) || 0) > (Date.parse(db.updatedAt || 0) || 0)) {
-        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; applyBufferColor(); rebuildCategorySelects(); render();
+        isApplyingRemote = true; db = normalizeDb({ ...data.data, updatedAt: data.updated_at }); isApplyingRemote = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render();
       }
     }
     async function pushProfileToCloud(immediate = false) {
@@ -2401,7 +2484,7 @@
       const linked = (cur?.linkedIds || []).map(id => db.semesters[id]).filter(Boolean);
       document.getElementById("semLinkedBadges").innerHTML = linked.map(l => `<span class="sem-linked-chip">+ ${esc(l.name)}</span>`).join("");
     }
-    document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; weekOffset = 0; saveDb(); render(); };
+    document.getElementById("semSelect").onchange = (e) => { db.activeSemesterId = e.target.value; showPastWeeks = false; syncWeekOffsetToToday(); saveDb(); render(); };
     document.getElementById("addSemBtn").onclick = () => { editingSemMode = "create"; document.getElementById("semNameInput").value = ""; document.getElementById("semStartInput").value = toIso(new Date()); document.getElementById("semEndInput").value = toIso(new Date(Date.now() + 30 * 86400000)); document.getElementById("semDeleteBtn").style.display = "none"; populateCombineSelect(""); document.getElementById("semModal").classList.add("open"); };
     document.getElementById("editSemBtn").onclick = () => { const sem = getCurrentSem(); if (!sem) return document.getElementById("addSemBtn").click(); editingSemMode = "edit"; document.getElementById("semNameInput").value = sem.name; document.getElementById("semStartInput").value = sem.startDate; document.getElementById("semEndInput").value = sem.endDate || sem.startDate; document.getElementById("semDeleteBtn").style.display = ""; populateCombineSelect(sem.id); document.getElementById("semModal").classList.add("open"); };
     document.getElementById("semSaveBtn").onclick = () => {
@@ -2411,7 +2494,7 @@
       if (editingSemMode === "create" || !getCurrentSem()) { const id = "sem_" + Date.now(); targetSem = { id, name, startDate: s, endDate: e, linkedIds: [] }; db.semesters[id] = targetSem; db.activeSemesterId = id; }
       else { targetSem = getCurrentSem(); targetSem.name = name; targetSem.startDate = s; targetSem.endDate = e; }
       if (combineId) combineSemesters(targetSem, combineId);
-      weekOffset = 0; saveDb(); closeModalById("semModal"); render();
+      showPastWeeks = false; syncWeekOffsetToToday(); saveDb(); closeModalById("semModal"); render();
     };
     document.getElementById("semDeleteBtn").onclick = () => { const cur = getCurrentSem(); if (!cur) return; Object.values(db.semesters).forEach(s => { if (Array.isArray(s.linkedIds)) s.linkedIds = s.linkedIds.filter(id => id !== cur.id); }); delete db.semesters[cur.id]; db.activeSemesterId = Object.keys(db.semesters)[0] || ""; saveDb(); closeModalById("semModal"); render(); };
 
@@ -2594,17 +2677,17 @@
     window.deleteSlotTodo = (key, idx) => { const target = db.slots[key]?.todos?.[idx]; if (!target) return; unscheduleTodoToPool(target.id || `${key}_${idx}`, { ...target, id: target.id || `${key}_${idx}` }); };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
-    document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); render(); }; });
-    function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = ""; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); renderCalendar(); }
+    document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { showPastWeeks = false; syncWeekOffsetToToday(); } render(); }; });
+    function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("weekOverviewCard").style.display = ""; document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); syncWeekOffsetToToday(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
-    window.jumpToWeekHours = (wIdx) => { weekOffset = wIdx; setCalMode("hours"); };
+    window.jumpToWeekHours = (wIdx) => { const currentIdx = getCurrentWeekIndex(); if (wIdx < currentIdx) showPastWeeks = true; weekOffset = wIdx; setCalMode("hours"); };
 
     document.getElementById("calQuickTodoForm").onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"); const title = inp.value.trim(); if (!title) return; const fallbackCat = getOrderedCategories()[0]?.id || "schedule"; db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: db.subjects[0]?.id || "", quad: fallbackCat, done: false }); inp.value = ""; hInp.value = "1"; saveDb(); render(); };
     function renderCalendarTodoStrip() { const openUnscheduled = db.todos.filter(t => !t.done).length; document.getElementById("calTodoSummary").textContent = ` · ${openUnscheduled} ${t("openTodos")}`; const pool = document.getElementById("calTodoPool"); if (!db.todos.length) { pool.innerHTML = `<span class="cal-todo-meta">${t("noTodos")}</span>`; return; } pool.innerHTML = db.todos.map(tItem => `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`).join(""); }
 
     function getPhaseTimelineRange(sem) {
       const { start: semStart, end: semEnd } = getCombinedDateBounds(sem);
-      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const today = getTodayMidnight();
       const contentDates = [];
       Object.entries(db.slots).forEach(([k, s]) => { if (!isHalfSlotKey(k) || !s) return; if (s.subjectId || s.note || s.todos?.length) { const { date } = parseSlotKey(k); if (date) contentDates.push(parseIsoDate(date)); } });
       db.exams.forEach(ex => { if (ex?.date) contentDates.push(parseIsoDate(ex.date)); });
@@ -2627,7 +2710,7 @@
       const availableHalfDays = Math.max(0, totalHalfDays - bufferCount - freeCount);
       const { start, end } = getPhaseTimelineRange(sem);
       const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
-      const today = new Date(); today.setHours(0, 0, 0, 0); const showToday = today >= start && today <= end, todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
+      const today = getTodayMidnight(); const showToday = today >= start && today <= end, todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
       document.getElementById("calRangeSub").textContent = groupLabel;
       const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId !== SPECIAL_SLOT_BUFFER && s.subjectId !== SPECIAL_SLOT_FREE && (s.subjectId || s.note || s.todos?.length)).length;
       const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => { const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)}</span></div>`; }).join("");
@@ -2658,6 +2741,7 @@
 
     function renderWeekOverview() {
       const weeks = getSemesterWeeks(); if (!weeks.length) return; applyWeekOverviewCollapsed();
+      const currentWeekIdx = getCurrentWeekIndex(weeks);
       const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
       document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
         const startIso = toIso(wStart), endIso = toIso(wEnd);
@@ -2671,7 +2755,10 @@
               return `<div class="week-ov-exam" title="${esc(label)}"><span class="dot" style="background:${s?.color || "var(--accent)"};"></span><span style="overflow:hidden;text-overflow:ellipsis;">${esc(label)}</span></div>`;
             }).join("") + `</div>`
           : "";
-        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""} ${weekExams.length ? "has-exam" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${halfPlanned}/14</span></div><div class="week-ov-dates">${startIso} – ${endIso}</div><div class="week-ov-bar"><i style="width:${Math.round((halfPlanned / 14) * 100)}%;"></i></div>${examsHtml}</div>`;
+        const isTodayWeek = w === currentWeekIdx;
+        const isPastWeek = w < currentWeekIdx;
+        const tag = isTodayWeek ? `<span class="current-week-badge" style="margin-top:0;font-size:9px;">${esc(t("today"))}</span>` : (isPastWeek ? `<span style="font-size:9px;color:var(--muted);">${esc(t("pastWeekBadge"))}</span>` : "");
+        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""} ${isTodayWeek ? "is-today-week" : ""} ${isPastWeek ? "is-past-week" : ""} ${weekExams.length ? "has-exam" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${tag || `${halfPlanned}/14`}</span></div><div class="week-ov-dates">${startIso} – ${endIso}</div><div class="week-ov-bar"><i style="width:${Math.round((halfPlanned / 14) * 100)}%;"></i></div>${examsHtml}</div>`;
       }).join("");
     }
 
@@ -2686,10 +2773,26 @@
     function renderCalendar() {
       if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
       const weeks = getSemesterWeeks(), dayNames = currentLang === "de" ? ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+      const currentWeekIdx = getCurrentWeekIndex(weeks);
       if (calMode === "half") {
-        let html = `<div class="half-head-bar"><div class="tipp-wrap ${tippOpen ? "open" : ""}"><button type="button" class="tipp-btn" onclick="toggleTippPanel(event)">${tippOpen ? "▾" : "▸"} ${esc(t("tippLabel"))}</button><div class="tipp-panel">${esc(t("tippText"))}</div></div></div>`;
-        weeks.forEach(({ index: w, wStart, wEnd }) => {
-          html += `<div class="week-row"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()}.${wStart.getMonth() + 1} –<br>${wEnd.getDate()}.${wEnd.getMonth() + 1}</div></div><div class="days-grid">`;
+        const pastCount = currentWeekIdx;
+        const visibleWeeks = showPastWeeks ? weeks : weeks.filter(w => w.index >= currentWeekIdx);
+        const pastBtnLabel = showPastWeeks
+          ? t("hidePastWeeks")
+          : t("showPastWeeks").replace("{n}", String(pastCount));
+        let html = `<div class="half-head-bar">
+          <div class="tipp-wrap ${tippOpen ? "open" : ""}"><button type="button" class="tipp-btn" onclick="toggleTippPanel(event)">${tippOpen ? "▾" : "▸"} ${esc(t("tippLabel"))}</button><div class="tipp-panel">${esc(t("tippText"))}</div></div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+            ${pastCount > 0 ? `<button type="button" onclick="togglePastWeeks()">${showPastWeeks ? "↑" : "←"} ${esc(pastBtnLabel)}</button>` : ""}
+            <button type="button" class="subtle-trigger" onclick="jumpToTodayWeek()">${esc(t("snapToday"))}</button>
+          </div>
+        </div>`;
+        if (!showPastWeeks && pastCount > 0) {
+          html += `<div class="past-weeks-banner"><span>${esc(t("pastWeeksHiddenMsg").replace("{n}", String(pastCount)))}</span><button type="button" onclick="togglePastWeeks()">← ${esc(t("showPastWeeks").replace("{n}", String(pastCount)))}</button></div>`;
+        }
+        visibleWeeks.forEach(({ index: w, wStart, wEnd }) => {
+          const isTodayWeek = w === currentWeekIdx;
+          html += `<div class="week-row ${isTodayWeek ? "is-today-week" : ""}"><div><div class="week-num">${String(w + 1).padStart(2, "0")}</div><div class="week-range">${wStart.getDate()}.${wStart.getMonth() + 1} –<br>${wEnd.getDate()}.${wEnd.getMonth() + 1}</div>${isTodayWeek ? `<div class="current-week-badge">${esc(t("currentWeekBadge"))}</div>` : ""}</div><div class="days-grid">`;
           for (let d = 0; d < 7; d++) {
             const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt);
             html += `<div class="day-col"><div class="day-label">${dayNames[d]} ${dt.getDate()}</div>`;
@@ -2718,13 +2821,15 @@
       }
 
       const safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1)), { wStart } = weeks[safeOffset];
+      const isTodayWeek = safeOffset === currentWeekIdx;
+      const isPastWeek = safeOffset < currentWeekIdx;
       const days = Array.from({ length: 7 }, (_, i) => { const dt = new Date(wStart); dt.setDate(wStart.getDate() + i); return { iso: toIso(dt), label: `${dayNames[i]} ${dt.getDate()}.${dt.getMonth() + 1}` }; });
       const hours = Array.from({ length: 17 }, (_, i) => i + 6), blobsByDay = {};
       days.forEach(d => { blobsByDay[d.iso] = []; });
       Object.entries(db.slots).forEach(([key, slot]) => { if (isHalfSlotKey(key) || !slot) return; const { date, hour, minute } = parseSlotKey(key); if (!blobsByDay[date] || hour === null) return; const startMins = hour * 60 + minute; (slot.todos || []).forEach((tItem, idx) => { const dur = roundQuarter(tItem.hours || 1); blobsByDay[date].push({ key, idx, todo: tItem, subj: getSubj(slot.subjectId), startMins, endMins: startMins + dur * 60, dur, col: 0, cols: 1 }); }); });
       days.forEach(d => { const list = blobsByDay[d.iso].sort((a, b) => a.startMins - b.startMins); list.forEach((b, i) => { const overlapping = list.filter((o, j) => j !== i && o.startMins < b.endMins && o.endMins > b.startMins); const usedCols = new Set(overlapping.map(o => o.col)); let c = 0; while (usedCols.has(c)) c++; b.col = c; const maxCols = Math.max(c + 1, ...overlapping.map(o => o.col + 1)); b.cols = maxCols; overlapping.forEach(o => { o.cols = Math.max(o.cols, maxCols); }); }); });
       const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
-      let html = `<div class="hours-toolbar"><div><strong>W${String(safeOffset + 1).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</strong></div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">←</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">→</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
+      let html = `<div class="hours-toolbar"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><strong>W${String(safeOffset + 1).padStart(2, "0")} · ${days[0].label} – ${days[6].label}</strong>${isTodayWeek ? `<span class="current-week-badge" style="margin-top:0;">${esc(t("currentWeekBadge"))}</span>` : (isPastWeek ? `<span class="obj-badge">${esc(t("pastWeekBadge"))}</span>` : "")}</div><div style="display:flex;gap:6px;"><button onclick="weekOffset=Math.max(0,weekOffset-1);renderCalendar()">←</button><button onclick="jumpToTodayWeek()" ${isTodayWeek ? "disabled" : ""}>${esc(t("snapToday"))}</button><button onclick="weekOffset=Math.min(${weeks.length - 1},weekOffset+1);renderCalendar()">→</button></div></div><div class="hours-grid"><table class="hours-table"><thead><tr><th style="width:62px;">24h</th>${days.map(d => `<th>${d.label}</th>`).join("")}</tr></thead><tbody>`;
       hours.forEach(h => { const hh = String(h).padStart(2, "0"); html += `<tr><td class="hour-label">${hh}:00</td>`; days.forEach(d => { const baseMins = h * 60, cellKey = minutesToKey(d.iso, baseMins); const matching = (blobsByDay[d.iso] || []).filter(b => b.startMins >= baseMins && b.startMins < baseMins + 60); html += `<td class="hour-cell" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDrop(event,'${cellKey}')" onclick="openSlotModal('${cellKey}','${d.iso} · ${hh}:00')"><div class="quarter-lines"><i></i><i></i><i></i><i></i></div>`; matching.forEach(b => { const topPx = Math.round(((b.startMins - baseMins) / 60) * HOUR_ROW_PX) + 1, heightPx = Math.max(20, Math.round(b.dur * HOUR_ROW_PX) - 2), widthPct = 100 / b.cols, leftPct = b.col * widthPct, pal = shadeHexByCategory(b.todo?.quad || fallbackCat), title = b.todo?.text || b.todo?.title || t("defaultTodoTitle"), todoId = b.todo?.id || ""; const overlapCls = b.cols > 1 ? "overlapping" : ""; html += `<div class="hour-blob ${overlapCls}" title="${esc(title)}" style="top:${topPx}px;height:${heightPx}px;left:calc(${leftPct}% + 1px);width:calc(${widthPct}% - 2px);background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${b.key}',${Math.max(0, b.idx)})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(todoId)}')"><div class="slot-head"><span class="slot-subj" style="${b.todo?.done ? "text-decoration:line-through;opacity:0.65;" : ""}">${esc(title)}</span><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();unscheduleTodoToPool('${esc(todoId)}')">×</button></div></div>`; }); html += `</td>`; }); html += `</tr>`; });
       html += `</tbody></table></div>`; document.getElementById("calendarHoursView").innerHTML = html;
     }
@@ -2891,7 +2996,7 @@
 
     async function switchActiveUser(nextUser, forcePull = false) {
       const nextId = nextUser?.id || "guest", changed = nextId !== activeUserId; currentUser = nextUser || null;
-      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; weekOffset = 0; applyBufferColor(); rebuildCategorySelects(); render(); }
+      if (changed) { activeUserId = nextId; isApplyingRemote = true; db = loadDbForUser(nextId); isApplyingRemote = false; showPastWeeks = false; syncWeekOffsetToToday(); applyBufferColor(); rebuildCategorySelects(); render(); }
       if (nextUser && (changed || forcePull)) await pullProfileFromCloud(changed || forcePull);
     }
 
@@ -2905,6 +3010,7 @@
       sb.auth.onAuthStateChange((event, session) => { if (event === "SIGNED_OUT") return handleSignOut(); if (session?.user) switchActiveUser(session.user, event === "SIGNED_IN"); });
     }
     rebalanceWeights(null, 0);
+    syncWeekOffsetToToday();
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
     applyLanguage(currentLang);
     updateTimer();
