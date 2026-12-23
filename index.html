@@ -159,7 +159,7 @@
       min-height: 100vh;
     }
 
-    /* Sidebar */
+    /* Sidebar (Hub) */
     .sidebar {
       background: var(--bg-sidebar);
       border-right: 1px solid var(--border);
@@ -224,6 +224,26 @@
     .nav-item:hover { background: var(--bg-elev); color: var(--text); }
     .nav-item.active { background: var(--bg-elev); color: var(--text); border-color: var(--border); font-weight: 600; }
     .nav-badge { font-size: 11px; color: var(--muted); }
+    .hub-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .hub-reset-btn {
+      width: 100%;
+      font-size: 11px;
+      padding: 6px 8px;
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #ef4444;
+      background: rgba(220, 38, 38, 0.08);
+    }
+    .hub-reset-btn:hover:not(:disabled) {
+      background: rgba(220, 38, 38, 0.16);
+      border-color: #dc2626;
+    }
 
     /* Main Content */
     .content { padding: 28px 36px 56px; max-width: 1160px; width: 100%; }
@@ -277,9 +297,6 @@
     body.shift-selecting .half-slot { cursor: crosshair; }
 
     .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
-    .collapse-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; gap: 10px; }
-    .card.collapsed .collapse-body { display: none; }
-    .card:not(.collapsed) .collapse-body { margin-top: 10px; }
 
     /* Calendar Subject-Grouped To-Do Pool in Columns */
     .cal-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
@@ -356,24 +373,6 @@
     .phase-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); white-space: nowrap; }
     .phase-chip-sub { font-size: 9px; color: var(--muted); }
 
-    .week-overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
-    .week-ov-card { border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); padding: 9px 10px; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease; }
-    .week-ov-card:hover { border-color: var(--muted); background: var(--bg-hover); }
-    .week-ov-card.active { border-color: var(--text); }
-    .week-ov-card.is-today-week { box-shadow: inset 0 0 0 1px var(--accent); }
-    .week-ov-card.is-past-week { opacity: 0.72; }
-    .week-ov-card.has-exam { border-color: var(--exam-border); }
-    .week-ov-top { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 12px; }
-    .week-ov-dates { font-size: 10px; color: var(--muted); margin-top: 2px; }
-    .week-ov-bar { height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; margin: 7px 0 6px; }
-    .week-ov-bar > i { display: block; height: 100%; background: var(--accent); }
-    .week-ov-exams { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
-    .week-ov-exam {
-      display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; line-height: 1.2;
-      padding: 3px 6px; border-radius: 5px; background: var(--exam-bg); color: var(--exam-text);
-      border: 1px solid var(--exam-border); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    }
-
     .week-row { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border-subtle); }
     .week-row:first-child { border-top: none; padding-top: 0; }
     .week-row.is-today-week { background: rgba(184, 93, 121, 0.05); border-radius: 8px; padding: 12px 10px; border: 1px solid var(--border-subtle); margin-bottom: 10px; }
@@ -433,8 +432,14 @@
     .subj-meta-row input { width: 66px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text); text-align: right; }
     .subj-stat-box { border: 1px solid var(--border-subtle); border-radius: 7px; background: var(--bg-elev); padding: 8px 10px; margin-bottom: 10px; }
 
-    /* Per-Subject Notes */
+    /* Editable Notes + Neutral Sonstiges */
     .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .note-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .note-title-input {
+      flex: 1; min-width: 0; background: transparent; border: 1px solid transparent; border-radius: 6px;
+      padding: 3px 6px; font-weight: 700; font-size: 13px; color: var(--text);
+    }
+    .note-title-input:focus { outline: none; background: var(--bg-elev); border-color: var(--border); }
     .subject-note-area { width: 100%; min-height: 150px; resize: vertical; background: var(--bg-elev); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.5; }
     .subject-note-area:focus { outline: none; border-color: var(--accent); }
 
@@ -564,6 +569,10 @@
         <button class="nav-item" data-view="notes"><span data-i18n="notes">Notizen</span><span class="nav-badge" id="notesCount">0</span></button>
         <button class="nav-item" data-view="focus"><span data-i18n="focus">Fokus</span></button>
       </nav>
+
+      <div class="hub-footer">
+        <button type="button" class="hub-reset-btn" id="hubResetBtn" data-i18n="hubReset">Reset</button>
+      </div>
     </aside>
 
     <main class="content">
@@ -583,18 +592,6 @@
         </div>
 
         <div class="card" id="phaseCard"></div>
-
-        <div class="card" id="weekOverviewCard">
-          <div class="collapse-head" id="weekOverviewToggle" role="button" tabindex="0" aria-expanded="true">
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span id="weekOverviewChevron">▾</span>
-              <strong id="weekOverviewTitle">Wochenübersicht</strong>
-            </div>
-          </div>
-          <div class="collapse-body">
-            <div class="week-overview-grid" id="weekOverviewGrid"></div>
-          </div>
-        </div>
 
         <div class="card"
           ondragover="onSlotDragOver(event)"
@@ -680,13 +677,14 @@
         <div class="todo-vertical-stack" id="eisenhowerGrid"></div>
       </section>
 
-      <!-- PER-SUBJECT NOTES -->
+      <!-- EDITABLE NOTES + NEUTRAL SONSTIGES -->
       <section id="view-notes" style="display:none;">
         <div class="page-head">
           <div class="page-title">
             <h1 data-i18n="notes">Notizen</h1>
             <span class="page-sub" id="notesMeta"></span>
           </div>
+          <button type="button" class="primary" id="addCustomNoteBtn">+ Neue Notiz</button>
         </div>
         <div class="notes-grid" id="subjectNotesGrid"></div>
       </section>
@@ -1025,7 +1023,7 @@
     const I18N = {
       de: {
         calendar: "Kalender", subjects: "Fächer", materials: "Materialien", todos: "To-Dos", notes: "Notizen", focus: "Fokus",
-        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht",
+        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN",
         openTodos: "offen", orderDesc: "Reihenfolge ↓", orderAsc: "Reihenfolge ↑", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
         categoriesBtn: "Kategorien", catModalTitle: "Kategorien & Layout", category: "Kategorie",
         newCatPlaceholder: "Neue Kategorie...", newCatSubPlaceholder: "Untertitel (optional)",
@@ -1051,18 +1049,19 @@
         slotNote: "Notiz", subjTitle: "Fach", subjName: "Name", subjWeight: "Gewichtung (%)", subjColor: "Farbe",
         todoModalTitle: "Neues To-Do", todoHours: "Stunden (15m)", todoColor: "Farbe",
         matModalTitle: "Neue Ressource", matRelevance: "Relevanz",
-        defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
+        defaultTodoTitle: "To-Do", defaultFocusGeneral: "Sonstiges", previewError: "Vorschaufehler",
         bufferDay: "Puffer", freeDay: "Freizeit", learningPhase: "Lernphase", examPhase: "Prüfungsphase",
         tippLabel: "Tipp", tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen.",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
         prevWeekBtn: "1 Woche zurück", hidePastWeeks: "Vergangene ausblenden",
         currentWeekBadge: "Aktuelle Woche", pastWeekBadge: "Vergangen", snapToday: "Heute", allWeeksBtn: "alle",
-        notesPlaceholder: "Notizen zu diesem Fach...", noSubjectsNotes: "Noch keine Fächer angelegt.",
-        noExamsWindow: "Keine Prüfungen gesetzt"
+        notesPlaceholder: "Notizen schreiben...", miscTitle: "Sonstiges", newNoteBtn: "+ Neue Notiz", defaultNoteTitle: "Neue Notiz",
+        noExamsWindow: "Keine Prüfungen gesetzt",
+        hubReset: "Reset", hubResetConfirm: "Wirklich alle Fächer, Prüfungen, Kalender-Einträge und Notizen löschen?"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", notes: "Notes", focus: "Focus",
-        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview",
+        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS",
         openTodos: "open", orderDesc: "Order ↓", orderAsc: "Order ↑", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
         categoriesBtn: "Categories", catModalTitle: "Categories & layout", category: "Category",
         newCatPlaceholder: "New category...", newCatSubPlaceholder: "Subtitle (optional)",
@@ -1088,14 +1087,15 @@
         slotNote: "Note", subjTitle: "Subject", subjName: "Name", subjWeight: "Weight (%)", subjColor: "Color",
         todoModalTitle: "New to-do", todoHours: "Hours (15m)", todoColor: "Color",
         matModalTitle: "New resource", matRelevance: "Relevance",
-        defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
+        defaultTodoTitle: "To-Do", defaultFocusGeneral: "Miscellaneous", previewError: "Preview error",
         bufferDay: "Buffer", freeDay: "Free time", learningPhase: "Learning phase", examPhase: "Exam phase",
         tippLabel: "Tipp", tippText: "Hold Shift and click or drag half-days to select multiple.",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
         prevWeekBtn: "1 week back", hidePastWeeks: "Hide past",
         currentWeekBadge: "Current week", pastWeekBadge: "Past", snapToday: "Today", allWeeksBtn: "all",
-        notesPlaceholder: "Notes for this subject...", noSubjectsNotes: "No subjects yet.",
-        noExamsWindow: "No exams scheduled"
+        notesPlaceholder: "Write notes...", miscTitle: "Miscellaneous", newNoteBtn: "+ New note", defaultNoteTitle: "New note",
+        noExamsWindow: "No exams scheduled",
+        hubReset: "Reset", hubResetConfirm: "Delete all subjects, exams, calendar entries, and notes?"
       }
     };
 
@@ -1118,6 +1118,8 @@
       semesters: {},
       subjects: [],
       subjectNotes: {},
+      miscNote: "",
+      customNotes: [],
       exams: [],
       materials: [],
       todos: [],
@@ -1138,7 +1140,6 @@
     let weekOffset = 0;
     let pastWeeksRevealed = 0;
     let showAllWeeks = false;
-    let weekOverviewCollapsed = false;
     let tippOpen = false;
     let todoFilter = "ALL";
     let todoSortByImportance = true;
@@ -1347,12 +1348,6 @@
     });
     document.addEventListener("keyup", (e) => { if (e.key === "Shift") { shiftSelecting = false; dragSelecting = false; document.body.classList.remove("shift-selecting"); } });
 
-    function applyWeekOverviewCollapsed() {
-      const card = document.getElementById("weekOverviewCard"), toggle = document.getElementById("weekOverviewToggle"), chevron = document.getElementById("weekOverviewChevron");
-      card.classList.toggle("collapsed", weekOverviewCollapsed); toggle.setAttribute("aria-expanded", String(!weekOverviewCollapsed)); chevron.textContent = weekOverviewCollapsed ? "▸" : "▾";
-    }
-    document.getElementById("weekOverviewToggle").onclick = () => { weekOverviewCollapsed = !weekOverviewCollapsed; applyWeekOverviewCollapsed(); };
-
     function setFaviconState(state = "default") {
       const link = document.getElementById("appFavicon"); if (!link) return;
       const bg = state === "saved" ? "%2322c55e" : state === "saving" ? "%23f59e0b" : "%23181817";
@@ -1382,7 +1377,6 @@
       document.querySelectorAll(".today-btn").forEach(btn => { btn.textContent = t("todayBtn"); });
       const isDark = (document.documentElement.getAttribute("data-theme") || "dark") === "dark";
       document.getElementById("themeLabel").textContent = isDark ? t("themeLight") : t("themeDark");
-      document.getElementById("weekOverviewTitle").textContent = t("weekOverview");
       document.getElementById("calQuickTodoInput").placeholder = t("quickTodoPlaceholder");
       document.getElementById("bufferColorTriggerBtn").textContent = t("bufferDay");
       document.getElementById("openSubjModalBtn").textContent = t("newSubject");
@@ -1393,6 +1387,7 @@
       document.getElementById("todoCatModalTitle").textContent = t("catModalTitle");
       document.getElementById("newCatName").placeholder = t("newCatPlaceholder");
       document.getElementById("newCatSub").placeholder = t("newCatSubPlaceholder");
+      document.getElementById("addCustomNoteBtn").textContent = t("newNoteBtn");
       document.getElementById("matSearchInput").placeholder = t("searchPlaceholder");
       document.getElementById("matClearFiltersBtn").textContent = t("clearFilters");
       syncSelectOptions(document.getElementById("matSortSelect"), [["newest", t("sortNewest")], ["relevance", t("sortRelevance")], ["size", t("sortSize")], ["title", t("sortTitle")]]);
@@ -1402,7 +1397,6 @@
       document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("orderDesc") : t("orderAsc");
       document.getElementById("subjSortToggleBtn").textContent = `${t("sortPrefix")}: ${db.subjectSortMode === "alpha" ? t("alphaSort") : t("manualSort")}`;
       rebuildCategorySelects();
-      applyWeekOverviewCollapsed();
       render();
     }
     document.querySelectorAll("#langSwitch button").forEach(b => { b.onclick = () => applyLanguage(b.dataset.lang); });
@@ -1510,6 +1504,8 @@
       Object.values(merged.semesters).forEach(s => { if (s && !Array.isArray(s.linkedIds)) s.linkedIds = []; });
       merged.subjects = (parsed?.subjects || []).map(s => ({ weight: 100, ...s }));
       merged.subjectNotes = parsed?.subjectNotes || {};
+      merged.miscNote = typeof parsed?.miscNote === "string" ? parsed.miscNote : "";
+      merged.customNotes = Array.isArray(parsed?.customNotes) ? parsed.customNotes : [];
       merged.exams = parsed?.exams || [];
       merged.materials = parsed?.materials || [];
       merged.todos = parsed?.todos || [];
@@ -1545,6 +1541,27 @@
     function settleConfirm(result) { document.getElementById("confirmModal").classList.remove("open"); const fn = confirmResolver; confirmResolver = null; if (fn) fn(result); }
     document.getElementById("confirmCancelBtn").onclick = () => settleConfirm(false);
     document.getElementById("confirmOkBtn").onclick = () => settleConfirm(true);
+
+    /* Hub Reset with Confirmation */
+    document.getElementById("hubResetBtn").onclick = async () => {
+      const ok = await openConfirmModal({
+        title: t("hubReset"),
+        message: t("hubResetConfirm"),
+        confirmLabel: t("hubReset")
+      });
+      if (!ok) return;
+      db.subjects = [];
+      db.exams = [];
+      db.slots = {};
+      db.todos = [];
+      db.materials = [];
+      db.subjectNotes = {};
+      db.miscNote = "";
+      db.customNotes = [];
+      clearSelectionState();
+      saveDb();
+      render();
+    };
 
     async function batchGetSignedUrls(paths, download = false) {
       if (!sb || !currentUser || !paths.length) return { urls: new Map(), error: "" };
@@ -1836,7 +1853,7 @@
     };
     document.getElementById("semDeleteBtn").onclick = () => { const cur = getCurrentSem(); if (!cur) return; delete db.semesters[cur.id]; db.activeSemesterId = Object.keys(db.semesters)[0] || ""; saveDb(); closeModalById("semModal"); render(); };
 
-    function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = t("examDefaultTitle"); document.getElementById("examDateInput").value = getCurrentSem()?.endDate || toIso(new Date()); document.getElementById("examModal").classList.add("open"); }
+    function openExamModal(presetSubjectId = "") { const sel = document.getElementById("examSubjSelect"); sel.innerHTML = `<option value="">${esc(t("miscTitle"))}</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); sel.value = presetSubjectId || db.subjects[0]?.id || ""; document.getElementById("examTitleInput").value = t("examDefaultTitle"); document.getElementById("examDateInput").value = getCurrentSem()?.endDate || toIso(new Date()); document.getElementById("examModal").classList.add("open"); }
     document.getElementById("openExamModalBtn").onclick = () => openExamModal();
     document.getElementById("examSaveBtn").onclick = () => { const date = document.getElementById("examDateInput").value; if (!date) return; db.exams.push({ id: "e_" + Date.now(), title: document.getElementById("examTitleInput").value.trim() || t("examDefaultTitle"), subjectId: document.getElementById("examSubjSelect").value, date, time: document.getElementById("examTimeInput").value || "09:00" }); saveDb(); closeModalById("examModal"); render(); };
     window.deleteExam = (id) => { db.exams = db.exams.filter(e => e.id !== id); saveDb(); render(); };
@@ -1861,14 +1878,37 @@
     document.getElementById("deleteSubjBtn").onclick = () => { if (!editingSubjId) return; db.subjects = db.subjects.filter(s => s.id !== editingSubjId); delete db.subjectNotes[editingSubjId]; rebalanceWeights(null, 0); saveDb(); closeModalById("subjModal"); render(); };
     window.setSubjectWeight = (id, val) => { rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
-    /* Per-Subject Notes */
+    /* Editable Notes + Neutral Sonstiges */
+    window.updateMiscNote = (value) => { db.miscNote = value; saveDb(); };
     window.updateSubjectNote = (subjId, value) => { db.subjectNotes = db.subjectNotes || {}; db.subjectNotes[subjId] = value; saveDb(); };
+    window.updateCustomNoteTitle = (noteId, value) => { const n = (db.customNotes || []).find(x => x.id === noteId); if (n) { n.title = value; saveDb(); } };
+    window.updateCustomNoteBody = (noteId, value) => { const n = (db.customNotes || []).find(x => x.id === noteId); if (n) { n.body = value; saveDb(); } };
+    window.deleteCustomNote = (noteId) => { db.customNotes = (db.customNotes || []).filter(x => x.id !== noteId); saveDb(); renderSubjectNotes(); };
+    document.getElementById("addCustomNoteBtn").onclick = () => {
+      db.customNotes = db.customNotes || [];
+      db.customNotes.unshift({ id: "n_" + Date.now(), title: t("defaultNoteTitle"), body: "" });
+      saveDb();
+      renderSubjectNotes();
+    };
     function renderSubjectNotes() {
-      const subs = getOrderedSubjects(); db.subjectNotes = db.subjectNotes || {};
-      const filledCount = subs.filter(s => (db.subjectNotes[s.id] || "").trim().length > 0).length;
-      document.getElementById("notesCount").textContent = filledCount; document.getElementById("notesMeta").textContent = `${filledCount}/${subs.length}`;
-      if (!subs.length) { document.getElementById("subjectNotesGrid").innerHTML = `<div class="card" style="color:var(--muted);">${esc(t("noSubjectsNotes"))}</div>`; return; }
-      document.getElementById("subjectNotesGrid").innerHTML = subs.map(s => `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><strong style="font-size:14px;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</strong><span class="cal-todo-meta">${s.ects || 0} ECTS</span></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateSubjectNote('${esc(s.id)}',this.value)">${esc(db.subjectNotes[s.id] || "")}</textarea></div>`).join("");
+      const subs = getOrderedSubjects();
+      db.subjectNotes = db.subjectNotes || {};
+      db.customNotes = db.customNotes || [];
+      const filledSubjects = subs.filter(s => (db.subjectNotes[s.id] || "").trim().length > 0).length;
+      const filledMisc = (db.miscNote || "").trim().length > 0 ? 1 : 0;
+      const filledCustom = db.customNotes.filter(n => (n.body || "").trim().length > 0).length;
+      const totalFilled = filledSubjects + filledMisc + filledCustom;
+      const totalCards = subs.length + 1 + db.customNotes.length;
+      document.getElementById("notesCount").textContent = totalFilled;
+      document.getElementById("notesMeta").textContent = `${totalFilled}/${totalCards}`;
+
+      const miscCard = `<div class="card"><div class="note-card-head"><strong style="font-size:14px;"><span class="dot" style="background:var(--muted);margin-right:6px;"></span>${esc(t("miscTitle"))}</strong><span class="cal-todo-meta">${esc(t("miscTitle"))}</span></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateMiscNote(this.value)">${esc(db.miscNote || "")}</textarea></div>`;
+
+      const customCards = db.customNotes.map(n => `<div class="card"><div class="note-card-head"><input class="note-title-input" type="text" value="${esc(n.title || "")}" onchange="updateCustomNoteTitle('${esc(n.id)}',this.value)" /><button type="button" class="icon-del" onclick="deleteCustomNote('${esc(n.id)}')">×</button></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateCustomNoteBody('${esc(n.id)}',this.value)">${esc(n.body || "")}</textarea></div>`).join("");
+
+      const subjCards = subs.map(s => `<div class="card"><div class="note-card-head"><strong style="font-size:14px;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</strong><span class="cal-todo-meta">${s.ects || 0} ECTS</span></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateSubjectNote('${esc(s.id)}',this.value)">${esc(db.subjectNotes[s.id] || "")}</textarea></div>`).join("");
+
+      document.getElementById("subjectNotesGrid").innerHTML = miscCard + customCards + subjCards;
     }
 
     function findTodoByIdInSlots(todoId) { for (const [key, slot] of Object.entries(db.slots)) { const idx = (slot?.todos || []).findIndex(t => t.id === todoId); if (idx !== -1) return { key, idx, todo: slot.todos[idx] }; } return null; }
@@ -1893,7 +1933,7 @@
       const startMins = Number.isFinite(item.startMinutes) ? item.startMinutes : ((parsed.hour ?? 9) * 60 + (parsed.minute || 0));
       schedEditTarget = { id: todoId, item };
       document.getElementById("schedEditTitle").value = item.title || item.text || "";
-      const subjSel = document.getElementById("schedEditSubject"); subjSel.innerHTML = `<option value="">–</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); subjSel.value = item.subjectId || "";
+      const subjSel = document.getElementById("schedEditSubject"); subjSel.innerHTML = `<option value="">${esc(t("miscTitle"))}</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); subjSel.value = item.subjectId || "";
       document.getElementById("schedEditQuad").value = item.quad || getOrderedCategories()[0]?.id || "schedule";
       document.getElementById("schedEditDate").value = parsed.date || toIso(new Date());
       populateTimeSelect(document.getElementById("schedEditTime"), startMins);
@@ -1947,7 +1987,6 @@
     document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); } render(); }; });
     function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); syncWeekOffsetToToday(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
-    window.jumpToWeekHours = (wIdx) => { const cur = getCurrentWeekIndex(); if (wIdx < cur) pastWeeksRevealed = Math.max(pastWeeksRevealed, cur - wIdx); weekOffset = wIdx; setCalMode("hours"); };
 
     document.getElementById("calQuickTodoForm").onsubmit = (e) => {
       e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"), title = inp.value.trim(); if (!title) return;
@@ -2024,21 +2063,6 @@
         </div>`;
     }
 
-    function renderWeekOverview() {
-      const weeks = getSemesterWeeks(); if (!weeks.length) return; applyWeekOverviewCollapsed();
-      const currentWeekIdx = getCurrentWeekIndex(weeks), safeOffset = Math.min(weekOffset, Math.max(0, weeks.length - 1));
-      document.getElementById("weekOverviewGrid").innerHTML = weeks.map(({ index: w, wStart, wEnd }) => {
-        const startIso = toIso(wStart), endIso = toIso(wEnd);
-        let halfPlanned = 0;
-        for (let d = 0; d < 7; d++) { const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt); ["H1", "H2"].forEach(h => { const s = getHalfSlot(iso, h); if (s && (s.subjectId || s.note || s.todos?.length)) halfPlanned++; }); }
-        const weekExams = db.exams.filter(ex => ex.date >= startIso && ex.date <= endIso).sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
-        const examsHtml = weekExams.length ? `<div class="week-ov-exams">` + weekExams.map(ex => { const s = getSubj(ex.subjectId); const label = `${ex.date.slice(5)} ${ex.time || ""} ${ex.title}${s ? ` · ${s.name}` : ""}`.trim(); return `<div class="week-ov-exam"><span class="dot" style="background:${s?.color || "var(--accent)"};"></span><span style="overflow:hidden;text-overflow:ellipsis;">${esc(label)}</span></div>`; }).join("") + `</div>` : "";
-        const isTodayWeek = w === currentWeekIdx, isPastWeek = w < currentWeekIdx;
-        const tag = isTodayWeek ? `<span class="current-week-badge" style="margin-top:0;font-size:9px;">${esc(t("today"))}</span>` : (isPastWeek ? `<span style="font-size:9px;color:var(--muted);">${esc(t("pastWeekBadge"))}</span>` : "");
-        return `<div class="week-ov-card ${safeOffset === w ? "active" : ""} ${isTodayWeek ? "is-today-week" : ""} ${isPastWeek ? "is-past-week" : ""} ${weekExams.length ? "has-exam" : ""}" onclick="jumpToWeekHours(${w})"><div class="week-ov-top"><span>W${String(w + 1).padStart(2, "0")}</span><span>${tag || `${halfPlanned}/14`}</span></div><div class="week-ov-dates">${startIso} – ${endIso}</div><div class="week-ov-bar"><i style="width:${Math.round((halfPlanned / 14) * 100)}%;"></i></div>${examsHtml}</div>`;
-      }).join("");
-    }
-
     function renderTodoListHtml(key, todos, fallbackSubjectId = "") {
       if (!todos?.length) return "";
       return `<div class="slot-todos">` + todos.map((tItem, idx) => { const pal = getTodoPalette({ ...tItem, subjectId: tItem.subjectId || fallbackSubjectId }); return `<div class="slot-todo ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border:1px solid ${pal.border};" draggable="true" ondragstart="onSlotTodoDragStart(event,'${key}',${idx})" ondragend="onDragEndClear(event)" onclick="event.stopPropagation();openScheduleEditModal('${esc(tItem.id || "")}')"><label onclick="event.stopPropagation()"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(tItem.id || "")}',this.checked)" /><span>${esc(tItem.text || tItem.title)}</span></label><button class="icon-del" title="${esc(t("moveToTodos"))}" onclick="event.stopPropagation();deleteSlotTodo('${key}',${idx})">×</button></div>`; }).join("") + `</div>`;
@@ -2047,7 +2071,7 @@
     window.toggleTippPanel = (e) => { e.stopPropagation(); tippOpen = !tippOpen; renderCalendar(); };
 
     function renderCalendar() {
-      if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
+      if (!getCurrentSem()) return; renderPhase(); renderCalendarTodoStrip();
       const weeks = getSemesterWeeks(), currentWeekIdx = getCurrentWeekIndex(weeks), todayIso = toIso(getTodayMidnight());
       if (calMode === "half") {
         const clampedRevealed = Math.min(currentWeekIdx, pastWeeksRevealed);
@@ -2067,7 +2091,7 @@
           for (let d = 0; d < 7; d++) {
             const dt = new Date(wStart); dt.setDate(wStart.getDate() + d); const iso = toIso(dt), isTodayCol = iso === todayIso;
             html += `<div class="day-col ${isTodayCol ? "is-today-col" : ""}"><div class="day-label"><span>${getTrueWeekdayShort(dt)} ${dt.getDate()}.${dt.getMonth() + 1}</span>${isTodayCol ? `<span class="today-pill">${esc(t("today"))}</span>` : ""}</div>`;
-            db.exams.filter(ex => ex.date === iso).forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || "")}</div>`; });
+            db.exams.filter(ex => ex.date === iso).forEach(ex => { const s = getSubj(ex.subjectId); html += `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}<br>${esc(s?.name || t("miscTitle"))}</div>`; });
             [["H1", "06:00–12:00"], ["H2", "12:00–23:00"]].forEach(([half, label]) => {
               const key = `${iso}_${half}`, slot = getHalfSlot(iso, half), special = getSlotTypeMeta(slot?.subjectId), subj = slot && !special ? getSubj(slot.subjectId) : null;
               const filled = !!(special || subj || slot?.note || slot?.todos?.length), selectedCls = selectedHalfKeys.has(key) ? "selected-multi" : "";
@@ -2129,9 +2153,9 @@
       document.getElementById("materialsList").innerHTML = subs.map(s => { const items = db.materials.filter(m => m.subjectId === s.id && (!q || (m.title || "").toLowerCase().includes(q))); return `<div class="card"><strong>${esc(s.name)}</strong>` + items.map(m => { const u = urls.get(m.storagePath); return `<div class="mat-item"><div class="mat-top"><strong>${esc(m.title)}</strong><div class="mat-actions">${u ? `<button class="mat-link" onclick="openMaterialPreviewById('${esc(m.id)}')">${esc(t("preview"))}</button><button class="mat-link" onclick="downloadMaterialById('${esc(m.id)}')">${esc(t("download"))}</button>` : ""}<button class="icon-del" onclick="deleteMaterial('${esc(m.id)}')">×</button></div></div></div>`; }).join("") + `</div>`; }).join("");
     }
     document.getElementById("matSearchInput").addEventListener("input", (e) => { matSearchQuery = e.target.value; renderMaterials(); });
-    document.getElementById("addMatBtn").onclick = () => { document.getElementById("matSubjSelect").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("matTitleInput").value = ""; document.getElementById("matModal").classList.add("open"); };
+    document.getElementById("addMatBtn").onclick = () => { document.getElementById("matSubjSelect").innerHTML = `<option value="">${esc(t("miscTitle"))}</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("matTitleInput").value = ""; document.getElementById("matModal").classList.add("open"); };
     window.closeMatModal = () => document.getElementById("matModal").classList.remove("open");
-    document.getElementById("matSaveBtn").onclick = () => { const title = document.getElementById("matTitleInput").value.trim(); if (!title || !db.subjects.length) return; db.materials.unshift({ id: "m_" + Date.now(), subjectId: document.getElementById("matSubjSelect").value, title, relevance: document.getElementById("matRelSelect").value, createdAt: new Date().toISOString() }); saveDb(); closeMatModal(); renderMaterials(); };
+    document.getElementById("matSaveBtn").onclick = () => { const title = document.getElementById("matTitleInput").value.trim(); if (!title) return; db.materials.unshift({ id: "m_" + Date.now(), subjectId: document.getElementById("matSubjSelect").value, title, relevance: document.getElementById("matRelSelect").value, createdAt: new Date().toISOString() }); saveDb(); closeMatModal(); renderMaterials(); };
     window.deleteMaterial = (id) => { db.materials = db.materials.filter(m => m.id !== id); saveDb(); renderMaterials(); };
 
     function renderCategoryManager() {
@@ -2169,7 +2193,7 @@
         return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" style="border-color:${cat.color || "var(--border)"};" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><span class="dot" style="background:${cat.color || "var(--accent)"};"></span><strong>${esc(label)}</strong><span style="color:var(--muted);font-size:10px;">${esc(sub)}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;const sid=(todoFilter!=='ALL'?todoFilter:(db.subjects[0]?.id||''));db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:sid,color:getSubj(sid)?.color||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(label)}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = getTodoPalette(item), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${prefs.showSubject && subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}${prefs.showWhen && item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.14);color:${pal.fg};border-color:var(--border-subtle);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button>${prefs.showHours ? `<input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" />` : ""}<button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
       }).join("");
     }
-    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); const sel = document.getElementById("newTodoSubj"); sel.innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); const firstId = sel.value || ""; document.getElementById("newTodoColor").value = getSubj(firstId)?.color || db.todoPaletteColor || "#9e6b7b"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); const sel = document.getElementById("newTodoSubj"); sel.innerHTML = `<option value="">${esc(t("miscTitle"))}</option>` + getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); const firstId = sel.value || ""; document.getElementById("newTodoColor").value = getSubj(firstId)?.color || db.todoPaletteColor || "#9e6b7b"; document.getElementById("todoModal").classList.add("open"); };
     document.getElementById("newTodoSubj").onchange = (e) => { document.getElementById("newTodoColor").value = getSubj(e.target.value)?.color || db.todoPaletteColor || "#9e6b7b"; };
     document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; const quad = document.getElementById("newTodoQuad").value || getOrderedCategories()[0]?.id || "schedule", sid = document.getElementById("newTodoSubj").value, col = getSubj(sid)?.color || document.getElementById("newTodoColor").value || ""; db.todos.push({ id: "t_" + Date.now(), title, hours: roundQuarter(document.getElementById("newTodoHours").value), subjectId: sid, color: col, quad, done: false }); document.getElementById("newTodoTitle").value = ""; saveDb(); closeModalById("todoModal"); render(); };
 
