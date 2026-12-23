@@ -281,51 +281,64 @@
     .card.collapsed .collapse-body { display: none; }
     .card:not(.collapsed) .collapse-body { margin-top: 10px; }
 
-    /* Vertical Day Overview (Tagesübersicht) */
-    .day-ov-grid { display: flex; flex-direction: column; gap: 10px; }
-    .day-ov-slot {
-      border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
-      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
-    }
-    .day-ov-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
-    .day-ov-slot.buffer { border-color: var(--buffer-border); background: var(--buffer-bg); color: var(--buffer-color); }
-    .day-ov-slot.free { border-color: var(--free-border); background: var(--free-bg); color: var(--free-color); }
-    .day-ov-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 12px; }
-    .day-ov-todo-list { display: flex; flex-direction: column; gap: 5px; }
-    .day-ov-todo-row {
-      display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.16); font-size: 12px;
-    }
-    .day-ov-todo-input {
-      flex: 1; min-width: 80px; background: transparent; border: none; outline: none; color: inherit; font-size: 12px;
-    }
-    .day-ov-todo-input.done { text-decoration: line-through; opacity: 0.6; }
-    .day-ov-exams { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .day-ov-hours { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
-    .day-ov-hour-pill {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px;
-      border-radius: 6px; border: 1px solid var(--border); font-size: 12px; cursor: pointer;
-    }
-    .day-ov-quick { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
-    .day-ov-quick input, .day-ov-quick select {
-      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; font-size: 12px;
-    }
-
-    /* Calendar Subject-Grouped To-Do Pool */
+    /* Calendar Subject-Grouped To-Do Pool in Columns */
     .cal-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 520px; }
     .cal-todo-form input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .cal-todo-form input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
-    .cal-todo-groups { display: flex; flex-direction: column; gap: 8px; min-height: 44px; padding: 8px; border: 1px dashed var(--border); border-radius: 8px; background: var(--bg-elev); }
-    .cal-todo-group { display: flex; flex-direction: column; gap: 5px; }
+    .cal-todo-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      background: var(--bg-elev);
+      align-items: start;
+    }
+    .cal-todo-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
     .cal-todo-group-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .cal-todo-group-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cal-todo-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border); font-size: 12px; cursor: grab; user-select: none; }
+    .cal-todo-group-chips { display: flex; flex-direction: column; gap: 5px; }
+    .cal-todo-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--border); font-size: 12px; cursor: grab; user-select: none; }
+    .cal-todo-chip > label { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; cursor: grab; }
+    .cal-todo-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .cal-todo-chip.done span { text-decoration: line-through; opacity: 0.6; }
-    .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
+    .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; flex: 0 0 auto; }
     .cal-todo-meta { font-size: 11px; color: var(--muted); }
 
+    /* Phase Timeline (Learning Phase + Exam Phase) */
     .timeline-stage { position: relative; padding: 20px 2px 6px; }
+    .phase-bands {
+      display: grid;
+      grid-template-columns: var(--learn-pct, 50%) var(--exam-pct, 50%);
+      gap: 4px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .phase-band {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .phase-band.learn { border-color: var(--accent); background: rgba(184, 93, 121, 0.14); }
+    .phase-band.exam { border-color: var(--exam-border); background: rgba(230, 230, 225, 0.14); }
     .halfday-ribbon {
       display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px;
       background: var(--border-subtle); border: 1px solid var(--border); border-radius: 6px;
@@ -583,8 +596,6 @@
           </div>
         </div>
 
-        <div class="card" id="dayOverviewCard"></div>
-
         <div class="card"
           ondragover="onSlotDragOver(event)"
           ondragleave="onSlotDragLeave(event)"
@@ -752,7 +763,7 @@
       </div>
       <div id="catManageList"></div>
       <form id="addTodoCatForm" style="display:grid;grid-template-columns:36px 1fr 1fr auto;gap:6px;margin-top:8px;">
-        <input type="color" id="newCatColor" value="#8c7a6b" style="width:36px;height:34px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;" />
+        <input type="color" id="newCatColor" value="#8c3b55" style="width:36px;height:34px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;" />
         <input type="text" id="newCatName" placeholder="Neue Kategorie..." style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
         <input type="text" id="newCatSub" placeholder="Untertitel (optional)" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
         <button type="submit" class="primary">+</button>
@@ -988,7 +999,7 @@
       </div>
       <div class="row-2">
         <div class="field"><label data-i18n="category">Kategorie</label><select id="newTodoQuad"></select></div>
-        <div class="field"><label id="todoColorLabel">Farbe</label><input id="newTodoColor" type="color" value="#b85d79" style="height:38px;padding:2px;" /></div>
+        <div class="field"><label id="todoColorLabel">Farbe</label><input id="newTodoColor" type="color" value="#8c3b55" style="height:38px;padding:2px;" /></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button onclick="closeModalById('todoModal')" data-i18n="cancel">Abbrechen</button>
@@ -1014,7 +1025,7 @@
     const I18N = {
       de: {
         calendar: "Kalender", subjects: "Fächer", materials: "Materialien", todos: "To-Dos", notes: "Notizen", focus: "Fokus",
-        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht", dayOverview: "Tagesübersicht",
+        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht",
         openTodos: "offen", orderDesc: "Reihenfolge ↓", orderAsc: "Reihenfolge ↑", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
         categoriesBtn: "Kategorien", catModalTitle: "Kategorien & Layout", category: "Kategorie",
         newCatPlaceholder: "Neue Kategorie...", newCatSubPlaceholder: "Untertitel (optional)",
@@ -1041,18 +1052,17 @@
         todoModalTitle: "Neues To-Do", todoHours: "Stunden (15m)", todoColor: "Farbe",
         matModalTitle: "Neue Ressource", matRelevance: "Relevanz",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
-        bufferDay: "Puffer", freeDay: "Freizeit", halfDaysExamWindow: "Halbtage (Prüfungen)",
+        bufferDay: "Puffer", freeDay: "Freizeit", learningPhase: "Lernphase", examPhase: "Prüfungsphase",
         tippLabel: "Tipp", tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen.",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
         prevWeekBtn: "1 Woche zurück", hidePastWeeks: "Vergangene ausblenden",
         currentWeekBadge: "Aktuelle Woche", pastWeekBadge: "Vergangen", snapToday: "Heute", allWeeksBtn: "alle",
         notesPlaceholder: "Notizen zu diesem Fach...", noSubjectsNotes: "Noch keine Fächer angelegt.",
-        morningHalf: "Vormittag (06:00–12:00)", afternoonHalf: "Nachmittag / Abend (12:00–23:00)",
-        addTodayTodo: "Für heute einplanen...", noExamsWindow: "Keine Prüfungen gesetzt"
+        noExamsWindow: "Keine Prüfungen gesetzt"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", notes: "Notes", focus: "Focus",
-        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview", dayOverview: "Day overview",
+        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview",
         openTodos: "open", orderDesc: "Order ↓", orderAsc: "Order ↑", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
         categoriesBtn: "Categories", catModalTitle: "Categories & layout", category: "Category",
         newCatPlaceholder: "New category...", newCatSubPlaceholder: "Subtitle (optional)",
@@ -1079,27 +1089,26 @@
         todoModalTitle: "New to-do", todoHours: "Hours (15m)", todoColor: "Color",
         matModalTitle: "New resource", matRelevance: "Relevance",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
-        bufferDay: "Buffer", freeDay: "Free time", halfDaysExamWindow: "Half-days (Exams)",
+        bufferDay: "Buffer", freeDay: "Free time", learningPhase: "Learning phase", examPhase: "Exam phase",
         tippLabel: "Tipp", tippText: "Hold Shift and click or drag half-days to select multiple.",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
         prevWeekBtn: "1 week back", hidePastWeeks: "Hide past",
         currentWeekBadge: "Current week", pastWeekBadge: "Past", snapToday: "Today", allWeeksBtn: "all",
         notesPlaceholder: "Notes for this subject...", noSubjectsNotes: "No subjects yet.",
-        morningHalf: "Morning (06:00–12:00)", afternoonHalf: "Afternoon / Evening (12:00–23:00)",
-        addTodayTodo: "Schedule for today...", noExamsWindow: "No exams scheduled"
+        noExamsWindow: "No exams scheduled"
       }
     };
 
     const DEFAULT_CATEGORIES = [
-      { id: "do_first", de: "Sofort erledigen", en: "Do first", subDe: "DRINGEND · WICHTIG", subEn: "URGENT · IMPORTANT", color: "#8c3b55" },
-      { id: "schedule", de: "Einplanen", en: "Schedule", subDe: "NICHT DRINGEND · WICHTIG", subEn: "NOT URGENT · IMPORTANT", color: "#7a5c78" },
-      { id: "do_quickly", de: "Schnell erledigen", en: "Do quickly", subDe: "DRINGEND · NICHT WICHTIG", subEn: "URGENT · NOT IMPORTANT", color: "#9c7c8e" },
-      { id: "later", de: "Später", en: "Later", subDe: "NICHT DRINGEND · NICHT WICHTIG", subEn: "NOT URGENT · NOT IMPORTANT", color: "#888a8f" }
+      { id: "do_first", de: "Sofort erledigen", en: "Do first", subDe: "DRINGEND · WICHTIG", subEn: "URGENT · IMPORTANT", color: "#9e2a4b" },
+      { id: "schedule", de: "Einplanen", en: "Schedule", subDe: "NICHT DRINGEND · WICHTIG", subEn: "NOT URGENT · IMPORTANT", color: "#7a4e7d" },
+      { id: "do_quickly", de: "Schnell erledigen", en: "Do quickly", subDe: "DRINGEND · NICHT WICHTIG", subEn: "URGENT · NOT IMPORTANT", color: "#b57c5a" },
+      { id: "later", de: "Später", en: "Later", subDe: "NICHT DRINGEND · NICHT WICHTIG", subEn: "NOT URGENT · NOT IMPORTANT", color: "#6e737a" }
     ];
 
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
-      todoPaletteColor: "#b85d79",
+      todoPaletteColor: "#9e2a4b",
       bufferColor: "",
       todoCategories: structuredClone(DEFAULT_CATEGORIES),
       todoPrefs: { showSubject: true, showWhen: true, showHours: true, showColor: true },
@@ -1166,12 +1175,7 @@
       d.setDate(d.getDate() - offset);
       return d;
     }
-    function getTrueWeekdayShort(dt) {
-      return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "de-DE", { weekday: "short" }).format(dt).replace(".", "");
-    }
-    function getTrueWeekdayLong(dt) {
-      return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "de-DE", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(dt);
-    }
+    function getTrueWeekdayShort(dt) { return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "de-DE", { weekday: "short" }).format(dt).replace(".", ""); }
 
     function getCurrentWeekIndex(weeks = getSemesterWeeks()) {
       if (!weeks.length) return 0;
@@ -1200,22 +1204,24 @@
     }
 
     function hexToRgb(hex) {
-      const clean = String(hex || "#b85d79").replace("#", "");
+      const clean = String(hex || "#9e2a4b").replace("#", "");
       const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
       const n = parseInt(full, 16);
       return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
     }
-    function colorStyle(hex) {
-      const base = hex || db.todoPaletteColor || "#b85d79";
-      const { r, g, b } = hexToRgb(base);
+    function colorStyle(hex, alpha = 0.68, done = false) {
+      const { r, g, b } = hexToRgb(hex || db.todoPaletteColor || "#9e2a4b");
       const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      return { bg: `rgba(${r}, ${g}, ${b}, 0.62)`, border: `rgba(${r}, ${g}, ${b}, 0.92)`, fg: lum < 0.48 ? "#ffffff" : "#141413" };
+      const a = done ? Math.max(0.22, alpha * 0.5) : alpha;
+      return { bg: `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`, border: `rgba(${r}, ${g}, ${b}, ${done ? 0.45 : 0.95})`, fg: lum < 0.48 ? "#ffffff" : "#141413" };
     }
+    /** Importance color tiers based on category/quadrant */
     function getTodoPalette(todoItem) {
-      const subj = getSubj(todoItem?.subjectId);
-      if (todoItem?.color) return colorStyle(todoItem.color);
-      if (subj?.color) return colorStyle(subj.color);
-      return colorStyle(getCategory(todoItem?.quad)?.color);
+      const quad = todoItem?.quad || "schedule";
+      const cat = getCategory(quad);
+      const tierAlpha = quad === "do_first" ? 0.88 : quad === "schedule" ? 0.68 : quad === "do_quickly" ? 0.52 : 0.36;
+      const baseColor = cat?.color || todoItem?.color || getSubj(todoItem?.subjectId)?.color || db.todoPaletteColor;
+      return colorStyle(baseColor, tierAlpha, !!todoItem?.done);
     }
 
     function applyBufferColor() {
@@ -1655,19 +1661,14 @@
         const cleaned = ethPruneEmpty({ slot: idx + 1, fach: ethCleanCell(status, `C${r}`), motivation: ethCleanCell(status, `D${r}`), zielnote: ethCleanCell(status, `E${r}`), heute: ethCleanCell(status, `F${r}`), ng: ethCleanCell(status, `G${r}`), ngPercent: ethCleanCell(status, `H${r}`), personalWeightPercent: ethCleanCell(status, `I${r}`), hd: ethCleanCell(status, `J${r}`), achievedGrade: ethCleanCell(evaluation, `E${r}`) });
         if (cleaned && ethHasSubjectData(cleaned)) subjects.push(cleaned);
       }
-      const fachlisteBlocks = [];
       if (fachliste) {
         for (let startCol = 1; startCol < 145; startCol += 12) {
           const col = (offset) => XLSX.utils.encode_col(startCol + offset);
           const subjName = ethCleanCell(fachliste, `${col(1)}4`), examDate = extractIsoDateFromText(ethCleanCell(fachliste, `${col(0)}9`));
           if (subjName && examDate) { const match = subjects.find(s => s.fach && s.fach.toLowerCase() === subjName.toLowerCase()); if (match && !match.examDate) match.examDate = examDate; }
-          const topics = [];
-          for (let i = 0; i < 15; i++) { const r = 39 + i * 2; const tp = ethPruneEmpty({ topic: ethCleanCell(fachliste, `${col(1)}${r}`), hours: ethCleanCell(fachliste, `${col(8)}${r}`) }); if (tp?.topic) topics.push(tp); }
-          const block = ethPruneEmpty({ subject: subjName, examDate, topics: topics.length ? topics : undefined });
-          if (block) fachlisteBlocks.push(block);
         }
       }
-      return { metadata: {}, subjects, fachlisteBlocks, plannedDays: [] };
+      return { metadata: {}, subjects };
     }
     function renderEthDraftTable() {
       const tbody = document.getElementById("ethDraftSubjectsBody"), list = ethDraft?.subjects || [];
@@ -1701,7 +1702,7 @@
       rebalanceWeights(null, 0); saveDb(); render(); closeModalById("ethImportModal");
     };
 
-    /* Semesters & Exam-Based Half-Day Allocation */
+    /* Semesters & ETH-Style Learning/Exam Phase Half-Day Calculation */
     function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0] || null; }
     function getCombinedSemesters(sem) {
       if (!sem) return [];
@@ -1745,34 +1746,33 @@
     }
 
     /**
-     * Exam-driven window: based on exams from today onwards (or all exams if none in future).
-     * Does NOT use the full semester for half-day calculation.
+     * ETH-like Learning Phase & Exam Phase calculation (based on exams, not full semester):
+     * - Learning phase: today -> day before first exam (or 0 if first exam is today)
+     * - Exam phase: first exam -> last exam
      */
-    function getExamWindowRange() {
+    function getLearningAndExamPhases() {
       const today = getTodayMidnight();
       const examDates = (db.exams || []).map(e => parseIsoDate(e.date)).filter(d => !Number.isNaN(d.getTime()));
-      if (!examDates.length) return { start: today, end: today, days: 0, halfDays: 0, hasExams: false };
+      if (!examDates.length) return { start: today, examStart: today, end: today, learnHalfDays: 0, examHalfDays: 0, totalHalfDays: 0, hasExams: false };
       const futureExams = examDates.filter(d => d >= today);
       const pool = futureExams.length ? futureExams : examDates;
-      const maxExam = new Date(Math.max(...pool.map(d => d.getTime())));
-      const days = Math.max(1, Math.round((maxExam - today) / 86400000) + 1);
-      return { start: today, end: maxExam, days, halfDays: days * 2, hasExams: true };
+      const firstExam = new Date(Math.min(...pool.map(d => d.getTime())));
+      const lastExam = new Date(Math.max(...pool.map(d => d.getTime())));
+      const learnDays = Math.max(0, Math.round((firstExam - today) / 86400000));
+      const examDays = Math.max(1, Math.round((lastExam - firstExam) / 86400000) + 1);
+      const learnHalfDays = learnDays * 2;
+      const examHalfDays = examDays * 2;
+      return { start: today, examStart: firstExam, end: lastExam, learnHalfDays, examHalfDays, totalHalfDays: learnHalfDays + examHalfDays, hasExams: true };
     }
 
-    /**
-     * Individual exam-based allocation:
-     * - Respects total exam-window half-days (minus buffer/free).
-     * - High weight + later exam still gets MORE half-days than low weight + earlier exam.
-     * - Earlier exams still receive a non-zero urgency floor so they are not ignored.
-     */
     function computeWeightedHalfDaysMap(availableOverride = null) {
-      const win = getExamWindowRange();
-      const total = availableOverride !== null ? Math.max(0, availableOverride) : win.halfDays;
+      const phases = getLearningAndExamPhases();
+      const total = availableOverride !== null ? Math.max(0, availableOverride) : phases.totalHalfDays;
       const list = db.subjects, n = list.length, map = {};
       if (!n || total <= 0) { list.forEach(s => { map[s.id] = 0; }); return map; }
 
       const today = getTodayMidnight().getTime();
-      const maxExamTime = win.end.getTime();
+      const maxExamTime = phases.end.getTime();
       const spanDays = Math.max(1, (maxExamTime - today) / 86400000);
 
       const items = list.map(s => {
@@ -1780,18 +1780,14 @@
         const subjExams = db.exams.filter(e => e.subjectId === s.id && e.date).map(e => parseIsoDate(e.date).getTime()).sort((a, b) => a - b);
         const nextExam = subjExams.find(ts => ts >= today) ?? subjExams[subjExams.length - 1] ?? maxExamTime;
         const daysToExam = Math.max(1, (nextExam - today) / 86400000);
-        // Weight dominates; later exam adds prep horizon; urgency floor keeps near exams visible
         const horizonFactor = 0.65 + 0.55 * Math.min(1.5, daysToExam / spanDays);
         const urgencyFloor = 1 / Math.max(1, daysToExam / 7);
         const score = w * horizonFactor + urgencyFloor * 1.5;
-        return { id: s.id, score, daysToExam };
+        return { id: s.id, score };
       });
 
       const sumScore = items.reduce((a, x) => a + x.score, 0) || 1;
-      const raw = items.map(x => {
-        const exact = total * (x.score / sumScore);
-        return { id: x.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
-      });
+      const raw = items.map(x => { const exact = total * (x.score / sumScore); return { id: x.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) }; });
       let diff = total - raw.reduce((a, x) => a + x.floor, 0);
       raw.sort((a, b) => b.rem - a.rem);
       for (let i = 0; i < raw.length; i++) map[raw[i].id] = raw[i].floor + (i < diff ? 1 : 0);
@@ -1939,88 +1935,9 @@
     document.getElementById("calQuickTodoForm").onsubmit = (e) => {
       e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"), title = inp.value.trim(); if (!title) return;
       const fallbackCat = getOrderedCategories()[0]?.id || "schedule", sid = db.subjects[0]?.id || "";
-      db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: sid, color: getSubj(sid)?.color || db.todoPaletteColor || "#b85d79", quad: fallbackCat, done: false });
+      db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: sid, color: getSubj(sid)?.color || db.todoPaletteColor || "#9e2a4b", quad: fallbackCat, done: false });
       inp.value = ""; hInp.value = "1"; saveDb(); render();
     };
-
-    /* Vertical Day Overview (Tagesübersicht) with editable & deletable To-Dos */
-    window.addTodayTodo = (e) => {
-      e.preventDefault();
-      const form = e.currentTarget, titleInp = form.querySelector("input[type='text']"), partSel = form.querySelector("select");
-      const title = titleInp.value.trim(); if (!title) return;
-      const todayIso = toIso(getTodayMidnight()), part = partSel.value === "H2" ? "H2" : "H1";
-      const slot = ensureSlot(`${todayIso}_${part}`), sid = slot.subjectId || db.subjects[0]?.id || "";
-      placeTodoInCalendar(`${todayIso}_${part}`, {
-        id: "t_" + Date.now(), title, text: title, hours: 1, subjectId: sid,
-        color: getSubj(sid)?.color || db.todoPaletteColor || "#b85d79", quad: getOrderedCategories()[0]?.id || "schedule", done: false
-      });
-      titleInp.value = ""; saveDb(); render();
-    };
-
-    function renderDayOverview() {
-      const card = document.getElementById("dayOverviewCard"), today = getTodayMidnight(), todayIso = toIso(today);
-      const examsToday = db.exams.filter(ex => ex.date === todayIso).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
-      const examsHtml = examsToday.length
-        ? `<div class="day-ov-exams">` + examsToday.map(ex => { const s = getSubj(ex.subjectId); return `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}${s ? ` · ${esc(s.name)}` : ""}</div>`; }).join("") + `</div>`
-        : "";
-
-      const halvesHtml = [["H1", t("morningHalf")], ["H2", t("afternoonHalf")]].map(([half, label]) => {
-        const key = `${todayIso}_${half}`, slot = getHalfSlot(todayIso, half), special = getSlotTypeMeta(slot?.subjectId), subj = slot && !special ? getSubj(slot.subjectId) : null;
-        const cls = special ? `day-ov-slot ${special.kind}` : "day-ov-slot";
-        const style = subj ? `border-color:${subj.color};background:${subj.color}18;` : "";
-        const title = special ? special.label : (subj?.name || slot?.note || "–");
-        const todosHtml = (slot?.todos || []).length
-          ? `<div class="day-ov-todo-list">` + slot.todos.map((item, idx) => {
-              const pal = getTodoPalette(item), id = item.id || `${key}_${idx}`, text = item.text || item.title || "";
-              return `<div class="day-ov-todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="event.stopPropagation()">
-                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(id)}',this.checked)" />
-                <input class="day-ov-todo-input ${item.done ? "done" : ""}" value="${esc(text)}" onchange="renameTodoEverywhere('${esc(id)}',this.value)" />
-                <button type="button" class="icon-del" title="${esc(t("editTodo"))}" onclick="openScheduleEditModal('${esc(id)}')">✎</button>
-                <button type="button" class="icon-del" title="${esc(t("delete"))}" onclick="deleteSlotTodo('${esc(key)}',${idx})">×</button>
-              </div>`;
-            }).join("") + `</div>`
-          : `<div class="cal-todo-meta">${esc(t("noTodos"))}</div>`;
-
-        return `<div class="${cls}" style="${style}" onclick="openSlotModal('${key}','${todayIso} · ${esc(label)}')">
-          <div class="day-ov-slot-head"><span>${esc(label)}</span><span>${esc(title)}</span></div>
-          ${slot?.note ? `<div class="cal-todo-meta">${esc(slot.note)}</div>` : ""}
-          ${todosHtml}
-        </div>`;
-      }).join("");
-
-      const hourBlocks = [];
-      Object.entries(db.slots).forEach(([key, slot]) => {
-        if (isHalfSlotKey(key) || !slot) return;
-        const { date, hour, minute } = parseSlotKey(key);
-        if (date !== todayIso || hour === null) return;
-        (slot.todos || []).forEach((item, idx) => {
-          const pal = getTodoPalette(item), timeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`, id = item.id || `${key}_${idx}`;
-          hourBlocks.push(`<div class="day-ov-hour-pill" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="openScheduleEditModal('${esc(id)}')">
-            <span><strong>${timeStr}</strong> · ${esc(item.text || item.title)}</span>
-            <button type="button" class="icon-del" onclick="event.stopPropagation();deleteSlotTodo('${esc(key)}',${idx})">×</button>
-          </div>`);
-        });
-      });
-
-      card.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <strong>${esc(t("dayOverview"))}</strong>
-            <span class="current-week-badge" style="margin-top:0;">${esc(t("today"))}</span>
-            <span class="cal-todo-meta">${esc(getTrueWeekdayLong(today))}</span>
-          </div>
-          <button type="button" class="subtle-trigger" onclick="jumpToTodayWeek()">${esc(t("snapToday"))}</button>
-        </div>
-        ${examsHtml}
-        <div class="day-ov-grid">${halvesHtml}</div>
-        ${hourBlocks.length ? `<div class="day-ov-hours">${hourBlocks.join("")}</div>` : ""}
-        <form class="day-ov-quick" onsubmit="addTodayTodo(event)">
-          <input type="text" style="flex:1;min-width:180px;" placeholder="${esc(t("addTodayTodo"))}" />
-          <select><option value="H1">${esc(t("morningHalf"))}</option><option value="H2">${esc(t("afternoonHalf"))}</option></select>
-          <button type="submit" class="primary">+</button>
-        </form>
-      `;
-    }
 
     function renderCalendarTodoStrip() {
       const openUnscheduled = db.todos.filter(x => !x.done).length;
@@ -2033,7 +1950,7 @@
         if (!items.length) return "";
         return `<div class="cal-todo-group"><div class="cal-todo-group-label"><span class="dot" style="background:${g.color};"></span><span>${esc(g.name)}</span></div><div class="cal-todo-group-chips">` + items.map(tItem => {
           const pal = getTodoPalette(tItem);
-          return `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`;
+          return `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><label><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span></label><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`;
         }).join("") + `</div></div>`;
       }).join("");
       pool.innerHTML = html || `<span class="cal-todo-meta">${t("noTodos")}</span>`;
@@ -2042,15 +1959,18 @@
     function renderPhase() {
       const sem = getCurrentSem(); if (!sem) { document.getElementById("calRangeSub").textContent = ""; document.getElementById("phaseCard").innerHTML = ""; return; }
       const { group } = getCombinedDateBounds(sem);
-      const win = getExamWindowRange();
+      const phases = getLearningAndExamPhases();
       const bufferCount = countSpecialHalfDays(SPECIAL_SLOT_BUFFER), freeCount = countSpecialHalfDays(SPECIAL_SLOT_FREE);
-      const availableHalfDays = Math.max(0, win.halfDays - bufferCount - freeCount);
-      const rangeLabel = win.hasExams ? `${toIso(win.start)} → ${toIso(win.end)}` : t("noExamsWindow");
+      const availableHalfDays = Math.max(0, phases.totalHalfDays - bufferCount - freeCount);
+      const rangeLabel = phases.hasExams ? `${toIso(phases.start)} → ${toIso(phases.end)}` : t("noExamsWindow");
       document.getElementById("calRangeSub").textContent = `${group.length > 1 ? group.map(s => s.name).join(" + ") : sem.name} · ${rangeLabel}`;
 
-      const start = win.start, end = win.hasExams ? win.end : new Date(start.getTime() + 6 * 86400000);
+      const start = phases.start, end = phases.hasExams ? phases.end : new Date(start.getTime() + 6 * 86400000);
       const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
       const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId !== SPECIAL_SLOT_BUFFER && s.subjectId !== SPECIAL_SLOT_FREE && (s.subjectId || s.note || s.todos?.length)).length;
+
+      const learnPct = phases.totalHalfDays > 0 ? Math.max(8, Math.min(92, Math.round((phases.learnHalfDays / phases.totalHalfDays) * 100))) : 50;
+      const examPct = 100 - learnPct;
 
       const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => {
         const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100));
@@ -2073,7 +1993,18 @@
         return `<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong>${nextExam ? `<span class="phase-chip-sub">${nextExam.slice(5)}</span>` : ""}</div>`;
       }).join("");
       const nonSubjectChips = `<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);color:var(--buffer-color);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div><div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);color:var(--free-color);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`;
-      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip"><div class="phase-chip"><span>${esc(t("halfDaysExamWindow"))}</span><strong>${planned}/${availableHalfDays}</strong></div><span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}</div>`;
+      document.getElementById("phaseCard").innerHTML = `
+        <div class="timeline-stage">
+          <div class="phase-bands" style="--learn-pct:${learnPct}%;--exam-pct:${examPct}%;">
+            <div class="phase-band learn"><span>${esc(t("learningPhase"))}</span><span>${phases.learnHalfDays}</span></div>
+            <div class="phase-band exam"><span>${esc(t("examPhase"))}</span><span>${phases.examHalfDays}</span></div>
+          </div>
+          <div style="position:relative;">${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div>
+        </div>
+        <div class="phase-summary-strip">
+          <div class="phase-chip"><strong>${planned}/${availableHalfDays}</strong></div>
+          <span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}
+        </div>`;
     }
 
     function renderWeekOverview() {
@@ -2099,7 +2030,7 @@
     window.toggleTippPanel = (e) => { e.stopPropagation(); tippOpen = !tippOpen; renderCalendar(); };
 
     function renderCalendar() {
-      if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderDayOverview(); renderCalendarTodoStrip();
+      if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
       const weeks = getSemesterWeeks(), currentWeekIdx = getCurrentWeekIndex(weeks), todayIso = toIso(getTodayMidnight());
       if (calMode === "half") {
         const clampedRevealed = Math.min(currentWeekIdx, pastWeeksRevealed);
@@ -2160,8 +2091,8 @@
 
     function renderSubjects() {
       const ordered = getOrderedSubjects(), ects = ordered.reduce((a, b) => a + (Number(b.ects) || 0), 0), sumW = ordered.reduce((a, b) => a + clampWeight(b.weight), 0);
-      const win = getExamWindowRange();
-      const availableHalfDays = Math.max(0, win.halfDays - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
+      const phases = getLearningAndExamPhases();
+      const availableHalfDays = Math.max(0, phases.totalHalfDays - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
       document.getElementById("subjCount").textContent = ordered.length; document.getElementById("subjMeta").textContent = `${ordered.length} · ${ects} ECTS · ${sumW}% · ${availableHalfDays} HD`;
       document.getElementById("subjectsGrid").innerHTML = ordered.map(s => {
@@ -2192,7 +2123,7 @@
       document.getElementById("prefShowWhen").checked = prefs.showWhen !== false;
       document.getElementById("prefShowHours").checked = prefs.showHours !== false;
       document.getElementById("prefShowColor").checked = prefs.showColor !== false;
-      document.getElementById("catManageList").innerHTML = getOrderedCategories().map((c, idx) => `<div class="cat-manage-row"><input type="color" value="${esc(c.color || "#b85d79")}" onchange="updateTodoCategory('${esc(c.id)}','color',this.value)" /><input type="text" value="${esc(getCategoryLabel(c))}" onchange="renameTodoCategory('${esc(c.id)}',this.value)" /><input type="text" value="${esc(getCategorySub(c))}" onchange="updateTodoCategorySub('${esc(c.id)}',this.value)" /><div style="display:flex;gap:4px;"><button type="button" ${idx === 0 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',-1)">↑</button><button type="button" ${idx === db.todoCategories.length - 1 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',1)">↓</button></div></div>`).join("");
+      document.getElementById("catManageList").innerHTML = getOrderedCategories().map((c, idx) => `<div class="cat-manage-row"><input type="color" value="${esc(c.color || "#9e2a4b")}" onchange="updateTodoCategory('${esc(c.id)}','color',this.value)" /><input type="text" value="${esc(getCategoryLabel(c))}" onchange="renameTodoCategory('${esc(c.id)}',this.value)" /><input type="text" value="${esc(getCategorySub(c))}" onchange="updateTodoCategorySub('${esc(c.id)}',this.value)" /><div style="display:flex;gap:4px;"><button type="button" ${idx === 0 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',-1)">↑</button><button type="button" ${idx === db.todoCategories.length - 1 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',1)">↓</button></div></div>`).join("");
     }
     window.renameTodoCategory = (id, v) => { const c = db.todoCategories.find(x => x.id === id); if (c && v.trim()) { c[currentLang === "en" ? "en" : "de"] = v.trim(); saveDb(); rebuildCategorySelects(); renderTodos(); } };
     window.updateTodoCategorySub = (id, v) => { const c = db.todoCategories.find(x => x.id === id); if (c) { c[currentLang === "en" ? "subEn" : "subDe"] = v.trim(); saveDb(); renderTodos(); } };
@@ -2221,7 +2152,7 @@
         return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" style="border-color:${cat.color || "var(--border)"};" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><span class="dot" style="background:${cat.color || "var(--accent)"};"></span><strong>${esc(label)}</strong><span style="color:var(--muted);font-size:10px;">${esc(sub)}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;const sid=db.subjects[0]?.id||'';db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:sid,color:getSubj(sid)?.color||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(label)}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = getTodoPalette(item), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${prefs.showSubject && subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}${prefs.showWhen && item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.2);color:${pal.fg};border-color:rgba(255,255,255,0.22);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button>${prefs.showHours ? `<input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" />` : ""}<button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
       }).join("");
     }
-    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#b85d79"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#9e2a4b"; document.getElementById("todoModal").classList.add("open"); };
     document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; const quad = document.getElementById("newTodoQuad").value || getOrderedCategories()[0]?.id || "schedule", sid = document.getElementById("newTodoSubj").value, col = document.getElementById("newTodoColor").value || getSubj(sid)?.color || ""; db.todos.push({ id: "t_" + Date.now(), title, hours: roundQuarter(document.getElementById("newTodoHours").value), subjectId: sid, color: col, quad, done: false }); document.getElementById("newTodoTitle").value = ""; saveDb(); closeModalById("todoModal"); render(); };
 
     let secLeft = 25 * 60, timerId = null;
