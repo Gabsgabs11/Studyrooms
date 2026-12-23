@@ -365,6 +365,28 @@
     .card.collapsed .collapse-body { display: none; }
     .card:not(.collapsed) .collapse-body { margin-top: 10px; }
 
+    /* Day Overview (Tagesübersicht) */
+    .day-ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .day-ov-slot {
+      border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
+      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+    }
+    .day-ov-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
+    .day-ov-slot.buffer { border-color: var(--buffer-border); background: var(--buffer-bg); color: var(--buffer-color); }
+    .day-ov-slot.free { border-color: var(--free-border); background: var(--free-bg); color: var(--free-color); }
+    .day-ov-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 12px; }
+    .day-ov-exams { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .day-ov-hours { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .day-ov-hour-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
+      border-radius: 6px; border: 1px solid var(--border); font-size: 11px; cursor: pointer;
+    }
+    .day-ov-quick { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .day-ov-quick input, .day-ov-quick select {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 7px; padding: 5px 8px; font-size: 12px;
+    }
+
     /* Calendar Subject-Grouped To-Do Pool */
     .cal-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 520px; }
@@ -402,17 +424,7 @@
       border-radius: 6px; overflow: visible; padding: 2px; position: relative;
     }
     .ribbon-day { display: flex; flex-direction: column; gap: 2px; min-width: 0; position: relative; }
-    .ribbon-day.is-today-ribbon { outline: 2px solid var(--text); border-radius: 2px; z-index: 3; }
     .ribbon-half { height: 9px; border-radius: 2px; background: var(--bg-elev); }
-    .timeline-today-line {
-      position: absolute; top: -14px; bottom: -4px; width: 2px;
-      background: var(--text); z-index: 4; pointer-events: none;
-    }
-    .timeline-today-line::before {
-      content: attr(data-today-label); position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-      font-size: 9px; font-weight: 700; color: var(--primary-text); background: var(--primary-bg);
-      border-radius: 4px; padding: 0 5px; white-space: nowrap;
-    }
     .timeline-exam-stroke {
       position: absolute; top: -20px; bottom: -6px; width: 2px;
       transform: translateX(-1px); z-index: 5; pointer-events: none;
@@ -641,6 +653,7 @@
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
       .content { padding: 18px 16px 40px; }
       .focus-grid { grid-template-columns: 1fr; }
+      .day-ov-grid { grid-template-columns: 1fr; }
       .mat-search-wrap { max-width: none; width: 100%; }
       .cat-manage-row { grid-template-columns: 36px 1fr; }
     }
@@ -732,6 +745,8 @@
             <div class="week-overview-grid" id="weekOverviewGrid"></div>
           </div>
         </div>
+
+        <div class="card" id="dayOverviewCard"></div>
 
         <div class="card"
           ondragover="onSlotDragOver(event)"
@@ -1162,7 +1177,7 @@
     const I18N = {
       de: {
         calendar: "Kalender", subjects: "Fächer", materials: "Materialien", todos: "To-Dos", notes: "Notizen", focus: "Fokus",
-        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht",
+        semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN", weekOverview: "Wochenübersicht", dayOverview: "Tagesübersicht",
         openTodos: "offen", orderDesc: "Reihenfolge ↓", orderAsc: "Reihenfolge ↑", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
         categoriesBtn: "Kategorien", catModalTitle: "Kategorien & Layout", category: "Kategorie",
         newCatPlaceholder: "Neue Kategorie...", newCatSubPlaceholder: "Untertitel (optional)",
@@ -1194,11 +1209,13 @@
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
         prevWeekBtn: "1 Woche zurück", hidePastWeeks: "Vergangene ausblenden",
         currentWeekBadge: "Aktuelle Woche", pastWeekBadge: "Vergangen", snapToday: "Heute", allWeeksBtn: "alle",
-        notesPlaceholder: "Notizen zu diesem Fach...", noSubjectsNotes: "Noch keine Fächer angelegt."
+        notesPlaceholder: "Notizen zu diesem Fach...", noSubjectsNotes: "Noch keine Fächer angelegt.",
+        morningHalf: "Vormittag (06:00–12:00)", afternoonHalf: "Nachmittag / Abend (12:00–23:00)",
+        addTodayTodo: "Für heute einplanen..."
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", notes: "Notes", focus: "Focus",
-        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview",
+        semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS", weekOverview: "Week overview", dayOverview: "Day overview",
         openTodos: "open", orderDesc: "Order ↓", orderAsc: "Order ↑", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
         categoriesBtn: "Categories", catModalTitle: "Categories & layout", category: "Category",
         newCatPlaceholder: "New category...", newCatSubPlaceholder: "Subtitle (optional)",
@@ -1230,7 +1247,9 @@
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
         prevWeekBtn: "1 week back", hidePastWeeks: "Hide past",
         currentWeekBadge: "Current week", pastWeekBadge: "Past", snapToday: "Today", allWeeksBtn: "all",
-        notesPlaceholder: "Notes for this subject...", noSubjectsNotes: "No subjects yet."
+        notesPlaceholder: "Notes for this subject...", noSubjectsNotes: "No subjects yet.",
+        morningHalf: "Morning (06:00–12:00)", afternoonHalf: "Afternoon / Evening (12:00–23:00)",
+        addTodayTodo: "Schedule for today..."
       }
     };
 
@@ -1312,6 +1331,9 @@
     }
     function getTrueWeekdayShort(dt) {
       return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "de-DE", { weekday: "short" }).format(dt).replace(".", "");
+    }
+    function getTrueWeekdayLong(dt) {
+      return new Intl.DateTimeFormat(currentLang === "en" ? "en-US" : "de-DE", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" }).format(dt);
     }
 
     function getCurrentWeekIndex(weeks = getSemesterWeeks()) {
@@ -1768,9 +1790,7 @@
     }
     function flushCloudSync() { if (sb && currentUser && pendingCloudSync) pushProfileToCloud(true); }
 
-    /* =====================================================================
-       ETH EXCEL (.xlsx) IMPORTER — strips empty/zeros, transfers planned days
-       ===================================================================== */
+    /* ETH Excel (.xlsx) Importer */
     const ETH_PLACEHOLDERS = new Set(["", "0", "0.0", "0,0", "null", "undefined", "n/a", "-"]);
     const ETH_SUBJECT_FIELDS = ["fach", "motivation", "zielnote", "heute", "ng", "ngPercent", "personalWeightPercent", "hd", "examDate", "achievedGrade"];
     let ethDraft = null;
@@ -1853,7 +1873,6 @@
         }
       }
 
-      // Extract planned days from 2 ETH Lernplan, 3 ETH Lernplan, 5 ETH Wochenplan
       const plannedDays = [];
       [lernphase, pruefungsphase, wochenplan].forEach(ws => {
         if (!ws || !ws["!ref"]) return;
@@ -1984,7 +2003,6 @@
       });
       if (addedSubjects > 0) rebalanceWeights(null, 0);
 
-      // Import to-dos automatically colour-coded to their subjects
       const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       let addedTodos = 0;
       (payload.fachlisteBlocks || []).forEach((block) => {
@@ -2004,7 +2022,6 @@
         });
       });
 
-      // Transfer planned days from Excel into calendar slots
       let transferredDays = 0;
       (payload.plannedDays || []).forEach((pd) => {
         const matchedSubj = db.subjects.find(x => pd.label.toLowerCase().includes(x.name.toLowerCase()));
@@ -2249,6 +2266,97 @@
       inp.value = ""; hInp.value = "1"; saveDb(); render();
     };
 
+    /* Day Overview (Tagesübersicht for Today) */
+    window.addTodayTodo = (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const titleInp = form.querySelector("input[type='text']");
+      const partSel = form.querySelector("select");
+      const title = titleInp.value.trim();
+      if (!title) return;
+      const todayIso = toIso(getTodayMidnight());
+      const part = partSel.value === "H2" ? "H2" : "H1";
+      const slot = ensureSlot(`${todayIso}_${part}`);
+      const sid = slot.subjectId || db.subjects[0]?.id || "";
+      const todoObj = {
+        id: "t_" + Date.now(),
+        title,
+        text: title,
+        hours: 1,
+        subjectId: sid,
+        color: getSubj(sid)?.color || db.todoPaletteColor || "#b85d79",
+        quad: getOrderedCategories()[0]?.id || "schedule",
+        done: false
+      };
+      placeTodoInCalendar(`${todayIso}_${part}`, todoObj);
+      titleInp.value = "";
+      saveDb();
+      render();
+    };
+
+    function renderDayOverview() {
+      const card = document.getElementById("dayOverviewCard");
+      const today = getTodayMidnight();
+      const todayIso = toIso(today);
+      const examsToday = db.exams.filter(ex => ex.date === todayIso).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
+      const examsHtml = examsToday.length
+        ? `<div class="day-ov-exams">` + examsToday.map(ex => {
+            const s = getSubj(ex.subjectId);
+            return `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}${s ? ` · ${esc(s.name)}` : ""}</div>`;
+          }).join("") + `</div>`
+        : "";
+
+      const halvesHtml = [
+        ["H1", t("morningHalf")],
+        ["H2", t("afternoonHalf")]
+      ].map(([half, label]) => {
+        const key = `${todayIso}_${half}`;
+        const slot = getHalfSlot(todayIso, half);
+        const special = getSlotTypeMeta(slot?.subjectId);
+        const subj = slot && !special ? getSubj(slot.subjectId) : null;
+        const cls = special ? `day-ov-slot ${special.kind}` : "day-ov-slot";
+        const style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
+        const title = special ? special.label : (subj?.name || slot?.note || "–");
+        const todos = (slot?.todos || []).map(item => `<span class="todo-subj-tag">${item.done ? "✓ " : ""}${esc(item.text || item.title)}</span>`).join("");
+        return `<div class="${cls}" style="${style}" onclick="openSlotModal('${key}','${todayIso} · ${esc(label)}')">
+          <div class="day-ov-slot-head"><span>${esc(label)}</span><span>${esc(title)}</span></div>
+          ${slot?.note ? `<div class="cal-todo-meta">${esc(slot.note)}</div>` : ""}
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">${todos || `<span class="cal-todo-meta">${esc(t("noTodos"))}</span>`}</div>
+        </div>`;
+      }).join("");
+
+      const hourBlocks = [];
+      Object.entries(db.slots).forEach(([key, slot]) => {
+        if (isHalfSlotKey(key) || !slot) return;
+        const { date, hour, minute } = parseSlotKey(key);
+        if (date !== todayIso || hour === null) return;
+        (slot.todos || []).forEach(item => {
+          const pal = getTodoPalette(item);
+          const timeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
+          hourBlocks.push(`<div class="day-ov-hour-pill" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="openScheduleEditModal('${esc(item.id || "")}')"><strong>${timeStr}</strong><span>${esc(item.text || item.title)}</span></div>`);
+        });
+      });
+
+      card.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong>${esc(t("dayOverview"))}</strong>
+            <span class="current-week-badge" style="margin-top:0;">${esc(t("today"))}</span>
+            <span class="cal-todo-meta">${esc(getTrueWeekdayLong(today))}</span>
+          </div>
+          <button type="button" class="subtle-trigger" onclick="jumpToTodayWeek()">${esc(t("snapToday"))}</button>
+        </div>
+        ${examsHtml}
+        <div class="day-ov-grid">${halvesHtml}</div>
+        ${hourBlocks.length ? `<div class="day-ov-hours">${hourBlocks.join("")}</div>` : ""}
+        <form class="day-ov-quick" onsubmit="addTodayTodo(event)">
+          <input type="text" style="flex:1;min-width:180px;" placeholder="${esc(t("addTodayTodo"))}" />
+          <select><option value="H1">${esc(t("morningHalf"))}</option><option value="H2">${esc(t("afternoonHalf"))}</option></select>
+          <button type="submit" class="primary">+</button>
+        </form>
+      `;
+    }
+
     /* Calendar To-Dos organized cleanly by subject */
     function renderCalendarTodoStrip() {
       const openUnscheduled = db.todos.filter(x => !x.done).length;
@@ -2288,7 +2396,6 @@
       const bufferCount = countSpecialHalfDays(SPECIAL_SLOT_BUFFER), freeCount = countSpecialHalfDays(SPECIAL_SLOT_FREE);
       const availableHalfDays = Math.max(0, totalHalfDays - bufferCount - freeCount);
       const { start, end } = getPhaseTimelineRange(sem), totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
-      const todayIso = toIso(getTodayMidnight()), today = parseIsoDate(todayIso), showToday = today >= start && today <= end, todayPct = Math.max(0, Math.min(100, ((today - start) / totalMs) * 100));
       document.getElementById("calRangeSub").textContent = group.length > 1 ? group.map(s => s.name).join(" + ") : sem.name;
       const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId !== SPECIAL_SLOT_BUFFER && s.subjectId !== SPECIAL_SLOT_FREE && (s.subjectId || s.note || s.todos?.length)).length;
       const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => { const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)}</span></div>`; }).join("");
@@ -2298,12 +2405,12 @@
         const s1 = getHalfSlot(iso, "H1"), s2 = getHalfSlot(iso, "H2");
         const c1 = getSlotTypeMeta(s1?.subjectId)?.color || getSubj(s1?.subjectId)?.color || "";
         const c2 = getSlotTypeMeta(s2?.subjectId)?.color || getSubj(s2?.subjectId)?.color || "";
-        ribbonHtml += `<div class="ribbon-day ${iso === todayIso ? "is-today-ribbon" : ""}" title="${iso}"><div class="ribbon-half" style="${c1 ? `background:${c1};` : ""}"></div><div class="ribbon-half" style="${c2 ? `background:${c2};` : ""}"></div></div>`;
+        ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${c1 ? `background:${c1};` : ""}"></div><div class="ribbon-half" style="${c2 ? `background:${c2};` : ""}"></div></div>`;
       }
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
       const subjectChips = getOrderedSubjects().map(s => `<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong></div>`).join("");
       const nonSubjectChips = `<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);color:var(--buffer-color);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div><div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);color:var(--free-color);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`;
-      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${showToday ? `<div class="timeline-today-line" data-today-label="${t("today")}" style="left:${todayPct}%;"></div>` : ""}${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip"><div class="phase-chip"><span>${esc(t("halfDaysAvailable"))}</span><strong>${planned}/${availableHalfDays}</strong></div><span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}</div>`;
+      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip"><div class="phase-chip"><span>${esc(t("halfDaysAvailable"))}</span><strong>${planned}/${availableHalfDays}</strong></div><span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}</div>`;
     }
 
     function renderWeekOverview() {
@@ -2329,7 +2436,7 @@
     window.toggleTippPanel = (e) => { e.stopPropagation(); tippOpen = !tippOpen; renderCalendar(); };
 
     function renderCalendar() {
-      if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderCalendarTodoStrip();
+      if (!getCurrentSem()) return; renderPhase(); renderWeekOverview(); renderDayOverview(); renderCalendarTodoStrip();
       const weeks = getSemesterWeeks(), currentWeekIdx = getCurrentWeekIndex(weeks), todayIso = toIso(getTodayMidnight());
       if (calMode === "half") {
         const clampedRevealed = Math.min(currentWeekIdx, pastWeeksRevealed);
