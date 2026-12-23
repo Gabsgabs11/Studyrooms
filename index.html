@@ -420,7 +420,7 @@
     .hour-cell:hover { background: var(--bg-hover); }
     .quarter-lines { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: repeat(4, 1fr); }
     .quarter-lines > i { border-bottom: 1px dashed rgba(166, 166, 157, 0.24); display: block; }
-    .hour-blob { position: absolute; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.18); padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; overflow: hidden; z-index: 3; cursor: pointer; backdrop-filter: blur(3px); min-width: 0; }
+    .hour-blob { position: absolute; border-radius: 6px; border: 1px solid var(--border-subtle); padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; overflow: hidden; z-index: 3; cursor: pointer; backdrop-filter: blur(3px); min-width: 0; }
 
     .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .subj-card-draggable { cursor: grab; }
@@ -460,10 +460,10 @@
     .quad-quick-add { display: flex; gap: 6px; margin-bottom: 10px; }
     .quad-quick-add input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .quad-quick-add input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
-    .todo-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; margin-bottom: 6px; cursor: grab; backdrop-filter: blur(2px); }
+    .todo-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: 7px; margin-bottom: 6px; cursor: grab; backdrop-filter: blur(2px); }
     .todo-edit-title { flex: 1; min-width: 90px; background: transparent; border: none; outline: none; padding: 2px 4px; border-radius: 4px; color: inherit; }
-    .todo-edit-hours { width: 60px; background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right; color: inherit; }
-    .todo-subj-tag, .todo-when-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.16); white-space: nowrap; flex: 0 0 auto; }
+    .todo-edit-hours { width: 60px; background: rgba(0, 0, 0, 0.14); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right; color: inherit; }
+    .todo-subj-tag, .todo-when-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.14); border: 1px solid var(--border-subtle); white-space: nowrap; flex: 0 0 auto; }
 
     .cat-manage-row { display: grid; grid-template-columns: 36px 1fr 1fr auto; gap: 6px; align-items: center; padding: 8px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface); margin-bottom: 8px; }
     .cat-manage-row input[type="text"] { width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 12px; }
@@ -763,7 +763,7 @@
       </div>
       <div id="catManageList"></div>
       <form id="addTodoCatForm" style="display:grid;grid-template-columns:36px 1fr 1fr auto;gap:6px;margin-top:8px;">
-        <input type="color" id="newCatColor" value="#8c3b55" style="width:36px;height:34px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;" />
+        <input type="color" id="newCatColor" value="#9e6b7b" style="width:36px;height:34px;padding:1px;border:1px solid var(--border);border-radius:6px;background:transparent;" />
         <input type="text" id="newCatName" placeholder="Neue Kategorie..." style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
         <input type="text" id="newCatSub" placeholder="Untertitel (optional)" style="background:var(--bg-surface);border:1px solid var(--border);border-radius:7px;padding:6px 9px;" />
         <button type="submit" class="primary">+</button>
@@ -999,7 +999,7 @@
       </div>
       <div class="row-2">
         <div class="field"><label data-i18n="category">Kategorie</label><select id="newTodoQuad"></select></div>
-        <div class="field"><label id="todoColorLabel">Farbe</label><input id="newTodoColor" type="color" value="#8c3b55" style="height:38px;padding:2px;" /></div>
+        <div class="field"><label id="todoColorLabel">Farbe</label><input id="newTodoColor" type="color" value="#9e6b7b" style="height:38px;padding:2px;" /></div>
       </div>
       <div style="display:flex;justify-content:flex-end;gap:8px;">
         <button onclick="closeModalById('todoModal')" data-i18n="cancel">Abbrechen</button>
@@ -1100,15 +1100,15 @@
     };
 
     const DEFAULT_CATEGORIES = [
-      { id: "do_first", de: "Sofort erledigen", en: "Do first", subDe: "DRINGEND · WICHTIG", subEn: "URGENT · IMPORTANT", color: "#9e2a4b" },
-      { id: "schedule", de: "Einplanen", en: "Schedule", subDe: "NICHT DRINGEND · WICHTIG", subEn: "NOT URGENT · IMPORTANT", color: "#7a4e7d" },
-      { id: "do_quickly", de: "Schnell erledigen", en: "Do quickly", subDe: "DRINGEND · NICHT WICHTIG", subEn: "URGENT · NOT IMPORTANT", color: "#b57c5a" },
-      { id: "later", de: "Später", en: "Later", subDe: "NICHT DRINGEND · NICHT WICHTIG", subEn: "NOT URGENT · NOT IMPORTANT", color: "#6e737a" }
+      { id: "do_first", de: "Sofort erledigen", en: "Do first", subDe: "DRINGEND · WICHTIG", subEn: "URGENT · IMPORTANT", color: "#9e6b7b" },
+      { id: "schedule", de: "Einplanen", en: "Schedule", subDe: "NICHT DRINGEND · WICHTIG", subEn: "NOT URGENT · IMPORTANT", color: "#7d6e8f" },
+      { id: "do_quickly", de: "Schnell erledigen", en: "Do quickly", subDe: "DRINGEND · NICHT WICHTIG", subEn: "URGENT · NOT IMPORTANT", color: "#a88974" },
+      { id: "later", de: "Später", en: "Later", subDe: "NICHT DRINGEND · NICHT WICHTIG", subEn: "NOT URGENT · NOT IMPORTANT", color: "#7c8288" }
     ];
 
     const DEFAULT_DATA = {
       profile: { name: "", email: "" },
-      todoPaletteColor: "#9e2a4b",
+      todoPaletteColor: "#9e6b7b",
       bufferColor: "",
       todoCategories: structuredClone(DEFAULT_CATEGORIES),
       todoPrefs: { showSubject: true, showWhen: true, showHours: true, showColor: true },
@@ -1204,22 +1204,28 @@
     }
 
     function hexToRgb(hex) {
-      const clean = String(hex || "#9e2a4b").replace("#", "");
+      const clean = String(hex || "#9e6b7b").replace("#", "");
       const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
       const n = parseInt(full, 16);
       return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
     }
-    function colorStyle(hex, alpha = 0.68, done = false) {
-      const { r, g, b } = hexToRgb(hex || db.todoPaletteColor || "#9e2a4b");
-      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-      const a = done ? Math.max(0.22, alpha * 0.5) : alpha;
-      return { bg: `rgba(${r}, ${g}, ${b}, ${a.toFixed(2)})`, border: `rgba(${r}, ${g}, ${b}, ${done ? 0.45 : 0.95})`, fg: lum < 0.48 ? "#ffffff" : "#141413" };
+    function colorStyle(hex, alpha = 0.24, done = false) {
+      const { r, g, b } = hexToRgb(hex || db.todoPaletteColor || "#9e6b7b");
+      const fillAlpha = done ? Math.max(0.06, alpha * 0.52) : alpha;
+      const borderAlpha = done ? Math.max(0.18, alpha * 1.1) : Math.min(0.62, alpha * 1.85);
+      return {
+        bg: `rgba(${r}, ${g}, ${b}, ${fillAlpha.toFixed(2)})`,
+        border: `rgba(${r}, ${g}, ${b}, ${borderAlpha.toFixed(2)})`,
+        fg: "var(--text)"
+      };
     }
-    /** Importance color tiers based on category/quadrant */
     function getTodoPalette(todoItem) {
       const quad = todoItem?.quad || "schedule";
       const cat = getCategory(quad);
-      const tierAlpha = quad === "do_first" ? 0.88 : quad === "schedule" ? 0.68 : quad === "do_quickly" ? 0.52 : 0.36;
+      const tierAlpha =
+        quad === "do_first" ? 0.34 :
+        quad === "schedule" ? 0.24 :
+        quad === "do_quickly" ? 0.17 : 0.11;
       const baseColor = cat?.color || todoItem?.color || getSubj(todoItem?.subjectId)?.color || db.todoPaletteColor;
       return colorStyle(baseColor, tierAlpha, !!todoItem?.done);
     }
@@ -1745,11 +1751,6 @@
       });
     }
 
-    /**
-     * ETH-like Learning Phase & Exam Phase calculation (based on exams, not full semester):
-     * - Learning phase: today -> day before first exam (or 0 if first exam is today)
-     * - Exam phase: first exam -> last exam
-     */
     function getLearningAndExamPhases() {
       const today = getTodayMidnight();
       const examDates = (db.exams || []).map(e => parseIsoDate(e.date)).filter(d => !Number.isNaN(d.getTime()));
@@ -1935,7 +1936,7 @@
     document.getElementById("calQuickTodoForm").onsubmit = (e) => {
       e.preventDefault(); const inp = document.getElementById("calQuickTodoInput"), hInp = document.getElementById("calQuickTodoHours"), title = inp.value.trim(); if (!title) return;
       const fallbackCat = getOrderedCategories()[0]?.id || "schedule", sid = db.subjects[0]?.id || "";
-      db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: sid, color: getSubj(sid)?.color || db.todoPaletteColor || "#9e2a4b", quad: fallbackCat, done: false });
+      db.todos.unshift({ id: "t_" + Date.now(), title, hours: roundQuarter(hInp.value), subjectId: sid, color: getSubj(sid)?.color || db.todoPaletteColor || "#9e6b7b", quad: fallbackCat, done: false });
       inp.value = ""; hInp.value = "1"; saveDb(); render();
     };
 
@@ -2123,7 +2124,7 @@
       document.getElementById("prefShowWhen").checked = prefs.showWhen !== false;
       document.getElementById("prefShowHours").checked = prefs.showHours !== false;
       document.getElementById("prefShowColor").checked = prefs.showColor !== false;
-      document.getElementById("catManageList").innerHTML = getOrderedCategories().map((c, idx) => `<div class="cat-manage-row"><input type="color" value="${esc(c.color || "#9e2a4b")}" onchange="updateTodoCategory('${esc(c.id)}','color',this.value)" /><input type="text" value="${esc(getCategoryLabel(c))}" onchange="renameTodoCategory('${esc(c.id)}',this.value)" /><input type="text" value="${esc(getCategorySub(c))}" onchange="updateTodoCategorySub('${esc(c.id)}',this.value)" /><div style="display:flex;gap:4px;"><button type="button" ${idx === 0 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',-1)">↑</button><button type="button" ${idx === db.todoCategories.length - 1 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',1)">↓</button></div></div>`).join("");
+      document.getElementById("catManageList").innerHTML = getOrderedCategories().map((c, idx) => `<div class="cat-manage-row"><input type="color" value="${esc(c.color || "#9e6b7b")}" onchange="updateTodoCategory('${esc(c.id)}','color',this.value)" /><input type="text" value="${esc(getCategoryLabel(c))}" onchange="renameTodoCategory('${esc(c.id)}',this.value)" /><input type="text" value="${esc(getCategorySub(c))}" onchange="updateTodoCategorySub('${esc(c.id)}',this.value)" /><div style="display:flex;gap:4px;"><button type="button" ${idx === 0 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',-1)">↑</button><button type="button" ${idx === db.todoCategories.length - 1 ? "disabled" : ""} onclick="moveTodoCategory('${esc(c.id)}',1)">↓</button></div></div>`).join("");
     }
     window.renameTodoCategory = (id, v) => { const c = db.todoCategories.find(x => x.id === id); if (c && v.trim()) { c[currentLang === "en" ? "en" : "de"] = v.trim(); saveDb(); rebuildCategorySelects(); renderTodos(); } };
     window.updateTodoCategorySub = (id, v) => { const c = db.todoCategories.find(x => x.id === id); if (c) { c[currentLang === "en" ? "subEn" : "subDe"] = v.trim(); saveDb(); renderTodos(); } };
@@ -2149,10 +2150,10 @@
       const orderedCats = getOrderedCategories(), cats = todoSortByImportance ? orderedCats : [...orderedCats].reverse(), filtered = allTodos.filter(x => todoFilter === "ALL" || x.subjectId === todoFilter), prefs = db.todoPrefs || DEFAULT_DATA.todoPrefs;
       document.getElementById("eisenhowerGrid").innerHTML = cats.map(cat => {
         const q = cat.id, label = getCategoryLabel(cat), sub = getCategorySub(cat), items = filtered.filter(x => x.quad === q || (!orderedCats.some(c => c.id === x.quad) && q === orderedCats[0]?.id)), isCollapsed = !!collapsedQuads[q];
-        return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" style="border-color:${cat.color || "var(--border)"};" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><span class="dot" style="background:${cat.color || "var(--accent)"};"></span><strong>${esc(label)}</strong><span style="color:var(--muted);font-size:10px;">${esc(sub)}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;const sid=db.subjects[0]?.id||'';db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:sid,color:getSubj(sid)?.color||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(label)}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = getTodoPalette(item), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${prefs.showSubject && subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}${prefs.showWhen && item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.2);color:${pal.fg};border-color:rgba(255,255,255,0.22);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button>${prefs.showHours ? `<input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" />` : ""}<button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
+        return `<div class="quad-group ${isCollapsed ? "collapsed" : ""}" style="border-color:${cat.color || "var(--border)"};" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onQuadDrop(event,'${q}')"><div class="quad-header" draggable="true" ondragstart="onQuadGroupDragStart(event,'${q}')" ondragend="onDragEndClear(event)" onclick="collapsedQuads['${q}']=!collapsedQuads['${q}'];renderTodos()"><div style="display:flex;align-items:center;gap:8px;"><span>${isCollapsed ? "▸" : "▾"}</span><span class="dot" style="background:${cat.color || "var(--accent)"};"></span><strong>${esc(label)}</strong><span style="color:var(--muted);font-size:10px;">${esc(sub)}</span></div><span class="cal-todo-meta">${items.length}</span></div><div class="quad-body"><form class="quad-quick-add" onsubmit="event.preventDefault();const ti=this.querySelector('input[type=text]'),hi=this.querySelector('input[type=number]');if(!ti.value.trim())return;const sid=db.subjects[0]?.id||'';db.todos.unshift({id:'t_'+Date.now(),title:ti.value.trim(),hours:roundQuarter(hi.value),subjectId:sid,color:getSubj(sid)?.color||'',quad:'${q}',done:false});ti.value='';hi.value='1';saveDb();renderTodos();renderCalendarTodoStrip();"><input type="text" placeholder="+ ${esc(label)}" /><input type="number" min="0.25" max="16" step="0.25" value="1" /><button type="submit" class="primary">+</button></form>${items.length ? items.map(item => { const pal = getTodoPalette(item), subj = getSubj(item.subjectId); return `<div class="todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onTodoQuadDragStart(event,'${esc(item.id)}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(item.id)}',this.checked)" /><input class="todo-edit-title" style="${item.done ? "text-decoration:line-through;opacity:0.65;" : ""}" value="${esc(item.title)}" onchange="renameTodoEverywhere('${esc(item.id)}',this.value)" />${prefs.showSubject && subj ? `<span class="todo-subj-tag">${esc(subj.name)}</span>` : ""}${prefs.showWhen && item.kind === "slot" ? `<span class="todo-when-badge">${esc(formatSlotKey(item.slotKey))}</span>` : ""}<button type="button" style="font-size:11px;padding:2px 7px;background:rgba(0,0,0,0.14);color:${pal.fg};border-color:var(--border-subtle);" onclick="openScheduleEditModal('${esc(item.id)}')">${esc(t("editTodo").split(" ")[0])}</button>${prefs.showHours ? `<input class="todo-edit-hours" type="number" min="0.25" max="16" step="0.25" value="${roundQuarter(item.hours)}" onchange="setTodoHoursEverywhere('${esc(item.id)}',this.value)" />` : ""}<button class="icon-del" onclick="deleteTodoEverywhere('${esc(item.id)}')">×</button></div>`; }).join("") : `<div style="color:var(--muted);font-size:12px;">${t("noTodos")}</div>`}</div></div>`;
       }).join("");
     }
-    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#9e2a4b"; document.getElementById("todoModal").classList.add("open"); };
+    document.getElementById("openTodoModalBtn").onclick = () => { rebuildCategorySelects(); document.getElementById("newTodoSubj").innerHTML = getOrderedSubjects().map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join(""); document.getElementById("newTodoColor").value = db.todoPaletteColor || "#9e6b7b"; document.getElementById("todoModal").classList.add("open"); };
     document.getElementById("saveTodoBtn").onclick = () => { const title = document.getElementById("newTodoTitle").value.trim(); if (!title) return; const quad = document.getElementById("newTodoQuad").value || getOrderedCategories()[0]?.id || "schedule", sid = document.getElementById("newTodoSubj").value, col = document.getElementById("newTodoColor").value || getSubj(sid)?.color || ""; db.todos.push({ id: "t_" + Date.now(), title, hours: roundQuarter(document.getElementById("newTodoHours").value), subjectId: sid, color: col, quad, done: false }); document.getElementById("newTodoTitle").value = ""; saveDb(); closeModalById("todoModal"); render(); };
 
     let secLeft = 25 * 60, timerId = null;
