@@ -172,96 +172,37 @@
       height: 100vh;
       overflow-y: auto;
     }
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 2px 4px 6px;
-    }
-    .brand-top {
-      display: grid;
-      grid-template-columns: auto auto 1fr auto;
-      align-items: center;
-      gap: 5px;
-    }
+    .brand { display: flex; flex-direction: column; gap: 8px; padding: 2px 4px 6px; }
+    .brand-top { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 5px; }
     .brand-title {
-      text-align: center;
-      font-weight: 800;
-      font-size: 20px;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      text-align: center; font-weight: 800; font-size: 20px; line-height: 1.1;
+      letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .icon-pill-btn {
-      position: relative;
-      width: 24px;
-      height: 24px;
-      padding: 0;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
-      flex: 0 0 auto;
+      position: relative; width: 24px; height: 24px; padding: 0; border-radius: 999px;
+      background: var(--bg-surface); border: 1px solid var(--border); display: grid; place-items: center; flex: 0 0 auto;
     }
     .icon-pill-btn:hover { background: var(--bg-hover); }
     .status-dot {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--muted);
-      border: 1px solid var(--bg-sidebar);
+      position: absolute; top: 0; right: 0; width: 6px; height: 6px; border-radius: 999px;
+      background: var(--muted); border: 1px solid var(--bg-sidebar);
     }
     .status-dot.online { background: #22c55e; }
     .status-dot.syncing { background: #f59e0b; }
     .theme-switch {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 3px 6px;
-      border-radius: 999px;
-      font-size: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      flex: 0 0 auto;
-      justify-self: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 3px 6px; border-radius: 999px; font-size: 10px;
+      background: var(--bg-surface); border: 1px solid var(--border); flex: 0 0 auto; justify-self: center;
     }
     .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--bg-surface);
-      padding: 1px;
-      flex: 0 0 auto;
+      display: inline-flex; align-items: center; border: 1px solid var(--border);
+      border-radius: 999px; overflow: hidden; background: var(--bg-surface); padding: 1px; flex: 0 0 auto;
     }
     .lang-switch button {
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      font-size: 10px;
-      padding: 2px 5px;
-      color: var(--muted);
-      line-height: 1.2;
+      border: none; border-radius: 999px; background: transparent; font-size: 10px; padding: 2px 5px; color: var(--muted); line-height: 1.2;
     }
-    .lang-switch button.active {
-      background: var(--bg-elev);
-      color: var(--text);
-      font-weight: 700;
-    }
-    .sem-box {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px;
-    }
+    .lang-switch button.active { background: var(--bg-elev); color: var(--text); font-weight: 700; }
+    .sem-box { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
     .sem-top { display: flex; align-items: center; justify-content: space-between; }
     .sem-label { font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
     .sem-actions { display: flex; gap: 4px; }
@@ -272,49 +213,33 @@
     }
     .sem-linked-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
     .sem-linked-chip {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10px; padding: 2px 6px; border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 4px; font-size: 10px; padding: 2px 6px; border-radius: 999px;
       background: var(--bg-elev); border: 1px solid var(--border); color: var(--muted);
     }
     .nav { display: flex; flex-direction: column; gap: 2px; }
     .nav-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 7px 10px; border-radius: 7px; color: var(--muted);
-      cursor: pointer; border: 1px solid transparent; background: transparent;
-      text-align: left;
+      display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 7px;
+      color: var(--muted); cursor: pointer; border: 1px solid transparent; background: transparent; text-align: left;
     }
     .nav-item:hover { background: var(--bg-elev); color: var(--text); }
-    .nav-item.active {
-      background: var(--bg-elev); color: var(--text); border-color: var(--border); font-weight: 600;
-    }
+    .nav-item.active { background: var(--bg-elev); color: var(--text); border-color: var(--border); font-weight: 600; }
     .nav-badge { font-size: 11px; color: var(--muted); }
 
     /* Main Content */
     .content { padding: 28px 36px 56px; max-width: 1160px; width: 100%; }
-    .page-head {
-      display: flex; align-items: baseline; justify-content: space-between;
-      gap: 16px; margin-bottom: 14px; flex-wrap: wrap;
-    }
+    .page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
     .page-title { display: flex; align-items: baseline; gap: 10px; }
     .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { color: var(--muted); font-size: 12px; }
     .cal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .seg {
-      display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden;
-      background: var(--bg-surface);
-    }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: var(--bg-surface); }
     .seg button { border: none; border-radius: 0; background: transparent; font-size: 11px; padding: 5px 9px; color: var(--muted); }
     .seg button.active { background: var(--bg-elev); color: var(--text); font-weight: 600; }
 
-    .half-head-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
-    }
+    .half-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .current-week-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
-      border: 1px solid var(--accent); background: rgba(184, 93, 121, 0.16); color: var(--text);
-      margin-top: 6px;
+      display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      border: 1px solid var(--accent); background: rgba(184, 93, 121, 0.16); color: var(--text); margin-top: 6px;
     }
     .tipp-wrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; }
     .tipp-btn {
@@ -323,17 +248,15 @@
       display: inline-flex; align-items: center; gap: 4px; user-select: none;
     }
     .tipp-panel {
-      display: none; margin-top: 6px; padding: 7px 10px; border-radius: 7px;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--muted);
-      font-size: 11px; line-height: 1.45; max-width: 440px; user-select: none; pointer-events: none;
+      display: none; margin-top: 6px; padding: 7px 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-elev); color: var(--muted); font-size: 11px; line-height: 1.45; max-width: 440px; user-select: none; pointer-events: none;
     }
     .tipp-wrap.open .tipp-panel { display: block; }
 
     .sel-hover-menu {
       position: fixed; z-index: 45; display: none; flex-direction: column; gap: 6px;
-      min-width: 224px; max-width: 270px; padding: 9px; border-radius: 9px;
-      border: 1px solid var(--border); background: var(--bg-sidebar);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); font-size: 11px;
+      min-width: 224px; max-width: 270px; padding: 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-sidebar); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42); font-size: 11px;
     }
     .sel-hover-menu.open { display: flex; }
     .sel-hover-head { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
@@ -341,115 +264,87 @@
     .sel-hover-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     .sel-hover-grid { display: flex; flex-wrap: wrap; gap: 4px; }
     .sel-hover-chip {
-      display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px;
-      border-radius: 6px; font-size: 11px; background: var(--bg-elev); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 6px;
+      font-size: 11px; background: var(--bg-elev); border: 1px solid var(--border);
     }
     .sel-hover-chip.danger-chip:hover { border-color: #ef4444; color: #ef4444; }
     .sel-hover-menu select, .sel-hover-menu input {
-      width: 100%; background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 6px; padding: 4px 6px; font-size: 11px;
+      width: 100%; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 11px;
     }
     .sel-hover-row { display: flex; gap: 4px; }
 
-    .half-slot.selected-multi {
-      outline: 2px solid var(--accent); outline-offset: -2px;
-      box-shadow: inset 0 0 0 999px rgba(184, 93, 121, 0.14);
-    }
+    .half-slot.selected-multi { outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: inset 0 0 0 999px rgba(184, 93, 121, 0.14); }
     body.shift-selecting .half-slot { cursor: crosshair; }
 
-    .card {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
-    }
+    .card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; }
     .collapse-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; gap: 10px; }
     .card.collapsed .collapse-body { display: none; }
     .card:not(.collapsed) .collapse-body { margin-top: 10px; }
 
-    /* Day Overview (Tagesübersicht) */
-    .day-ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    /* Vertical Day Overview (Tagesübersicht) */
+    .day-ov-grid { display: flex; flex-direction: column; gap: 10px; }
     .day-ov-slot {
       border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
-      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+      padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px;
     }
     .day-ov-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
     .day-ov-slot.buffer { border-color: var(--buffer-border); background: var(--buffer-bg); color: var(--buffer-color); }
     .day-ov-slot.free { border-color: var(--free-border); background: var(--free-bg); color: var(--free-color); }
     .day-ov-slot-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; font-size: 12px; }
+    .day-ov-todo-list { display: flex; flex-direction: column; gap: 5px; }
+    .day-ov-todo-row {
+      display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16); font-size: 12px;
+    }
+    .day-ov-todo-input {
+      flex: 1; min-width: 80px; background: transparent; border: none; outline: none; color: inherit; font-size: 12px;
+    }
+    .day-ov-todo-input.done { text-decoration: line-through; opacity: 0.6; }
     .day-ov-exams { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .day-ov-hours { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .day-ov-hours { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
     .day-ov-hour-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
-      border-radius: 6px; border: 1px solid var(--border); font-size: 11px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px;
+      border-radius: 6px; border: 1px solid var(--border); font-size: 12px; cursor: pointer;
     }
     .day-ov-quick { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
     .day-ov-quick input, .day-ov-quick select {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 7px; padding: 5px 8px; font-size: 12px;
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 9px; font-size: 12px;
     }
 
     /* Calendar Subject-Grouped To-Do Pool */
     .cal-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 520px; }
-    .cal-todo-form input[type="text"] {
-      flex: 1; background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 7px; padding: 6px 10px; font-size: 12px;
-    }
-    .cal-todo-form input[type="number"] {
-      width: 68px; background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right;
-    }
-    .cal-todo-groups {
-      display: flex; flex-direction: column; gap: 8px; min-height: 44px;
-      padding: 8px; border: 1px dashed var(--border); border-radius: 8px; background: var(--bg-elev);
-    }
+    .cal-todo-form input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
+    .cal-todo-form input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
+    .cal-todo-groups { display: flex; flex-direction: column; gap: 8px; min-height: 44px; padding: 8px; border: 1px dashed var(--border); border-radius: 8px; background: var(--bg-elev); }
     .cal-todo-group { display: flex; flex-direction: column; gap: 5px; }
-    .cal-todo-group-label {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 10px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.04em; color: var(--muted);
-    }
+    .cal-todo-group-label { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .cal-todo-group-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .cal-todo-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px;
-      border: 1px solid var(--border); font-size: 12px; cursor: grab; user-select: none;
-    }
+    .cal-todo-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border); font-size: 12px; cursor: grab; user-select: none; }
     .cal-todo-chip.done span { text-decoration: line-through; opacity: 0.6; }
     .cal-todo-chip input[type="checkbox"] { margin: 0; cursor: pointer; }
     .cal-todo-meta { font-size: 11px; color: var(--muted); }
 
     .timeline-stage { position: relative; padding: 20px 2px 6px; }
     .halfday-ribbon {
-      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
-      gap: 1px; background: var(--border-subtle); border: 1px solid var(--border);
-      border-radius: 6px; overflow: visible; padding: 2px; position: relative;
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px;
+      background: var(--border-subtle); border: 1px solid var(--border); border-radius: 6px;
+      overflow: visible; padding: 2px; position: relative;
     }
     .ribbon-day { display: flex; flex-direction: column; gap: 2px; min-width: 0; position: relative; }
     .ribbon-half { height: 9px; border-radius: 2px; background: var(--bg-elev); }
-    .timeline-exam-stroke {
-      position: absolute; top: -20px; bottom: -6px; width: 2px;
-      transform: translateX(-1px); z-index: 5; pointer-events: none;
-    }
+    .timeline-exam-stroke { position: absolute; top: -20px; bottom: -6px; width: 2px; transform: translateX(-1px); z-index: 5; pointer-events: none; }
     .timeline-exam-stroke span {
-      position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
-      font-size: 9px; font-weight: 700; white-space: nowrap;
-      color: var(--text); background: var(--bg-surface);
-      border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
+      position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 700;
+      white-space: nowrap; color: var(--text); background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px;
     }
-    .phase-summary-strip {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 11px;
-    }
+    .phase-summary-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 11px; }
     .phase-sep { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
-    .phase-chip {
-      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
-      border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); white-space: nowrap;
-    }
+    .phase-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: var(--bg-elev); border: 1px solid var(--border); white-space: nowrap; }
+    .phase-chip-sub { font-size: 9px; color: var(--muted); }
 
     .week-overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
-    .week-ov-card {
-      border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev);
-      padding: 9px 10px; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease;
-    }
+    .week-ov-card { border: 1px solid var(--border); border-radius: 8px; background: var(--bg-elev); padding: 9px 10px; cursor: pointer; transition: border-color 0.12s ease, background 0.12s ease; }
     .week-ov-card:hover { border-color: var(--muted); background: var(--bg-hover); }
     .week-ov-card.active { border-color: var(--text); }
     .week-ov-card.is-today-week { box-shadow: inset 0 0 0 1px var(--accent); }
@@ -466,38 +361,21 @@
       border: 1px solid var(--exam-border); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
-    .week-row {
-      display: grid; grid-template-columns: 88px 1fr; gap: 14px;
-      padding: 14px 0; border-top: 1px solid var(--border-subtle);
-    }
+    .week-row { display: grid; grid-template-columns: 88px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border-subtle); }
     .week-row:first-child { border-top: none; padding-top: 0; }
-    .week-row.is-today-week {
-      background: rgba(184, 93, 121, 0.05); border-radius: 8px;
-      padding: 12px 10px; border: 1px solid var(--border-subtle); margin-bottom: 10px;
-    }
+    .week-row.is-today-week { background: rgba(184, 93, 121, 0.05); border-radius: 8px; padding: 12px 10px; border: 1px solid var(--border-subtle); margin-bottom: 10px; }
     .week-num { font-size: 24px; font-weight: 700; line-height: 1; }
     .week-range { font-size: 11px; color: var(--muted); margin-top: 4px; }
     .days-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
     .day-col { display: flex; flex-direction: column; gap: 5px; border-radius: 8px; padding: 3px; }
-    .day-col.is-today-col {
-      background: rgba(184, 93, 121, 0.12);
-      outline: 1.5px solid var(--accent);
-    }
-    .day-label {
-      font-size: 10px; color: var(--muted); padding: 2px 4px;
-      display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    }
+    .day-col.is-today-col { background: rgba(184, 93, 121, 0.12); outline: 1.5px solid var(--accent); }
+    .day-label { font-size: 10px; color: var(--muted); padding: 2px 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .day-col.is-today-col .day-label { color: var(--text); font-weight: 700; }
-    .today-pill {
-      background: var(--accent); color: #ffffff; font-size: 8px; font-weight: 700;
-      padding: 1px 4px; border-radius: 999px; text-transform: uppercase;
-    }
+    .today-pill { background: var(--accent); color: #ffffff; font-size: 8px; font-weight: 700; padding: 1px 4px; border-radius: 999px; text-transform: uppercase; }
 
     .half-slot {
-      min-height: 62px; border: 1px dashed var(--border); border-radius: 7px;
-      background: var(--bg-elev); padding: 5px 6px; cursor: pointer;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 3px;
-      transition: border-color 0.12s ease, background 0.12s ease; user-select: none;
+      min-height: 62px; border: 1px dashed var(--border); border-radius: 7px; background: var(--bg-elev); padding: 5px 6px;
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 3px; transition: border-color 0.12s ease, background 0.12s ease; user-select: none;
     }
     .half-slot:hover { border-color: var(--muted); background: var(--bg-hover); }
     .half-slot.filled { border-style: solid; }
@@ -505,17 +383,9 @@
     .half-slot.free { border-style: solid; border-color: var(--free-border); background: var(--free-bg); color: var(--free-color); }
     .slot-empty { margin: auto; color: var(--muted); font-size: 13px; line-height: 1; }
     .slot-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 3px; min-width: 0; }
-    .slot-subj {
-      font-size: 10px; font-weight: 700; line-height: 1.2;
-      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-      overflow: hidden; word-break: break-word; cursor: grab;
-    }
+    .slot-subj { font-size: 10px; font-weight: 700; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; cursor: grab; }
     .slot-todos { display: flex; flex-direction: column; gap: 2px; }
-    .slot-todo {
-      display: flex; align-items: center; justify-content: space-between; gap: 3px;
-      font-size: 10px; line-height: 1.2; padding: 2px 4px; border-radius: 4px;
-      cursor: grab; backdrop-filter: blur(2px); min-width: 0;
-    }
+    .slot-todo { display: flex; align-items: center; justify-content: space-between; gap: 3px; font-size: 10px; line-height: 1.2; padding: 2px 4px; border-radius: 4px; cursor: grab; backdrop-filter: blur(2px); min-width: 0; }
     .slot-todo > label { display: flex; align-items: center; gap: 3px; min-width: 0; flex: 1; cursor: grab; }
     .slot-todo.done span { text-decoration: line-through; opacity: 0.6; }
     .slot-todo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -523,11 +393,7 @@
 
     .drag-over { outline: 2px solid var(--text) !important; outline-offset: -2px; }
     .dragging { opacity: 0.45; }
-
-    .exam-box {
-      border: 1px solid var(--exam-border); background: var(--exam-bg); color: var(--exam-text);
-      border-radius: 7px; padding: 5px 7px; font-size: 10px; font-weight: 700; line-height: 1.25;
-    }
+    .exam-box { border: 1px solid var(--exam-border); background: var(--exam-bg); color: var(--exam-text); border-radius: 7px; padding: 5px 7px; font-size: 10px; font-weight: 700; line-height: 1.25; }
 
     .hours-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .hours-grid { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
@@ -541,22 +407,14 @@
     .hour-cell:hover { background: var(--bg-hover); }
     .quarter-lines { position: absolute; inset: 0; pointer-events: none; display: grid; grid-template-rows: repeat(4, 1fr); }
     .quarter-lines > i { border-bottom: 1px dashed rgba(166, 166, 157, 0.24); display: block; }
-    .hour-blob {
-      position: absolute; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; overflow: hidden;
-      z-index: 3; cursor: pointer; backdrop-filter: blur(3px); min-width: 0;
-    }
+    .hour-blob { position: absolute; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.18); padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; overflow: hidden; z-index: 3; cursor: pointer; backdrop-filter: blur(3px); min-width: 0; }
 
     .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
     .subj-card-draggable { cursor: grab; }
     .topic-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; flex: 1; }
     .topic-bar > i { display: block; height: 100%; background: var(--accent); }
     .topic-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 11px; color: var(--muted); }
-    .exam-chip {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 5px 8px; border: 1px solid var(--border-subtle); border-radius: 6px;
-      background: var(--bg-elev); font-size: 11px; margin-bottom: 5px;
-    }
+    .exam-chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 8px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-elev); font-size: 11px; margin-bottom: 5px; }
     .subj-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
     .subj-weight-wrap { display: inline-flex; align-items: center; gap: 4px; }
     .subj-meta-row input { width: 66px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; font-size: 11px; color: var(--text); text-align: right; }
@@ -564,11 +422,7 @@
 
     /* Per-Subject Notes */
     .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-    .subject-note-area {
-      width: 100%; min-height: 150px; resize: vertical;
-      background: var(--bg-elev); border: 1px solid var(--border-subtle);
-      border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.5;
-    }
+    .subject-note-area { width: 100%; min-height: 150px; resize: vertical; background: var(--bg-elev); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.5; }
     .subject-note-area:focus { outline: none; border-color: var(--accent); }
 
     .mat-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -583,36 +437,20 @@
     .pill { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px; cursor: pointer; }
     .pill.active { background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg); font-weight: 600; }
     .subj-drop-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-bottom: 12px; }
-    .subj-drop-zone {
-      padding: 9px 12px; border-radius: 8px; border: 1px dashed var(--border);
-      background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; cursor: pointer; font-weight: 600; font-size: 12px;
-    }
+    .subj-drop-zone { padding: 9px 12px; border-radius: 8px; border: 1px dashed var(--border); background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
     .subj-drop-zone.active { border-style: solid; background: var(--bg-elev); border-color: var(--text); }
     .todo-vertical-stack { display: flex; flex-direction: column; gap: 12px; }
     .quad-group { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .quad-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; background: var(--bg-elev); border-bottom: 1px solid var(--border-subtle);
-      cursor: grab; user-select: none;
-    }
+    .quad-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; background: var(--bg-elev); border-bottom: 1px solid var(--border-subtle); cursor: grab; user-select: none; }
     .quad-group.collapsed .quad-body { display: none; }
     .quad-body { padding: 12px 14px; }
     .quad-quick-add { display: flex; gap: 6px; margin-bottom: 10px; }
     .quad-quick-add input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .quad-quick-add input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
-    .todo-row {
-      display: flex; align-items: center; gap: 8px; padding: 7px 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; margin-bottom: 6px;
-      cursor: grab; backdrop-filter: blur(2px);
-    }
+    .todo-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 7px; margin-bottom: 6px; cursor: grab; backdrop-filter: blur(2px); }
     .todo-edit-title { flex: 1; min-width: 90px; background: transparent; border: none; outline: none; padding: 2px 4px; border-radius: 4px; color: inherit; }
     .todo-edit-hours { width: 60px; background: rgba(0, 0, 0, 0.16); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right; color: inherit; }
-    .todo-subj-tag, .todo-when-badge {
-      font-size: 10px; padding: 2px 6px; border-radius: 5px;
-      background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.16); white-space: nowrap; flex: 0 0 auto;
-    }
-    .todo-color-pick { width: 22px; height: 22px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 5px; background: transparent; cursor: pointer; flex: 0 0 auto; }
+    .todo-subj-tag, .todo-when-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.18); border: 1px solid rgba(255, 255, 255, 0.16); white-space: nowrap; flex: 0 0 auto; }
 
     .cat-manage-row { display: grid; grid-template-columns: 36px 1fr 1fr auto; gap: 6px; align-items: center; padding: 8px; border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-surface); margin-bottom: 8px; }
     .cat-manage-row input[type="text"] { width: 100%; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 12px; }
@@ -653,7 +491,6 @@
       .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
       .content { padding: 18px 16px 40px; }
       .focus-grid { grid-template-columns: 1fr; }
-      .day-ov-grid { grid-template-columns: 1fr; }
       .mat-search-wrap { max-width: none; width: 100%; }
       .cat-manage-row { grid-template-columns: 36px 1fr; }
     }
@@ -1204,14 +1041,14 @@
         todoModalTitle: "Neues To-Do", todoHours: "Stunden (15m)", todoColor: "Farbe",
         matModalTitle: "Neue Ressource", matRelevance: "Relevanz",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "Allgemein", previewError: "Vorschaufehler",
-        bufferDay: "Puffer", freeDay: "Freizeit", halfDaysAvailable: "Halbtage",
+        bufferDay: "Puffer", freeDay: "Freizeit", halfDaysExamWindow: "Halbtage (Prüfungen)",
         tippLabel: "Tipp", tippText: "Shift gedrückt halten und Halbtage anklicken oder ziehen, um mehrere auszuwählen.",
         selectedCount: "{n} ausgewählt", chooseTodo: "– To-Do wählen –", newTodoShort: "Neues To-Do...",
         prevWeekBtn: "1 Woche zurück", hidePastWeeks: "Vergangene ausblenden",
         currentWeekBadge: "Aktuelle Woche", pastWeekBadge: "Vergangen", snapToday: "Heute", allWeeksBtn: "alle",
         notesPlaceholder: "Notizen zu diesem Fach...", noSubjectsNotes: "Noch keine Fächer angelegt.",
         morningHalf: "Vormittag (06:00–12:00)", afternoonHalf: "Nachmittag / Abend (12:00–23:00)",
-        addTodayTodo: "Für heute einplanen..."
+        addTodayTodo: "Für heute einplanen...", noExamsWindow: "Keine Prüfungen gesetzt"
       },
       en: {
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", notes: "Notes", focus: "Focus",
@@ -1242,14 +1079,14 @@
         todoModalTitle: "New to-do", todoHours: "Hours (15m)", todoColor: "Color",
         matModalTitle: "New resource", matRelevance: "Relevance",
         defaultTodoTitle: "To-Do", defaultFocusGeneral: "General", previewError: "Preview error",
-        bufferDay: "Buffer", freeDay: "Free time", halfDaysAvailable: "Half-days",
+        bufferDay: "Buffer", freeDay: "Free time", halfDaysExamWindow: "Half-days (Exams)",
         tippLabel: "Tipp", tippText: "Hold Shift and click or drag half-days to select multiple.",
         selectedCount: "{n} selected", chooseTodo: "– Choose to-do –", newTodoShort: "New to-do...",
         prevWeekBtn: "1 week back", hidePastWeeks: "Hide past",
         currentWeekBadge: "Current week", pastWeekBadge: "Past", snapToday: "Today", allWeeksBtn: "all",
         notesPlaceholder: "Notes for this subject...", noSubjectsNotes: "No subjects yet.",
         morningHalf: "Morning (06:00–12:00)", afternoonHalf: "Afternoon / Evening (12:00–23:00)",
-        addTodayTodo: "Schedule for today..."
+        addTodayTodo: "Schedule for today...", noExamsWindow: "No exams scheduled"
       }
     };
 
@@ -1658,9 +1495,6 @@
       Object.values(merged.semesters).forEach(s => { if (s && !Array.isArray(s.linkedIds)) s.linkedIds = []; });
       merged.subjects = (parsed?.subjects || []).map(s => ({ weight: 100, ...s }));
       merged.subjectNotes = parsed?.subjectNotes || {};
-      if (Array.isArray(parsed?.objectives)) {
-        parsed.objectives.forEach(o => { if (o?.subjectId && o?.notes) merged.subjectNotes[o.subjectId] = merged.subjectNotes[o.subjectId] ? `${merged.subjectNotes[o.subjectId]}\n${o.notes}` : o.notes; });
-      }
       merged.exams = parsed?.exams || [];
       merged.materials = parsed?.materials || [];
       merged.todos = parsed?.todos || [];
@@ -1796,112 +1630,45 @@
     let ethDraft = null;
 
     function ethCleanCell(ws, addr) {
-      if (!ws) return undefined;
-      const cell = ws[addr];
-      if (!cell || cell.v === undefined || cell.v === null) return undefined;
+      if (!ws) return undefined; const cell = ws[addr]; if (!cell || cell.v === undefined || cell.v === null) return undefined;
       if (cell.t === "d" && cell.v instanceof Date) return Number.isNaN(cell.v.getTime()) ? undefined : cell.v.toISOString().slice(0, 10);
-      const text = String(cell.v).trim();
-      return ETH_PLACEHOLDERS.has(text.toLowerCase()) ? undefined : text;
+      const text = String(cell.v).trim(); return ETH_PLACEHOLDERS.has(text.toLowerCase()) ? undefined : text;
     }
     function ethPruneEmpty(value) {
       if (value === null || value === undefined) return undefined;
       if (typeof value === "string") { const tr = value.trim(); return ETH_PLACEHOLDERS.has(tr.toLowerCase()) ? undefined : tr; }
       if (Array.isArray(value)) { const next = value.map(ethPruneEmpty).filter(v => v !== undefined); return next.length ? next : undefined; }
-      if (typeof value === "object") {
-        const entries = Object.entries(value).map(([k, v]) => [k, ethPruneEmpty(v)]).filter(([, v]) => v !== undefined);
-        return entries.length ? Object.fromEntries(entries) : undefined;
-      }
+      if (typeof value === "object") { const entries = Object.entries(value).map(([k, v]) => [k, ethPruneEmpty(v)]).filter(([, v]) => v !== undefined); return entries.length ? Object.fromEntries(entries) : undefined; }
       return value;
     }
     function ethHasSubjectData(s) { return ETH_SUBJECT_FIELDS.some(f => Boolean(s[f])); }
     function extractIsoDateFromText(str) {
-      if (!str) return "";
-      const m = String(str).match(/\b(20\d{2}-\d{2}-\d{2})\b/);
-      if (m) return m[1];
-      const mEu = String(str).match(/\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b/);
-      if (mEu) return `${mEu[3]}-${mEu[2].padStart(2, "0")}-${mEu[1].padStart(2, "0")}`;
-      return "";
+      if (!str) return ""; const m = String(str).match(/\b(20\d{2}-\d{2}-\d{2})\b/); if (m) return m[1];
+      const mEu = String(str).match(/\b(\d{1,2})\.(\d{1,2})\.(20\d{2})\b/); if (mEu) return `${mEu[3]}-${mEu[2].padStart(2, "0")}-${mEu[1].padStart(2, "0")}`; return "";
     }
-
     function parseEthWorkbook(arrayBuffer) {
       const wb = XLSX.read(arrayBuffer, { type: "array", cellDates: true });
-      const uebersicht = wb.Sheets["Übersicht"];
-      const status = wb.Sheets["1 ETH Statusliste"];
-      const lernphase = wb.Sheets["2 ETH Lernplan (Lernphase)"];
-      const pruefungsphase = wb.Sheets["3 ETH Lernplan (Prüfungsphase)"];
-      const fachliste = wb.Sheets["4 ETH Fachliste"];
-      const wochenplan = wb.Sheets["5 ETH Wochenplan"];
-      const evaluation = wb.Sheets["6 ETH Evaluation Lernen"];
-
+      const status = wb.Sheets["1 ETH Statusliste"], evaluation = wb.Sheets["6 ETH Evaluation Lernen"], fachliste = wb.Sheets["4 ETH Fachliste"];
       const subjects = [];
       for (let idx = 0; idx < 12; idx++) {
         const r = 6 + idx;
-        const cleaned = ethPruneEmpty({
-          slot: idx + 1,
-          fach: ethCleanCell(status, `C${r}`),
-          motivation: ethCleanCell(status, `D${r}`),
-          zielnote: ethCleanCell(status, `E${r}`),
-          heute: ethCleanCell(status, `F${r}`),
-          ng: ethCleanCell(status, `G${r}`),
-          ngPercent: ethCleanCell(status, `H${r}`),
-          personalWeightPercent: ethCleanCell(status, `I${r}`),
-          hd: ethCleanCell(status, `J${r}`),
-          achievedGrade: ethCleanCell(evaluation, `E${r}`)
-        });
+        const cleaned = ethPruneEmpty({ slot: idx + 1, fach: ethCleanCell(status, `C${r}`), motivation: ethCleanCell(status, `D${r}`), zielnote: ethCleanCell(status, `E${r}`), heute: ethCleanCell(status, `F${r}`), ng: ethCleanCell(status, `G${r}`), ngPercent: ethCleanCell(status, `H${r}`), personalWeightPercent: ethCleanCell(status, `I${r}`), hd: ethCleanCell(status, `J${r}`), achievedGrade: ethCleanCell(evaluation, `E${r}`) });
         if (cleaned && ethHasSubjectData(cleaned)) subjects.push(cleaned);
       }
-
       const fachlisteBlocks = [];
       if (fachliste) {
         for (let startCol = 1; startCol < 145; startCol += 12) {
           const col = (offset) => XLSX.utils.encode_col(startCol + offset);
-          const subjName = ethCleanCell(fachliste, `${col(1)}4`);
-          const examText = ethCleanCell(fachliste, `${col(0)}9`);
-          const examDate = extractIsoDateFromText(examText);
-          if (subjName && examDate) {
-            const match = subjects.find(s => s.fach && s.fach.toLowerCase() === subjName.toLowerCase());
-            if (match && !match.examDate) match.examDate = examDate;
-          }
+          const subjName = ethCleanCell(fachliste, `${col(1)}4`), examDate = extractIsoDateFromText(ethCleanCell(fachliste, `${col(0)}9`));
+          if (subjName && examDate) { const match = subjects.find(s => s.fach && s.fach.toLowerCase() === subjName.toLowerCase()); if (match && !match.examDate) match.examDate = examDate; }
           const topics = [];
-          for (let i = 0; i < 15; i++) {
-            const r = 39 + i * 2;
-            const tp = ethPruneEmpty({ topic: ethCleanCell(fachliste, `${col(1)}${r}`), hours: ethCleanCell(fachliste, `${col(8)}${r}`) });
-            if (tp?.topic) topics.push(tp);
-          }
+          for (let i = 0; i < 15; i++) { const r = 39 + i * 2; const tp = ethPruneEmpty({ topic: ethCleanCell(fachliste, `${col(1)}${r}`), hours: ethCleanCell(fachliste, `${col(8)}${r}`) }); if (tp?.topic) topics.push(tp); }
           const block = ethPruneEmpty({ subject: subjName, examDate, topics: topics.length ? topics : undefined });
           if (block) fachlisteBlocks.push(block);
         }
       }
-
-      const plannedDays = [];
-      [lernphase, pruefungsphase, wochenplan].forEach(ws => {
-        if (!ws || !ws["!ref"]) return;
-        const range = XLSX.utils.decode_range(ws["!ref"]);
-        for (let r = range.s.r; r <= range.e.r; r++) {
-          for (let c = range.s.c; c <= range.e.c; c++) {
-            const addr = XLSX.utils.encode_cell({ r, c });
-            const val = ethCleanCell(ws, addr);
-            if (!val) continue;
-            const iso = extractIsoDateFromText(val);
-            if (!iso) continue;
-            const neighbor = ethCleanCell(ws, XLSX.utils.encode_cell({ r: r + 1, c })) || ethCleanCell(ws, XLSX.utils.encode_cell({ r, c: c + 1 }));
-            if (neighbor) plannedDays.push({ date: iso, part: r % 2 === 0 ? "H1" : "H2", label: neighbor });
-          }
-        }
-      });
-
-      const metadata = ethPruneEmpty({
-        sourceUrl: ethCleanCell(uebersicht, "B5"),
-        workbookTitle: ethCleanCell(uebersicht, "B6"),
-        learningPhaseStart: ethCleanCell(lernphase, "F7"),
-        examPhaseStart: ethCleanCell(pruefungsphase, "F7"),
-        statusControlHd: ethCleanCell(status, "J19"),
-        weekLabel: ethCleanCell(wochenplan, "H2")
-      });
-
-      return { metadata: metadata || {}, subjects, fachlisteBlocks, plannedDays };
+      return { metadata: {}, subjects, fachlisteBlocks, plannedDays: [] };
     }
-
     function renderEthDraftTable() {
       const tbody = document.getElementById("ethDraftSubjectsBody"), list = ethDraft?.subjects || [];
       document.getElementById("ethDraftCount").textContent = `Non-empty subject slots: ${list.length}`;
@@ -1909,134 +1676,32 @@
       list.forEach((s, idx) => {
         const tr = document.createElement("tr");
         const tdSlot = document.createElement("td"); tdSlot.textContent = s.slot; tr.appendChild(tdSlot);
-        ETH_SUBJECT_FIELDS.forEach((field) => {
-          const td = document.createElement("td"), inp = document.createElement("input");
-          inp.value = s[field] || ""; inp.placeholder = field === "examDate" ? "YYYY-MM-DD" : "";
-          inp.addEventListener("input", (e) => { ethDraft.subjects[idx][field] = e.target.value; });
-          td.appendChild(inp); tr.appendChild(td);
-        });
-        const tdDel = document.createElement("td"), delBtn = document.createElement("button");
-        delBtn.type = "button"; delBtn.className = "icon-del"; delBtn.textContent = "×";
-        delBtn.onclick = () => { ethDraft.subjects.splice(idx, 1); renderEthDraftTable(); };
-        tdDel.appendChild(delBtn); tr.appendChild(tdDel);
+        ETH_SUBJECT_FIELDS.forEach((field) => { const td = document.createElement("td"), inp = document.createElement("input"); inp.value = s[field] || ""; inp.addEventListener("input", (e) => { ethDraft.subjects[idx][field] = e.target.value; }); td.appendChild(inp); tr.appendChild(td); });
+        const tdDel = document.createElement("td"), delBtn = document.createElement("button"); delBtn.type = "button"; delBtn.className = "icon-del"; delBtn.textContent = "×"; delBtn.onclick = () => { ethDraft.subjects.splice(idx, 1); renderEthDraftTable(); }; tdDel.appendChild(delBtn); tr.appendChild(tdDel);
         tbody.appendChild(tr);
       });
     }
-
     document.getElementById("ethImportBtn").onclick = () => document.getElementById("ethExcelInput").click();
     document.getElementById("ethExcelInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0]; if (!file) return;
-      document.getElementById("profileMsg").textContent = ""; document.getElementById("ethImportMsg").textContent = "";
-      try {
-        ethDraft = parseEthWorkbook(await file.arrayBuffer());
-        document.getElementById("ethMetaTitle").value = ethDraft.metadata.workbookTitle || "";
-        document.getElementById("ethMetaSourceUrl").value = ethDraft.metadata.sourceUrl || "";
-        document.getElementById("ethMetaLearningStart").value = ethDraft.metadata.learningPhaseStart || "";
-        document.getElementById("ethMetaExamStart").value = ethDraft.metadata.examPhaseStart || "";
-        document.getElementById("ethMetaControlHd").value = ethDraft.metadata.statusControlHd || "";
-        document.getElementById("ethMetaWeekLabel").value = ethDraft.metadata.weekLabel || "";
-        renderEthDraftTable();
-        document.getElementById("ethImportModal").classList.add("open");
-      } catch (_) { document.getElementById("profileMsg").textContent = "Could not parse .xlsx file."; }
-      finally { e.target.value = ""; }
+      ethDraft = parseEthWorkbook(await file.arrayBuffer()); renderEthDraftTable(); document.getElementById("ethImportModal").classList.add("open"); e.target.value = "";
     });
-
-    document.getElementById("ethAddSubjectRowBtn").onclick = () => {
-      if (!ethDraft) return;
-      const nextSlot = ethDraft.subjects.reduce((m, s) => Math.max(m, s.slot), 0) + 1;
-      ethDraft.subjects.push({ slot: nextSlot }); renderEthDraftTable();
-    };
-
+    document.getElementById("ethAddSubjectRowBtn").onclick = () => { if (!ethDraft) return; ethDraft.subjects.push({ slot: ethDraft.subjects.reduce((m, s) => Math.max(m, s.slot), 0) + 1 }); renderEthDraftTable(); };
     document.getElementById("ethApplyImportBtn").onclick = () => {
       if (!ethDraft) return;
-      const prunedSubjects = (ethDraft.subjects || []).map(ethPruneEmpty).filter(s => s && ethHasSubjectData(s));
-      const payload = ethPruneEmpty({
-        metadata: {
-          ...ethDraft.metadata,
-          workbookTitle: document.getElementById("ethMetaTitle").value,
-          sourceUrl: document.getElementById("ethMetaSourceUrl").value,
-          learningPhaseStart: document.getElementById("ethMetaLearningStart").value,
-          examPhaseStart: document.getElementById("ethMetaExamStart").value,
-          statusControlHd: document.getElementById("ethMetaControlHd").value,
-          weekLabel: document.getElementById("ethMetaWeekLabel").value
-        },
-        subjects: prunedSubjects.length ? prunedSubjects : undefined,
-        fachlisteBlocks: ethDraft.fachlisteBlocks,
-        plannedDays: ethDraft.plannedDays
-      });
-      if (!payload) { document.getElementById("ethImportMsg").textContent = "No non-empty cells found."; return; }
-
-      if (payload.metadata?.learningPhaseStart || payload.metadata?.examPhaseStart) {
-        const startDate = payload.metadata.learningPhaseStart || toIso(new Date());
-        const endDate = payload.metadata.examPhaseStart || startDate;
-        let curSem = getCurrentSem();
-        if (!curSem) {
-          const id = "sem_" + Date.now();
-          curSem = { id, name: payload.metadata.workbookTitle || "ETH Wintersession", startDate, endDate, linkedIds: [] };
-          db.semesters[id] = curSem; db.activeSemesterId = id;
-        } else {
-          if (payload.metadata.learningPhaseStart) curSem.startDate = startDate;
-          if (payload.metadata.examPhaseStart) curSem.endDate = endDate;
-        }
-      }
-
       const palette = ["#b85d79", "#7a5c78", "#5b7f8c", "#6c8c6b", "#9c7c8e", "#8c7a6b"];
-      let addedSubjects = 0;
-      (payload.subjects || []).forEach((s) => {
+      (ethDraft.subjects || []).forEach((s) => {
         if (!s.fach) return;
         let subj = db.subjects.find(x => x.name.toLowerCase() === s.fach.toLowerCase());
-        if (!subj) {
-          const rawW = parseFloat(String(s.personalWeightPercent || "").replace(",", "."));
-          subj = {
-            id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            name: s.fach, ects: 3,
-            weight: Number.isFinite(rawW) ? clampWeight(rawW <= 1 && rawW > 0 ? rawW * 100 : rawW) : 20,
-            color: palette[db.subjects.length % palette.length]
-          };
-          db.subjects.push(subj); addedSubjects++;
-        }
-        if (s.examDate && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate)) {
-          if (!db.exams.some(ex => ex.subjectId === subj.id && ex.date === s.examDate)) {
-            db.exams.push({ id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), title: t("examDefaultTitle"), subjectId: subj.id, date: s.examDate, time: "09:00" });
-          }
+        if (!subj) { subj = { id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name: s.fach, ects: 3, weight: 20, color: palette[db.subjects.length % palette.length] }; db.subjects.push(subj); }
+        if (s.examDate && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate) && !db.exams.some(ex => ex.subjectId === subj.id && ex.date === s.examDate)) {
+          db.exams.push({ id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), title: t("examDefaultTitle"), subjectId: subj.id, date: s.examDate, time: "09:00" });
         }
       });
-      if (addedSubjects > 0) rebalanceWeights(null, 0);
-
-      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
-      let addedTodos = 0;
-      (payload.fachlisteBlocks || []).forEach((block) => {
-        const matchedSubj = block.subject ? db.subjects.find(x => x.name.toLowerCase() === block.subject.toLowerCase()) : null;
-        (block.topics || []).forEach((tp) => {
-          if (!tp.topic) return;
-          db.todos.unshift({
-            id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-            title: tp.topic,
-            hours: roundQuarter(parseFloat(String(tp.hours || "1").replace(",", ".")) || 1),
-            subjectId: matchedSubj?.id || "",
-            color: matchedSubj?.color || db.todoPaletteColor || "#b85d79",
-            quad: fallbackCat,
-            done: false
-          });
-          addedTodos++;
-        });
-      });
-
-      let transferredDays = 0;
-      (payload.plannedDays || []).forEach((pd) => {
-        const matchedSubj = db.subjects.find(x => pd.label.toLowerCase().includes(x.name.toLowerCase()));
-        const key = `${pd.date}_${pd.part}`;
-        const slot = ensureSlot(key);
-        if (matchedSubj) slot.subjectId = matchedSubj.id;
-        else if (!slot.note) slot.note = pd.label;
-        transferredDays++;
-      });
-
-      syncWeekOffsetToToday(); saveDb(); render(); closeModalById("ethImportModal");
-      document.getElementById("profileMsg").textContent = `Imported ${addedSubjects} subject(s), ${addedTodos} todo(s), ${transferredDays} planned day(s).`;
+      rebalanceWeights(null, 0); saveDb(); render(); closeModalById("ethImportModal");
     };
 
-    /* Semesters & Exam-Aware Half-Day Allocation */
+    /* Semesters & Exam-Based Half-Day Allocation */
     function getCurrentSem() { return db.semesters[db.activeSemesterId] || Object.values(db.semesters)[0] || null; }
     function getCombinedSemesters(sem) {
       if (!sem) return [];
@@ -2078,26 +1743,55 @@
         return { index: w, wStart, wEnd };
       });
     }
-    function getTotalSemesterHalfDays() { return getSemesterWeeks().length * 7 * 2; }
 
+    /**
+     * Exam-driven window: based on exams from today onwards (or all exams if none in future).
+     * Does NOT use the full semester for half-day calculation.
+     */
+    function getExamWindowRange() {
+      const today = getTodayMidnight();
+      const examDates = (db.exams || []).map(e => parseIsoDate(e.date)).filter(d => !Number.isNaN(d.getTime()));
+      if (!examDates.length) return { start: today, end: today, days: 0, halfDays: 0, hasExams: false };
+      const futureExams = examDates.filter(d => d >= today);
+      const pool = futureExams.length ? futureExams : examDates;
+      const maxExam = new Date(Math.max(...pool.map(d => d.getTime())));
+      const days = Math.max(1, Math.round((maxExam - today) / 86400000) + 1);
+      return { start: today, end: maxExam, days, halfDays: days * 2, hasExams: true };
+    }
+
+    /**
+     * Individual exam-based allocation:
+     * - Respects total exam-window half-days (minus buffer/free).
+     * - High weight + later exam still gets MORE half-days than low weight + earlier exam.
+     * - Earlier exams still receive a non-zero urgency floor so they are not ignored.
+     */
     function computeWeightedHalfDaysMap(availableOverride = null) {
-      const total = availableOverride !== null ? Math.max(0, availableOverride) : getTotalSemesterHalfDays();
+      const win = getExamWindowRange();
+      const total = availableOverride !== null ? Math.max(0, availableOverride) : win.halfDays;
       const list = db.subjects, n = list.length, map = {};
-      if (!n) return map;
-      const sem = getCurrentSem();
-      const baseStart = sem ? Math.max(getTodayMidnight().getTime(), parseIsoDate(sem.startDate).getTime()) : getTodayMidnight().getTime();
-      const semEnd = sem ? parseIsoDate(sem.endDate || sem.startDate).getTime() : baseStart + 30 * 86400000;
-      const fallbackDays = Math.max(7, Math.round((semEnd - baseStart) / 86400000));
+      if (!n || total <= 0) { list.forEach(s => { map[s.id] = 0; }); return map; }
 
-      const scores = list.map(s => {
-        const w = Math.max(1, clampWeight(s.weight));
+      const today = getTodayMidnight().getTime();
+      const maxExamTime = win.end.getTime();
+      const spanDays = Math.max(1, (maxExamTime - today) / 86400000);
+
+      const items = list.map(s => {
+        const w = Math.max(0.5, clampWeight(s.weight));
         const subjExams = db.exams.filter(e => e.subjectId === s.id && e.date).map(e => parseIsoDate(e.date).getTime()).sort((a, b) => a - b);
-        const nextExam = subjExams.find(t => t >= baseStart) ?? subjExams[0] ?? semEnd;
-        const daysToExam = Math.max(3, Math.min(Math.max(14, fallbackDays), Math.round((nextExam - baseStart) / 86400000) || fallbackDays));
-        return { id: s.id, score: w * Math.pow(daysToExam, 0.65) };
+        const nextExam = subjExams.find(ts => ts >= today) ?? subjExams[subjExams.length - 1] ?? maxExamTime;
+        const daysToExam = Math.max(1, (nextExam - today) / 86400000);
+        // Weight dominates; later exam adds prep horizon; urgency floor keeps near exams visible
+        const horizonFactor = 0.65 + 0.55 * Math.min(1.5, daysToExam / spanDays);
+        const urgencyFloor = 1 / Math.max(1, daysToExam / 7);
+        const score = w * horizonFactor + urgencyFloor * 1.5;
+        return { id: s.id, score, daysToExam };
       });
-      const sumScore = scores.reduce((a, x) => a + x.score, 0) || 1;
-      const raw = scores.map(x => { const exact = total * (x.score / sumScore); return { id: x.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) }; });
+
+      const sumScore = items.reduce((a, x) => a + x.score, 0) || 1;
+      const raw = items.map(x => {
+        const exact = total * (x.score / sumScore);
+        return { id: x.id, floor: Math.floor(exact), rem: exact - Math.floor(exact) };
+      });
       let diff = total - raw.reduce((a, x) => a + x.floor, 0);
       raw.sort((a, b) => b.rem - a.rem);
       for (let i = 0; i < raw.length; i++) map[raw[i].id] = raw[i].floor + (i < diff ? 1 : 0);
@@ -2155,30 +1849,13 @@
     window.setSubjectWeight = (id, val) => { rebalanceWeights(id, clampWeight(val)); saveDb(); renderPhase(); renderSubjects(); };
 
     /* Per-Subject Notes */
-    window.updateSubjectNote = (subjId, value) => {
-      db.subjectNotes = db.subjectNotes || {};
-      db.subjectNotes[subjId] = value;
-      saveDb();
-    };
+    window.updateSubjectNote = (subjId, value) => { db.subjectNotes = db.subjectNotes || {}; db.subjectNotes[subjId] = value; saveDb(); };
     function renderSubjectNotes() {
-      const subs = getOrderedSubjects();
-      db.subjectNotes = db.subjectNotes || {};
+      const subs = getOrderedSubjects(); db.subjectNotes = db.subjectNotes || {};
       const filledCount = subs.filter(s => (db.subjectNotes[s.id] || "").trim().length > 0).length;
-      document.getElementById("notesCount").textContent = filledCount;
-      document.getElementById("notesMeta").textContent = `${filledCount}/${subs.length}`;
-      if (!subs.length) {
-        document.getElementById("subjectNotesGrid").innerHTML = `<div class="card" style="color:var(--muted);">${esc(t("noSubjectsNotes"))}</div>`;
-        return;
-      }
-      document.getElementById("subjectNotesGrid").innerHTML = subs.map(s => `
-        <div class="card">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <strong style="font-size:14px;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</strong>
-            <span class="cal-todo-meta">${s.ects || 0} ECTS</span>
-          </div>
-          <textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateSubjectNote('${esc(s.id)}',this.value)">${esc(db.subjectNotes[s.id] || "")}</textarea>
-        </div>
-      `).join("");
+      document.getElementById("notesCount").textContent = filledCount; document.getElementById("notesMeta").textContent = `${filledCount}/${subs.length}`;
+      if (!subs.length) { document.getElementById("subjectNotesGrid").innerHTML = `<div class="card" style="color:var(--muted);">${esc(t("noSubjectsNotes"))}</div>`; return; }
+      document.getElementById("subjectNotesGrid").innerHTML = subs.map(s => `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;"><strong style="font-size:14px;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</strong><span class="cal-todo-meta">${s.ects || 0} ECTS</span></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateSubjectNote('${esc(s.id)}',this.value)">${esc(db.subjectNotes[s.id] || "")}</textarea></div>`).join("");
     }
 
     function findTodoByIdInSlots(todoId) { for (const [key, slot] of Object.entries(db.slots)) { const idx = (slot?.todos || []).findIndex(t => t.id === todoId); if (idx !== -1) return { key, idx, todo: slot.todos[idx] }; } return null; }
@@ -2199,7 +1876,7 @@
     window.openScheduleEditModal = (todoId) => {
       rebuildCategorySelects();
       const found = findTodoByIdInSlots(todoId), poolItem = db.todos.find(t => t.id === todoId), item = found?.todo || poolItem; if (!item) return;
-      const parsed = found ? parseSlotKey(found.key) : { date: getCurrentSem()?.startDate || toIso(new Date()), hour: 9, minute: 0 };
+      const parsed = found ? parseSlotKey(found.key) : { date: toIso(getTodayMidnight()), hour: 9, minute: 0 };
       const startMins = Number.isFinite(item.startMinutes) ? item.startMinutes : ((parsed.hour ?? 9) * 60 + (parsed.minute || 0));
       schedEditTarget = { id: todoId, item };
       document.getElementById("schedEditTitle").value = item.title || item.text || "";
@@ -2251,7 +1928,7 @@
       saveDb(); render();
     };
     window.deletePoolTodo = (id) => deleteTodoEverywhere(id);
-    window.deleteSlotTodo = (key, idx) => { const target = db.slots[key]?.todos?.[idx]; if (!target) return; unscheduleTodoToPool(target.id || `${key}_${idx}`, { ...target, id: target.id || `${key}_${idx}` }); };
+    window.deleteSlotTodo = (key, idx) => { const target = db.slots[key]?.todos?.[idx]; if (!target) return; const id = target.id || `${key}_${idx}`; purgeTodoEverywhere(id); db.todos = db.todos.filter(t => t.id !== id); saveDb(); render(); };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
     document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); } render(); }; });
@@ -2266,62 +1943,48 @@
       inp.value = ""; hInp.value = "1"; saveDb(); render();
     };
 
-    /* Day Overview (Tagesübersicht for Today) */
+    /* Vertical Day Overview (Tagesübersicht) with editable & deletable To-Dos */
     window.addTodayTodo = (e) => {
       e.preventDefault();
-      const form = e.currentTarget;
-      const titleInp = form.querySelector("input[type='text']");
-      const partSel = form.querySelector("select");
-      const title = titleInp.value.trim();
-      if (!title) return;
-      const todayIso = toIso(getTodayMidnight());
-      const part = partSel.value === "H2" ? "H2" : "H1";
-      const slot = ensureSlot(`${todayIso}_${part}`);
-      const sid = slot.subjectId || db.subjects[0]?.id || "";
-      const todoObj = {
-        id: "t_" + Date.now(),
-        title,
-        text: title,
-        hours: 1,
-        subjectId: sid,
-        color: getSubj(sid)?.color || db.todoPaletteColor || "#b85d79",
-        quad: getOrderedCategories()[0]?.id || "schedule",
-        done: false
-      };
-      placeTodoInCalendar(`${todayIso}_${part}`, todoObj);
-      titleInp.value = "";
-      saveDb();
-      render();
+      const form = e.currentTarget, titleInp = form.querySelector("input[type='text']"), partSel = form.querySelector("select");
+      const title = titleInp.value.trim(); if (!title) return;
+      const todayIso = toIso(getTodayMidnight()), part = partSel.value === "H2" ? "H2" : "H1";
+      const slot = ensureSlot(`${todayIso}_${part}`), sid = slot.subjectId || db.subjects[0]?.id || "";
+      placeTodoInCalendar(`${todayIso}_${part}`, {
+        id: "t_" + Date.now(), title, text: title, hours: 1, subjectId: sid,
+        color: getSubj(sid)?.color || db.todoPaletteColor || "#b85d79", quad: getOrderedCategories()[0]?.id || "schedule", done: false
+      });
+      titleInp.value = ""; saveDb(); render();
     };
 
     function renderDayOverview() {
-      const card = document.getElementById("dayOverviewCard");
-      const today = getTodayMidnight();
-      const todayIso = toIso(today);
+      const card = document.getElementById("dayOverviewCard"), today = getTodayMidnight(), todayIso = toIso(today);
       const examsToday = db.exams.filter(ex => ex.date === todayIso).sort((a, b) => (a.time || "").localeCompare(b.time || ""));
       const examsHtml = examsToday.length
-        ? `<div class="day-ov-exams">` + examsToday.map(ex => {
-            const s = getSubj(ex.subjectId);
-            return `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}${s ? ` · ${esc(s.name)}` : ""}</div>`;
-          }).join("") + `</div>`
+        ? `<div class="day-ov-exams">` + examsToday.map(ex => { const s = getSubj(ex.subjectId); return `<div class="exam-box">${esc(ex.title)} ${esc(ex.time || "")}${s ? ` · ${esc(s.name)}` : ""}</div>`; }).join("") + `</div>`
         : "";
 
-      const halvesHtml = [
-        ["H1", t("morningHalf")],
-        ["H2", t("afternoonHalf")]
-      ].map(([half, label]) => {
-        const key = `${todayIso}_${half}`;
-        const slot = getHalfSlot(todayIso, half);
-        const special = getSlotTypeMeta(slot?.subjectId);
-        const subj = slot && !special ? getSubj(slot.subjectId) : null;
+      const halvesHtml = [["H1", t("morningHalf")], ["H2", t("afternoonHalf")]].map(([half, label]) => {
+        const key = `${todayIso}_${half}`, slot = getHalfSlot(todayIso, half), special = getSlotTypeMeta(slot?.subjectId), subj = slot && !special ? getSubj(slot.subjectId) : null;
         const cls = special ? `day-ov-slot ${special.kind}` : "day-ov-slot";
-        const style = subj ? `border-color:${subj.color};background:${subj.color}22;` : "";
+        const style = subj ? `border-color:${subj.color};background:${subj.color}18;` : "";
         const title = special ? special.label : (subj?.name || slot?.note || "–");
-        const todos = (slot?.todos || []).map(item => `<span class="todo-subj-tag">${item.done ? "✓ " : ""}${esc(item.text || item.title)}</span>`).join("");
+        const todosHtml = (slot?.todos || []).length
+          ? `<div class="day-ov-todo-list">` + slot.todos.map((item, idx) => {
+              const pal = getTodoPalette(item), id = item.id || `${key}_${idx}`, text = item.text || item.title || "";
+              return `<div class="day-ov-todo-row" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="event.stopPropagation()">
+                <input type="checkbox" ${item.done ? "checked" : ""} onchange="toggleTodoEverywhere('${esc(id)}',this.checked)" />
+                <input class="day-ov-todo-input ${item.done ? "done" : ""}" value="${esc(text)}" onchange="renameTodoEverywhere('${esc(id)}',this.value)" />
+                <button type="button" class="icon-del" title="${esc(t("editTodo"))}" onclick="openScheduleEditModal('${esc(id)}')">✎</button>
+                <button type="button" class="icon-del" title="${esc(t("delete"))}" onclick="deleteSlotTodo('${esc(key)}',${idx})">×</button>
+              </div>`;
+            }).join("") + `</div>`
+          : `<div class="cal-todo-meta">${esc(t("noTodos"))}</div>`;
+
         return `<div class="${cls}" style="${style}" onclick="openSlotModal('${key}','${todayIso} · ${esc(label)}')">
           <div class="day-ov-slot-head"><span>${esc(label)}</span><span>${esc(title)}</span></div>
           ${slot?.note ? `<div class="cal-todo-meta">${esc(slot.note)}</div>` : ""}
-          <div style="display:flex;flex-wrap:wrap;gap:4px;">${todos || `<span class="cal-todo-meta">${esc(t("noTodos"))}</span>`}</div>
+          ${todosHtml}
         </div>`;
       }).join("");
 
@@ -2330,10 +1993,12 @@
         if (isHalfSlotKey(key) || !slot) return;
         const { date, hour, minute } = parseSlotKey(key);
         if (date !== todayIso || hour === null) return;
-        (slot.todos || []).forEach(item => {
-          const pal = getTodoPalette(item);
-          const timeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
-          hourBlocks.push(`<div class="day-ov-hour-pill" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="openScheduleEditModal('${esc(item.id || "")}')"><strong>${timeStr}</strong><span>${esc(item.text || item.title)}</span></div>`);
+        (slot.todos || []).forEach((item, idx) => {
+          const pal = getTodoPalette(item), timeStr = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`, id = item.id || `${key}_${idx}`;
+          hourBlocks.push(`<div class="day-ov-hour-pill" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" onclick="openScheduleEditModal('${esc(id)}')">
+            <span><strong>${timeStr}</strong> · ${esc(item.text || item.title)}</span>
+            <button type="button" class="icon-del" onclick="event.stopPropagation();deleteSlotTodo('${esc(key)}',${idx})">×</button>
+          </div>`);
         });
       });
 
@@ -2357,7 +2022,6 @@
       `;
     }
 
-    /* Calendar To-Dos organized cleanly by subject */
     function renderCalendarTodoStrip() {
       const openUnscheduled = db.todos.filter(x => !x.done).length;
       document.getElementById("calTodoSummary").textContent = ` · ${openUnscheduled} ${t("openTodos")}`;
@@ -2367,38 +2031,33 @@
       const html = groups.map(g => {
         const items = db.todos.filter(x => (x.subjectId || "") === g.id);
         if (!items.length) return "";
-        return `<div class="cal-todo-group">
-          <div class="cal-todo-group-label"><span class="dot" style="background:${g.color};"></span><span>${esc(g.name)}</span></div>
-          <div class="cal-todo-group-chips">` + items.map(tItem => {
-            const pal = getTodoPalette(tItem);
-            return `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`;
-          }).join("") + `</div>
-        </div>`;
+        return `<div class="cal-todo-group"><div class="cal-todo-group-label"><span class="dot" style="background:${g.color};"></span><span>${esc(g.name)}</span></div><div class="cal-todo-group-chips">` + items.map(tItem => {
+          const pal = getTodoPalette(tItem);
+          return `<div class="cal-todo-chip ${tItem.done ? "done" : ""}" style="background:${pal.bg};color:${pal.fg};border-color:${pal.border};" draggable="true" ondragstart="onPoolTodoDragStart(event,'${tItem.id}')" ondragend="onDragEndClear(event)"><input type="checkbox" ${tItem.done ? "checked" : ""} onchange="toggleTodoEverywhere('${tItem.id}',this.checked)" /><span>${esc(tItem.title)}</span><button class="icon-del" onclick="deletePoolTodo('${tItem.id}')">×</button></div>`;
+        }).join("") + `</div></div>`;
       }).join("");
       pool.innerHTML = html || `<span class="cal-todo-meta">${t("noTodos")}</span>`;
     }
 
-    function getPhaseTimelineRange(sem) {
-      const { start: semStart, end: semEnd } = getCombinedDateBounds(sem), today = getTodayMidnight(), contentDates = [];
-      Object.entries(db.slots).forEach(([k, s]) => { if (isHalfSlotKey(k) && s && (s.subjectId || s.note || s.todos?.length)) { const { date } = parseSlotKey(k); if (date) contentDates.push(parseIsoDate(date)); } });
-      db.exams.forEach(ex => { if (ex?.date) contentDates.push(parseIsoDate(ex.date)); });
-      if (!contentDates.length) { const end = new Date(semStart); end.setDate(semStart.getDate() + 6); return { start: semStart, end: end > semEnd ? semEnd : end }; }
-      let minDt = new Date(Math.min(...contentDates.map(d => d.getTime()))), maxDt = new Date(Math.max(...contentDates.map(d => d.getTime())));
-      if (today >= new Date(minDt.getTime() - 7 * 86400000) && today <= new Date(maxDt.getTime() + 7 * 86400000)) { if (today < minDt) minDt = new Date(today); if (today > maxDt) maxDt = new Date(today); }
-      minDt.setDate(minDt.getDate() - 1); maxDt.setDate(maxDt.getDate() + 1);
-      if (minDt < semStart) minDt = new Date(semStart); if (maxDt > semEnd) maxDt = new Date(semEnd);
-      return { start: minDt, end: maxDt < minDt ? new Date(minDt) : maxDt };
-    }
-
     function renderPhase() {
       const sem = getCurrentSem(); if (!sem) { document.getElementById("calRangeSub").textContent = ""; document.getElementById("phaseCard").innerHTML = ""; return; }
-      const { group } = getCombinedDateBounds(sem), totalHalfDays = getTotalSemesterHalfDays();
+      const { group } = getCombinedDateBounds(sem);
+      const win = getExamWindowRange();
       const bufferCount = countSpecialHalfDays(SPECIAL_SLOT_BUFFER), freeCount = countSpecialHalfDays(SPECIAL_SLOT_FREE);
-      const availableHalfDays = Math.max(0, totalHalfDays - bufferCount - freeCount);
-      const { start, end } = getPhaseTimelineRange(sem), totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
-      document.getElementById("calRangeSub").textContent = group.length > 1 ? group.map(s => s.name).join(" + ") : sem.name;
+      const availableHalfDays = Math.max(0, win.halfDays - bufferCount - freeCount);
+      const rangeLabel = win.hasExams ? `${toIso(win.start)} → ${toIso(win.end)}` : t("noExamsWindow");
+      document.getElementById("calRangeSub").textContent = `${group.length > 1 ? group.map(s => s.name).join(" + ") : sem.name} · ${rangeLabel}`;
+
+      const start = win.start, end = win.hasExams ? win.end : new Date(start.getTime() + 6 * 86400000);
+      const totalDays = Math.max(1, Math.round((end - start) / 86400000) + 1), totalMs = Math.max(86400000, (totalDays - 1) * 86400000);
       const planned = Object.entries(db.slots).filter(([k, s]) => isHalfSlotKey(k) && s && s.subjectId !== SPECIAL_SLOT_BUFFER && s.subjectId !== SPECIAL_SLOT_FREE && (s.subjectId || s.note || s.todos?.length)).length;
-      const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => { const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100)); const s = getSubj(ex.subjectId); return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)}</span></div>`; }).join("");
+
+      const strokesHtml = [...db.exams].filter(ex => { const dt = parseIsoDate(ex.date); return dt >= start && dt <= end; }).sort((a, b) => a.date.localeCompare(b.date)).map(ex => {
+        const pct = Math.max(0, Math.min(100, ((parseIsoDate(ex.date) - start) / totalMs) * 100));
+        const s = getSubj(ex.subjectId);
+        return `<div class="timeline-exam-stroke" style="left:${pct}%;background:${s ? s.color : "#ecece8"};"><span>${esc(ex.title)}</span></div>`;
+      }).join("");
+
       let ribbonHtml = "";
       for (let i = 0; i < totalDays; i++) {
         const dt = new Date(start); dt.setDate(start.getDate() + i); const iso = toIso(dt);
@@ -2407,10 +2066,14 @@
         const c2 = getSlotTypeMeta(s2?.subjectId)?.color || getSubj(s2?.subjectId)?.color || "";
         ribbonHtml += `<div class="ribbon-day" title="${iso}"><div class="ribbon-half" style="${c1 ? `background:${c1};` : ""}"></div><div class="ribbon-half" style="${c2 ? `background:${c2};` : ""}"></div></div>`;
       }
+
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
-      const subjectChips = getOrderedSubjects().map(s => `<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong></div>`).join("");
+      const subjectChips = getOrderedSubjects().map(s => {
+        const nextExam = db.exams.filter(e => e.subjectId === s.id && e.date).map(e => e.date).sort()[0];
+        return `<div class="phase-chip"><span class="dot" style="background:${s.color};"></span><span>${esc(s.name)}</span><strong>${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</strong>${nextExam ? `<span class="phase-chip-sub">${nextExam.slice(5)}</span>` : ""}</div>`;
+      }).join("");
       const nonSubjectChips = `<div class="phase-chip" style="border-color:var(--buffer-border);background:var(--buffer-bg);color:var(--buffer-color);"><span class="dot" style="background:var(--buffer-border);"></span><span>${esc(t("bufferDay"))}</span><strong>${bufferCount}</strong></div><div class="phase-chip" style="border-color:var(--free-border);background:var(--free-bg);color:var(--free-color);"><span class="dot" style="background:var(--free-border);"></span><span>${esc(t("freeDay"))}</span><strong>${freeCount}</strong></div>`;
-      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip"><div class="phase-chip"><span>${esc(t("halfDaysAvailable"))}</span><strong>${planned}/${availableHalfDays}</strong></div><span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}</div>`;
+      document.getElementById("phaseCard").innerHTML = `<div class="timeline-stage"><div style="position:relative;">${strokesHtml}<div class="halfday-ribbon" style="grid-template-columns:repeat(${totalDays},minmax(0,1fr));">${ribbonHtml}</div></div></div><div class="phase-summary-strip"><div class="phase-chip"><span>${esc(t("halfDaysExamWindow"))}</span><strong>${planned}/${availableHalfDays}</strong></div><span class="phase-sep"></span>${subjectChips}<span class="phase-sep"></span>${nonSubjectChips}</div>`;
     }
 
     function renderWeekOverview() {
@@ -2497,10 +2160,15 @@
 
     function renderSubjects() {
       const ordered = getOrderedSubjects(), ects = ordered.reduce((a, b) => a + (Number(b.ects) || 0), 0), sumW = ordered.reduce((a, b) => a + clampWeight(b.weight), 0);
-      const availableHalfDays = Math.max(0, getTotalSemesterHalfDays() - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
+      const win = getExamWindowRange();
+      const availableHalfDays = Math.max(0, win.halfDays - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
-      document.getElementById("subjCount").textContent = ordered.length; document.getElementById("subjMeta").textContent = `${ordered.length} · ${ects} ECTS · ${sumW}%`;
-      document.getElementById("subjectsGrid").innerHTML = ordered.map(s => { const stats = getTodoStatsForSubject(s.id); return `<div class="card ${db.subjectSortMode === "manual" ? "subj-card-draggable" : ""}" draggable="${db.subjectSortMode === "manual"}" ondragstart="onSubjectCardDragStart(event,'${s.id}')" ondragend="onDragEndClear(event)" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSubjectCardDrop(event,'${s.id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button></div><div class="subj-meta-row"><span>${s.ects || 0} ECTS · ${countPlannedHalfDaysForSubject(s.id)}/${weightMap[s.id] || 0}</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" />%</span></div><div class="subj-stat-box"><div class="topic-row" style="margin-bottom:0;"><div class="topic-bar"><i style="width:${stats.pct}%;background:${s.color};"></i></div><strong>${stats.done}/${stats.total}</strong></div></div>${db.exams.filter(e => e.subjectId === s.id).map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`; }).join("");
+      document.getElementById("subjCount").textContent = ordered.length; document.getElementById("subjMeta").textContent = `${ordered.length} · ${ects} ECTS · ${sumW}% · ${availableHalfDays} HD`;
+      document.getElementById("subjectsGrid").innerHTML = ordered.map(s => {
+        const stats = getTodoStatsForSubject(s.id), targetHd = weightMap[s.id] || 0, plannedHd = countPlannedHalfDaysForSubject(s.id);
+        const pctHd = targetHd ? Math.min(100, Math.round((plannedHd / targetHd) * 100)) : 0;
+        return `<div class="card ${db.subjectSortMode === "manual" ? "subj-card-draggable" : ""}" draggable="${db.subjectSortMode === "manual"}" ondragstart="onSubjectCardDragStart(event,'${s.id}')" ondragend="onDragEndClear(event)" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSubjectCardDrop(event,'${s.id}')"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div style="font-weight:700;"><span class="dot" style="background:${s.color};margin-right:6px;"></span>${esc(s.name)}</div><button style="padding:2px 7px;font-size:11px;" onclick="editSubject('${s.id}')">✎</button></div><div class="subj-meta-row"><span>${s.ects || 0} ECTS · ${plannedHd}/${targetHd} HD</span><span class="subj-weight-wrap"><input type="number" min="0" max="100" value="${clampWeight(s.weight)}" onchange="setSubjectWeight('${s.id}',this.value)" />%</span></div><div class="subj-stat-box"><div class="topic-row"><div class="topic-bar"><i style="width:${pctHd}%;background:${s.color};"></i></div><strong>${plannedHd}/${targetHd} HD</strong></div><div class="topic-row" style="margin-bottom:0;"><div class="topic-bar"><i style="width:${stats.pct}%;background:var(--accent);"></i></div><strong>${stats.done}/${stats.total}</strong></div></div>${db.exams.filter(e => e.subjectId === s.id).map(ex => `<div class="exam-chip"><span>${esc(ex.title)} · ${esc(ex.date)}</span><button class="icon-del" onclick="deleteExam('${ex.id}')">×</button></div>`).join("")}</div>`;
+      }).join("");
     }
 
     async function renderMaterials() {
