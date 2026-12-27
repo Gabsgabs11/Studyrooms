@@ -2,7 +2,9 @@
 <html lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>studyroom Studio</title>
   <link id="appFavicon" rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23181817'/><text x='8' y='12' font-size='9' text-anchor='middle' fill='%23ecece8'>s</text></svg>" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
@@ -62,7 +64,7 @@
       --overlay-bg: rgba(20, 20, 19, 0.45);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       height: 100%;
@@ -157,7 +159,62 @@
       display: grid;
       grid-template-columns: 224px 1fr;
       min-height: 100vh;
+      min-height: 100dvh;
     }
+
+    /* Mobile Header Bar (Hidden on Desktop) */
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: var(--bg-sidebar);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .mobile-brand strong {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mobile-active-view {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mobile-menu-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+    .mobile-menu-btn svg { display: block; }
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      z-index: 54;
+    }
+    .sidebar-backdrop.open { display: block; }
 
     /* Sidebar (Hub) */
     .sidebar {
@@ -170,6 +227,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
+      height: 100dvh;
       overflow-y: auto;
     }
     .brand { display: flex; flex-direction: column; gap: 8px; padding: 2px 4px 6px; }
@@ -248,7 +306,7 @@
     /* Main Content */
     .content { padding: 28px 36px 56px; max-width: 1160px; width: 100%; }
     .page-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
-    .page-title { display: flex; align-items: baseline; gap: 10px; }
+    .page-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
     .page-title h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
     .page-sub { color: var(--muted); font-size: 12px; }
     .cal-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -301,7 +359,7 @@
     /* Calendar Subject-Grouped To-Do Pool in Columns */
     .cal-todo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .cal-todo-form { display: flex; gap: 6px; flex: 1; max-width: 520px; }
-    .cal-todo-form input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
+    .cal-todo-form input[type="text"] { flex: 1; min-width: 0; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .cal-todo-form input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
     .cal-todo-groups {
       display: grid;
@@ -333,7 +391,7 @@
     .cal-todo-meta { font-size: 11px; color: var(--muted); }
 
     /* Phase Timeline (Learning Phase + Exam Phase) */
-    .timeline-stage { position: relative; padding: 20px 2px 6px; }
+    .timeline-stage { position: relative; padding: 20px 2px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     .phase-bands {
       display: grid;
       grid-template-columns: var(--learn-pct, 50%) var(--exam-pct, 50%);
@@ -408,7 +466,7 @@
     .exam-box { border: 1px solid var(--exam-border); background: var(--exam-bg); color: var(--exam-text); border-radius: 7px; padding: 5px 7px; font-size: 10px; font-weight: 700; line-height: 1.25; }
 
     .hours-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .hours-grid { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .hours-grid { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 8px; }
     .hours-table { width: 100%; border-collapse: collapse; min-width: 760px; table-layout: fixed; }
     .hours-table th, .hours-table td { border-bottom: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); vertical-align: top; }
     .hours-table th.is-today-col { background: rgba(184, 93, 121, 0.18); color: var(--text); }
@@ -421,7 +479,7 @@
     .quarter-lines > i { border-bottom: 1px dashed rgba(166, 166, 157, 0.24); display: block; }
     .hour-blob { position: absolute; border-radius: 6px; border: 1px solid var(--border-subtle); padding: 2px 4px; display: flex; flex-direction: column; gap: 1px; overflow: hidden; z-index: 3; cursor: pointer; backdrop-filter: blur(3px); min-width: 0; }
 
-    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; }
+    .subjects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
     .subj-card-draggable { cursor: grab; }
     .topic-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; flex: 1; }
     .topic-bar > i { display: block; height: 100%; background: var(--accent); }
@@ -433,7 +491,7 @@
     .subj-stat-box { border: 1px solid var(--border-subtle); border-radius: 7px; background: var(--bg-elev); padding: 8px 10px; margin-bottom: 10px; }
 
     /* Editable Notes + Neutral Sonstiges */
-    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
     .note-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .note-title-input {
       flex: 1; min-width: 0; background: transparent; border: 1px solid transparent; border-radius: 6px;
@@ -444,7 +502,7 @@
     .subject-note-area:focus { outline: none; border-color: var(--accent); }
 
     .mat-toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .mat-search-wrap { display: flex; gap: 6px; flex: 1; min-width: 220px; max-width: 400px; align-items: center; }
+    .mat-search-wrap { display: flex; gap: 6px; flex: 1; min-width: 200px; max-width: 400px; align-items: center; }
     .mat-search { flex: 1; min-width: 0; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .mat-item { border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-elev); padding: 10px 12px; margin-bottom: 8px; }
     .mat-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -454,7 +512,7 @@
     .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
     .pill { padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px; cursor: pointer; }
     .pill.active { background: var(--primary-bg); color: var(--primary-text); border-color: var(--primary-bg); font-weight: 600; }
-    .subj-drop-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .subj-drop-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .subj-drop-zone { padding: 9px 12px; border-radius: 8px; border: 1px dashed var(--border); background: var(--bg-surface); display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-weight: 600; font-size: 12px; }
     .subj-drop-zone.active { border-style: solid; background: var(--bg-elev); border-color: var(--text); }
     .todo-vertical-stack { display: flex; flex-direction: column; gap: 12px; }
@@ -463,9 +521,9 @@
     .quad-group.collapsed .quad-body { display: none; }
     .quad-body { padding: 12px 14px; }
     .quad-quick-add { display: flex; gap: 6px; margin-bottom: 10px; }
-    .quad-quick-add input[type="text"] { flex: 1; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
+    .quad-quick-add input[type="text"] { flex: 1; min-width: 0; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
     .quad-quick-add input[type="number"] { width: 68px; background: var(--bg-elev); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12px; text-align: right; }
-    .todo-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: 7px; margin-bottom: 6px; cursor: grab; backdrop-filter: blur(2px); }
+    .todo-row { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border: 1px solid var(--border-subtle); border-radius: 7px; margin-bottom: 6px; cursor: grab; backdrop-filter: blur(2px); flex-wrap: wrap; }
     .todo-edit-title { flex: 1; min-width: 90px; background: transparent; border: none; outline: none; padding: 2px 4px; border-radius: 4px; color: inherit; }
     .todo-edit-hours { width: 60px; background: rgba(0, 0, 0, 0.14); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 2px 5px; font-size: 11px; text-align: right; color: inherit; }
     .todo-subj-tag, .todo-when-badge { font-size: 10px; padding: 2px 6px; border-radius: 5px; background: rgba(0, 0, 0, 0.14); border: 1px solid var(--border-subtle); white-space: nowrap; flex: 0 0 auto; }
@@ -483,7 +541,7 @@
     .backdrop.open { display: flex; }
     #confirmModal { z-index: 80; }
     #ethImportModal { z-index: 75; }
-    .modal { width: 100%; max-width: 480px; background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .modal { width: 100%; max-width: 480px; background: var(--bg-sidebar); border: 1px solid var(--border); border-radius: 12px; padding: 18px; max-height: 90dvh; overflow-y: auto; }
     .modal.wide { max-width: 880px; height: min(86dvh, 760px); display: flex; flex-direction: column; }
     .modal.eth-wide { max-width: 1020px; }
     .modal.cat-modal { max-width: 620px; }
@@ -498,28 +556,81 @@
     .eth-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 12px; }
     .eth-meta-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--muted); }
     .eth-meta-grid input { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; font-size: 12px; color: var(--text); }
-    .eth-table-wrap { overflow-x: auto; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 12px; }
+    .eth-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border-subtle); border-radius: 8px; margin-bottom: 12px; }
     .eth-table { width: 100%; border-collapse: collapse; font-size: 11px; min-width: 820px; }
     .eth-table th, .eth-table td { border-bottom: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); padding: 4px; text-align: left; }
     .eth-table th { background: var(--bg-elev); color: var(--muted); font-weight: 600; }
     .eth-table input { width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 3px 5px; font-size: 11px; }
 
+    /* iPhone / Vertical View (Mobile Drawer + Touch Friendly) */
     @media (max-width: 820px) {
       .app { grid-template-columns: 1fr; }
-      .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
-      .content { padding: 18px 16px 40px; }
+      .mobile-topbar { display: flex; }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 290px);
+        height: 100dvh;
+        z-index: 55;
+        padding: calc(16px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
+        border-right: 1px solid var(--border);
+        border-bottom: none;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      .sidebar.mobile-open { transform: translateX(0); }
+      .nav-item { padding: 11px 12px; font-size: 15px; }
+      .content {
+        padding: 14px 12px calc(36px + env(safe-area-inset-bottom));
+      }
+      .page-title h1 { font-size: 23px; }
+      .card { padding: 12px; }
+      .week-row { grid-template-columns: 1fr; gap: 8px; }
+      .days-grid { grid-template-columns: 1fr; gap: 10px; }
+      .half-slot { min-height: 54px; padding: 8px 10px; }
+      .slot-subj { font-size: 12px; }
+      .slot-todo { font-size: 12px; padding: 5px 7px; }
+      .cal-todo-form { width: 100%; max-width: none; }
+      .cal-todo-groups { grid-template-columns: 1fr; }
       .focus-grid { grid-template-columns: 1fr; }
+      .timer-num { font-size: 52px; }
       .mat-search-wrap { max-width: none; width: 100%; }
       .cat-manage-row { grid-template-columns: 36px 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+      .modal { padding: 14px; }
+      /* Prevent iOS Safari zoom on input focus */
+      input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], input[type="date"], input[type="time"], select, textarea {
+        font-size: 16px !important;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
+    <!-- Mobile Top Bar (Vertical / iPhone View) -->
+    <header class="mobile-topbar">
+      <div class="mobile-brand">
+        <strong>studyroom</strong>
+        <span class="mobile-active-view" id="mobileActiveViewLabel">Kalender</span>
+      </div>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü öffnen" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <span id="mobileMenuBtnLabel">Menü</span>
+      </button>
+    </header>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-top">
-          <button type="button" class="icon-pill-btn" id="profileBtn" onclick="openProfileModal()" title="Profil" aria-label="Profil">
+          <button type="button" class="icon-pill-btn" id="profileBtn" onclick="openProfileModal(); closeMobileMenu();" title="Profil" aria-label="Profil">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="8" r="4"></circle>
               <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"></path>
@@ -1022,6 +1133,7 @@
 
     const I18N = {
       de: {
+        menu: "Menü",
         calendar: "Kalender", subjects: "Fächer", materials: "Materialien", todos: "To-Dos", notes: "Notizen", focus: "Fokus",
         semester: "Semester", halfDays: "HALBTAGE", hours: "STUNDEN",
         openTodos: "offen", orderDesc: "Reihenfolge ↓", orderAsc: "Reihenfolge ↑", manualSort: "Manuell", alphaSort: "A–Z", allSubjects: "Alle Fächer",
@@ -1060,6 +1172,7 @@
         hubReset: "Reset", hubResetConfirm: "Wirklich alle Fächer, Prüfungen, Kalender-Einträge und Notizen löschen?"
       },
       en: {
+        menu: "Menu",
         calendar: "Calendar", subjects: "Subjects", materials: "Materials", todos: "To-Dos", notes: "Notes", focus: "Focus",
         semester: "Semester", halfDays: "HALF-DAYS", hours: "HOURS",
         openTodos: "open", orderDesc: "Order ↓", orderAsc: "Order ↑", manualSort: "Manual", alphaSort: "A–Z", allSubjects: "All subjects",
@@ -1167,8 +1280,32 @@
     window.closeModalById = (id) => document.getElementById(id)?.classList.remove("open");
     window.setInputToday = (inputId) => { const el = document.getElementById(inputId); if (el) el.value = toIso(new Date()); };
 
+    /* Mobile Drawer Helpers */
+    function openMobileMenu() {
+      document.getElementById("sidebar")?.classList.add("mobile-open");
+      document.getElementById("sidebarBackdrop")?.classList.add("open");
+      document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "true");
+    }
+    window.closeMobileMenu = () => {
+      document.getElementById("sidebar")?.classList.remove("mobile-open");
+      document.getElementById("sidebarBackdrop")?.classList.remove("open");
+      document.getElementById("mobileMenuBtn")?.setAttribute("aria-expanded", "false");
+    };
+    document.getElementById("mobileMenuBtn")?.addEventListener("click", () => {
+      const sbEl = document.getElementById("sidebar");
+      if (sbEl?.classList.contains("mobile-open")) window.closeMobileMenu();
+      else openMobileMenu();
+    });
+    document.getElementById("sidebarBackdrop")?.addEventListener("click", window.closeMobileMenu);
+    function updateMobileViewLabel() {
+      const lbl = document.getElementById("mobileActiveViewLabel");
+      if (lbl) lbl.textContent = t(activeView);
+      const btnLbl = document.getElementById("mobileMenuBtnLabel");
+      if (btnLbl) btnLbl.textContent = t("menu");
+    }
+
     function getTodayMidnight() { const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
-    function parseIsoDate(iso) { const [y, m, d] = (iso || "2026-12-23").split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
+    function parseIsoDate(iso) { const [y, m, d] = (iso || toIso(new Date())).split("-").map(Number); return new Date(y, (m || 1) - 1, d || 1); }
     function toIso(dt) { return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`; }
     function mondayOfWeek(dt) {
       const d = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
@@ -1344,7 +1481,7 @@
       const tag = e.target?.tagName, isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
       if (e.key === "Shift" && !shiftSelecting && activeView === "calendar" && calMode === "half") { shiftSelecting = true; document.body.classList.add("shift-selecting"); }
       if (!isTyping && (e.key === "Delete" || e.key === "Backspace") && selectedHalfKeys.size) { e.preventDefault(); deleteSelectedHalfBlocks(); }
-      if (e.key === "Escape" && selectedHalfKeys.size) { clearSelectionState(); renderCalendar(); }
+      if (e.key === "Escape") { window.closeMobileMenu(); if (selectedHalfKeys.size) { clearSelectionState(); renderCalendar(); } }
     });
     document.addEventListener("keyup", (e) => { if (e.key === "Shift") { shiftSelecting = false; dragSelecting = false; document.body.classList.remove("shift-selecting"); } });
 
@@ -1396,6 +1533,7 @@
       document.getElementById("timerResetBtn").textContent = t("resetTimer");
       document.getElementById("todoSortImportanceBtn").textContent = todoSortByImportance ? t("orderDesc") : t("orderAsc");
       document.getElementById("subjSortToggleBtn").textContent = `${t("sortPrefix")}: ${db.subjectSortMode === "alpha" ? t("alphaSort") : t("manualSort")}`;
+      updateMobileViewLabel();
       rebuildCategorySelects();
       render();
     }
@@ -1501,6 +1639,12 @@
       merged.subjectSortMode = parsed?.subjectSortMode === "alpha" ? "alpha" : "manual";
       merged.bufferColor = typeof parsed?.bufferColor === "string" ? parsed.bufferColor : "";
       merged.semesters = parsed?.semesters || {};
+      if (!Object.keys(merged.semesters).length) {
+        const start = toIso(getTodayMidnight());
+        const end = toIso(new Date(getTodayMidnight().getTime() + 60 * 86400000));
+        merged.semesters.sem_default = { id: "sem_default", name: "HS / FS", startDate: start, endDate: end, linkedIds: [] };
+        merged.activeSemesterId = "sem_default";
+      }
       Object.values(merged.semesters).forEach(s => { if (s && !Array.isArray(s.linkedIds)) s.linkedIds = []; });
       merged.subjects = (parsed?.subjects || []).map(s => ({ weight: 100, ...s }));
       merged.subjectNotes = parsed?.subjectNotes || {};
@@ -1519,7 +1663,7 @@
         if (!raw && userId === "guest") raw = localStorage.getItem(LEGACY_KEY);
         if (raw) return normalizeDb(JSON.parse(raw));
       } catch (_) {}
-      return structuredClone(DEFAULT_DATA);
+      return normalizeDb(DEFAULT_DATA);
     }
 
     function buildCloudPayload(sourceDb, user) {
@@ -1559,6 +1703,7 @@
       db.miscNote = "";
       db.customNotes = [];
       clearSelectionState();
+      window.closeMobileMenu();
       saveDb();
       render();
     };
@@ -1599,7 +1744,7 @@
       dot.classList.add("online"); btn.title = t("synced");
     }
     function renderProfileSidebar() { document.getElementById("sidebarProfileDot").classList.toggle("online", !!currentUser); renderSidebarSyncBtn(); }
-    document.getElementById("sidebarSyncBtn").onclick = () => currentUser ? pushProfileToCloud(true) : openProfileModal();
+    document.getElementById("sidebarSyncBtn").onclick = () => currentUser ? pushProfileToCloud(true) : (openProfileModal(), window.closeMobileMenu());
     function syncProfileModalUI() {
       const signedIn = !!currentUser;
       document.getElementById("profileNameInput").value = db.profile?.name || "";
@@ -1680,7 +1825,22 @@
     }
     function parseEthWorkbook(arrayBuffer) {
       const wb = XLSX.read(arrayBuffer, { type: "array", cellDates: true });
-      const status = wb.Sheets["1 ETH Statusliste"], evaluation = wb.Sheets["6 ETH Evaluation Lernen"], fachliste = wb.Sheets["4 ETH Fachliste"];
+      const status = wb.Sheets["1 ETH Statusliste"];
+      const learning = wb.Sheets["2 ETH Lernphase"];
+      const exam = wb.Sheets["3 ETH Prüfungsphase"];
+      const fachliste = wb.Sheets["4 ETH Fachliste"];
+      const week = wb.Sheets["5 ETH Wochenplan"];
+      const evaluation = wb.Sheets["6 ETH Evaluation Lernen"];
+
+      const metadata = ethPruneEmpty({
+        title: ethCleanCell(status, "C2"),
+        sourceUrl: ethCleanCell(status, "C3"),
+        learningStart: ethCleanCell(learning, "B4"),
+        examStart: ethCleanCell(exam, "B4"),
+        controlHd: ethCleanCell(status, "J18"),
+        weekLabel: ethCleanCell(week, "B2")
+      }) || {};
+
       const subjects = [];
       for (let idx = 0; idx < 12; idx++) {
         const r = 6 + idx;
@@ -1691,12 +1851,37 @@
         for (let startCol = 1; startCol < 145; startCol += 12) {
           const col = (offset) => XLSX.utils.encode_col(startCol + offset);
           const subjName = ethCleanCell(fachliste, `${col(1)}4`), examDate = extractIsoDateFromText(ethCleanCell(fachliste, `${col(0)}9`));
-          if (subjName && examDate) { const match = subjects.find(s => s.fach && s.fach.toLowerCase() === subjName.toLowerCase()); if (match && !match.examDate) match.examDate = examDate; }
+          const approach = ethCleanCell(fachliste, `${col(0)}7`);
+          const todos = [];
+          for (let r = 13; r <= 60; r++) {
+            const title = ethCleanCell(fachliste, `${col(0)}${r}`);
+            if (!title) continue;
+            const hoursRaw = ethCleanCell(fachliste, `${col(8)}${r}`);
+            const hours = hoursRaw ? parseFloat(String(hoursRaw).replace(",", ".")) : 1;
+            const doneRaw = (ethCleanCell(fachliste, `${col(9)}${r}`) || "").toLowerCase();
+            todos.push({ title, hours: Number.isFinite(hours) ? hours : 1, done: ["x", "ja", "yes", "true", "1", "✓"].includes(doneRaw) });
+          }
+          if (subjName) {
+            const match = subjects.find(s => s.fach && s.fach.toLowerCase() === subjName.toLowerCase());
+            if (match) {
+              if (examDate && !match.examDate) match.examDate = examDate;
+              if (approach) match.approach = approach;
+              if (todos.length) match.todos = todos;
+            }
+          }
         }
       }
-      return { metadata: {}, subjects };
+      return { metadata, subjects };
     }
     function renderEthDraftTable() {
+      const meta = ethDraft?.metadata || {};
+      document.getElementById("ethMetaTitle").value = meta.title || "";
+      document.getElementById("ethMetaSourceUrl").value = meta.sourceUrl || "";
+      document.getElementById("ethMetaLearningStart").value = meta.learningStart || "";
+      document.getElementById("ethMetaExamStart").value = meta.examStart || "";
+      document.getElementById("ethMetaControlHd").value = meta.controlHd || "";
+      document.getElementById("ethMetaWeekLabel").value = meta.weekLabel || "";
+
       const tbody = document.getElementById("ethDraftSubjectsBody"), list = ethDraft?.subjects || [];
       document.getElementById("ethDraftCount").textContent = `Non-empty subject slots: ${list.length}`;
       tbody.innerHTML = "";
@@ -1717,6 +1902,7 @@
     document.getElementById("ethApplyImportBtn").onclick = () => {
       if (!ethDraft) return;
       const palette = ["#b85d79", "#7a5c78", "#5b7f8c", "#6c8c6b", "#9c7c8e", "#8c7a6b"];
+      const fallbackCat = getOrderedCategories()[0]?.id || "schedule";
       (ethDraft.subjects || []).forEach((s) => {
         if (!s.fach) return;
         let subj = db.subjects.find(x => x.name.toLowerCase() === s.fach.toLowerCase());
@@ -1724,6 +1910,15 @@
         if (s.examDate && /^\d{4}-\d{2}-\d{2}$/.test(s.examDate) && !db.exams.some(ex => ex.subjectId === subj.id && ex.date === s.examDate)) {
           db.exams.push({ id: "e_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), title: t("examDefaultTitle"), subjectId: subj.id, date: s.examDate, time: "09:00" });
         }
+        if (s.approach) {
+          db.subjectNotes = db.subjectNotes || {};
+          db.subjectNotes[subj.id] = db.subjectNotes[subj.id] ? `${db.subjectNotes[subj.id]}\n\n${s.approach}` : s.approach;
+        }
+        (s.todos || []).forEach((td) => {
+          if (!db.todos.some(x => x.subjectId === subj.id && x.title === td.title)) {
+            db.todos.push({ id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), title: td.title, hours: roundQuarter(td.hours || 1), subjectId: subj.id, color: subj.color, quad: fallbackCat, done: !!td.done });
+          }
+        });
       });
       rebalanceWeights(null, 0); saveDb(); render(); closeModalById("ethImportModal");
     };
@@ -1984,7 +2179,17 @@
     window.deleteSlotTodo = (key, idx) => { const target = db.slots[key]?.todos?.[idx]; if (!target) return; const id = target.id || `${key}_${idx}`; purgeTodoEverywhere(id); db.todos = db.todos.filter(t => t.id !== id); saveDb(); render(); };
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
-    document.querySelectorAll(".nav-item").forEach(btn => { btn.onclick = () => { activeView = btn.dataset.view; document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn)); document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; }); if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); } render(); }; });
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.onclick = () => {
+        activeView = btn.dataset.view;
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; });
+        if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); }
+        updateMobileViewLabel();
+        window.closeMobileMenu();
+        render();
+      };
+    });
     function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); syncWeekOffsetToToday(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
 
