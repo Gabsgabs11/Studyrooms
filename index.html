@@ -161,7 +161,7 @@
       min-height: 100vh;
       min-height: 100dvh;
     }
-
+.mobile-bottom-nav { display: none; }
     /* Mobile Header Bar (Hidden on Desktop) */
     .mobile-topbar {
       display: none;
@@ -584,7 +584,7 @@
       .sidebar.mobile-open { transform: translateX(0); }
       .nav-item { padding: 11px 12px; font-size: 15px; }
       .content {
-        padding: 14px 12px calc(36px + env(safe-area-inset-bottom));
+        padding: 14px 12px calc(84px + env(safe-area-inset-bottom));
       }
       .page-title h1 { font-size: 23px; }
       .card { padding: 12px; }
@@ -604,6 +604,31 @@
       /* Prevent iOS Safari zoom on input focus */
       input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="search"], input[type="date"], input[type="time"], select, textarea {
         font-size: 16px !important;
+        .sidebar .nav { display: none; }
+
+.mobile-bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 52;
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border);
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  gap: 2px;
+}
+.mobile-bottom-nav .nav-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 2px;
+  font-size: 10px;
+  text-align: center;
+  border-radius: 8px;
+}
+.mobile-bottom-nav .nav-badge { font-size: 9px; line-height: 1; }
       }
     }
   </style>
@@ -827,6 +852,14 @@
         </div>
       </section>
     </main>
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Sections">
+  <button class="nav-item active" data-view="calendar"><span data-i18n="calendar">Kalender</span></button>
+  <button class="nav-item" data-view="subjects"><span data-i18n="subjects">Fächer</span><span class="nav-badge" id="subjCountMobile">0</span></button>
+  <button class="nav-item" data-view="materials"><span data-i18n="materials">Materialien</span></button>
+  <button class="nav-item" data-view="todos"><span data-i18n="todos">To-Dos</span></button>
+  <button class="nav-item" data-view="notes"><span data-i18n="notes">Notizen</span><span class="nav-badge" id="notesCountMobile">0</span></button>
+  <button class="nav-item" data-view="focus"><span data-i18n="focus">Fokus</span></button>
+</nav>
   </div>
 
   <!-- Floating Hover Menu for Selected Half-Days -->
@@ -2095,6 +2128,8 @@
       const totalFilled = filledSubjects + filledMisc + filledCustom;
       const totalCards = subs.length + 1 + db.customNotes.length;
       document.getElementById("notesCount").textContent = totalFilled;
+      const notesMobile = document.getElementById("notesCountMobile");
+if (notesMobile) notesMobile.textContent = totalFilled;
       document.getElementById("notesMeta").textContent = `${totalFilled}/${totalCards}`;
 
       const miscCard = `<div class="card"><div class="note-card-head"><strong style="font-size:14px;"><span class="dot" style="background:var(--muted);margin-right:6px;"></span>${esc(t("miscTitle"))}</strong><span class="cal-todo-meta">${esc(t("miscTitle"))}</span></div><textarea class="subject-note-area" placeholder="${esc(t("notesPlaceholder"))}" oninput="updateMiscNote(this.value)">${esc(db.miscNote || "")}</textarea></div>`;
@@ -2180,16 +2215,19 @@
     window.deleteSlotBlock = (e, key) => { e.stopPropagation(); delete db.slots[key]; saveDb(); render(); };
 
     document.querySelectorAll(".nav-item").forEach(btn => {
-      btn.onclick = () => {
-        activeView = btn.dataset.view;
-        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll("main > section").forEach(sec => { sec.style.display = sec.id === "view-" + activeView ? "" : "none"; });
-        if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); }
-        updateMobileViewLabel();
-        window.closeMobileMenu();
-        render();
-      };
+  btn.onclick = () => {
+    const view = btn.dataset.view;
+    activeView = view;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+    document.querySelectorAll("main > section").forEach(sec => {
+      sec.style.display = sec.id === "view-" + view ? "" : "none";
     });
+    if (activeView === "calendar") { pastWeeksRevealed = 0; showAllWeeks = false; syncWeekOffsetToToday(); }
+    updateMobileViewLabel();
+    window.closeMobileMenu();
+    render();
+  };
+});
     function setCalMode(mode) { calMode = mode; document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("active", b.dataset.mode === mode)); document.getElementById("calendarHalfView").style.display = mode === "half" ? "" : "none"; document.getElementById("calendarHoursView").style.display = mode === "hours" ? "" : "none"; if (mode !== "half") clearSelectionState(); syncWeekOffsetToToday(); renderCalendar(); }
     document.querySelectorAll("#modeSeg button").forEach(btn => btn.onclick = () => setCalMode(btn.dataset.mode));
 
@@ -2341,6 +2379,8 @@
       const availableHalfDays = Math.max(0, phases.totalHalfDays - countSpecialHalfDays(SPECIAL_SLOT_BUFFER) - countSpecialHalfDays(SPECIAL_SLOT_FREE));
       const weightMap = computeWeightedHalfDaysMap(availableHalfDays);
       document.getElementById("subjCount").textContent = ordered.length; document.getElementById("subjMeta").textContent = `${ordered.length} · ${ects} ECTS · ${sumW}% · ${availableHalfDays} HD`;
+      const subjMobile = document.getElementById("subjCountMobile");
+if (subjMobile) subjMobile.textContent = ordered.length;
       document.getElementById("subjectsGrid").innerHTML = ordered.map(s => {
         const stats = getTodoStatsForSubject(s.id), targetHd = weightMap[s.id] || 0, plannedHd = countPlannedHalfDaysForSubject(s.id);
         const pctHd = targetHd ? Math.min(100, Math.round((plannedHd / targetHd) * 100)) : 0;
